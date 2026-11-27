@@ -2,19 +2,22 @@
 	path = kaynaklar/lemo-opuscar
 	url = https://github.com/lemomo-ai/lemo-opuscar.git
 	shallow = true
+	ignore = dirty
 [submodule "kaynaklar/ClaudeAnimationBase"]
 	path = kaynaklar/ClaudeAnimationBase
 	url = https://github.com/JohnHeibel/ClaudeAnimationBase.git
 	shallow = true
+	ignore = dirty
 [submodule "kaynaklar/hyperframes"]
 	path = kaynaklar/hyperframes
 	url = https://github.com/heygen-com/hyperframes.git
 	shallow = true
+	ignore = dirty
 [submodule "kaynaklar/OpenMontage"]
 	path = kaynaklar/OpenMontage
 	url = https://github.com/OpenMontageInc/OpenMontage.git
 	shallow = true
-	ignore = untracked
+	ignore = dirty
 [submodule "kaynaklar/gsap"]
 	path = kaynaklar/gsap
 	url = https://github.com/greensock/gsap.git
