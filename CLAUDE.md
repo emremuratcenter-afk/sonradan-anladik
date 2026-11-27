@@ -13,14 +13,18 @@ Bu klasör "Sonradan Anladık" Instagram Reels serisinin üretim projesi. Videol
 - `araclar/render.py` : kare ve video render
 - `assets/fonts/` : Fira Sans, Crimson Text (OFL)
 - `kontrol/`, `cikti/` : render çıktıları (git'e eklenmez)
+- `kaynaklar/` : araç repoları (git alt modülleri): lemo-opuscar, ClaudeAnimationBase, hyperframes, OpenMontage, gsap, three.js
+- `.claude/skills/` : proje skill'leri: sonradan-anladik, lemo-opuscar, claude-animation-base, hyperframes (+ cli, registry, media-use, style-sampling, reverse-any-video, slideshow, figma, remotion-to-hyperframes), onetake (alt modül; lisansı yalnız ticari olmayan kullanım)
+- `assets/lib/` : gsap ve three.js derlenmiş dosyaları (sahnelerde doğrudan kullanılır)
 
 ## Komutlar
     pip install -r requirements.txt
     python -m playwright install chromium
     python araclar/render.py kare stil/kalem_stil_testi.html 0 75
     python araclar/render.py video bolumler/01-ikinci-yolcu/index.html --ses bolumler/01-ikinci-yolcu/ambiyans.wav
-ffmpeg PATH'te olmalı.
+    git submodule update --init --depth 1        # three.js hariç (update=none); gerekirse: git submodule update --init --checkout --depth 1 kaynaklar/three.js
+ffmpeg PATH'te olmalı. HyperFrames "usage note" (kullanım bildirimi) gönderme: patron onay vermedi.
 
 ## Durum (27 Kasım 2026)
-- Stil: "soluk kalem dünyası + tek canlı nesne" onaylandı (mantık). Düzeltilecek: saçlar ve başörtüsü (rehberde ayrıntılı).
+- Stil: "soluk kalem" görünümü patron tarafından reddedildi; yeni stil seçilecek (lemo-opuscar / claude-animation-base / animation-styles ile). "Tek canlı nesne" mantığı korunabilir, patrona sor. Seçilen stil `.claude/skills/sonradan-anladik/stil-rehberi.md`'ye yazılacak.
 - Bölüm 01 "İkinci Yolcu": senaryo ve kurgu planı hazır (`bolumler/01-ikinci-yolcu/senaryo.md`). Eski gece versiyonu reddedildi; sahne mantığı ve zamanlama için `referans_gece_versiyonu/` klasörüne bak, görselini kopyalama.

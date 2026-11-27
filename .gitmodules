@@ -1,0 +1,30 @@
+[submodule "kaynaklar/lemo-opuscar"]
+	path = kaynaklar/lemo-opuscar
+	url = https://github.com/lemomo-ai/lemo-opuscar.git
+	shallow = true
+[submodule "kaynaklar/ClaudeAnimationBase"]
+	path = kaynaklar/ClaudeAnimationBase
+	url = https://github.com/JohnHeibel/ClaudeAnimationBase.git
+	shallow = true
+[submodule "kaynaklar/hyperframes"]
+	path = kaynaklar/hyperframes
+	url = https://github.com/heygen-com/hyperframes.git
+	shallow = true
+[submodule "kaynaklar/OpenMontage"]
+	path = kaynaklar/OpenMontage
+	url = https://github.com/OpenMontageInc/OpenMontage.git
+	shallow = true
+	ignore = untracked
+[submodule "kaynaklar/gsap"]
+	path = kaynaklar/gsap
+	url = https://github.com/greensock/gsap.git
+	shallow = true
+[submodule "kaynaklar/three.js"]
+	path = kaynaklar/three.js
+	url = https://github.com/mrdoob/three.js.git
+	update = none
+	shallow = true
+[submodule ".claude/skills/onetake"]
+	path = .claude/skills/onetake
+	url = https://github.com/feitangyuan/onetake.git
+	shallow = true
