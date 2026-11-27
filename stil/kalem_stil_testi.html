@@ -240,95 +240,112 @@ function city(t, side) {
   g += `<path d="M${side === 'L' ? 0 : 780},880 h300" stroke="#9a9a8e" stroke-width="3" opacity="0.6"/>`;
   return g;
 }
-// ---------- OGUL: SAC (hacimli kutle, percem, favori, tel tel akis) ----------
+// ---------- OGUL: SAC (tutam tutam perçem, tepede hacim, kisa favori) ----------
 // Kaslar: sol ust ~937, sag ust ~921 (kalkinca ~915). Percem uclari en az 10 px yukarida biter.
+// Ayrim sagda (~392,828); tutamlar ayrimdan sola-asagi suzulur, uclari yuvarlak ve hafif kivrik.
 function sacOgul() {
-  const SIL = 'M262,982 C258,970 252,956 246,942 Q236,922 241,902 Q232,890 241,878 Q238,858 258,842 C282,820 318,812 346,814 C380,816 410,830 424,856 Q436,868 429,884 Q439,900 429,918 Q427,932 418,944 C412,958 407,970 402,982 C398,970 397,954 398,934 Q394,904 372,892 C370,900 362,906 352,906 Q350,896 340,890 C338,902 326,912 314,914 Q316,902 306,894 C302,906 290,916 276,918 Q280,906 272,900 C266,914 265,932 267,948 C268,962 266,972 262,982 Z';
-  const BACK = 'M242,968 C230,930 228,892 244,860 C268,824 312,810 346,812 C384,814 418,830 430,862 C442,894 436,934 422,968 C412,962 404,954 400,944 L262,944 C258,956 250,964 242,968 Z';
+  // on kutle: dis kenar (favoriden tepeye, oteki favoriye), sonra perçem kenari (sagdan sola)
+  const T = [[380, 900], [350, 904], [318, 914], [288, 920], [264, 924]];   // tutam uclari
+  const N = [[398, 896], [370, 884], [338, 888], [306, 898], [278, 904]];   // tutamlar arasi oyuklar
+  let d = 'M258,982 C246,962 238,936 238,908 C238,868 254,838 282,822 C308,808 342,804 368,812 C400,822 424,842 430,872 C436,898 432,926 422,950 C418,962 412,972 404,980 ';
+  d += 'C402,962 402,940 402,918 ';
+  T.forEach((t, i) => {
+    const n = N[i];
+    d += `Q${n[0] - 2},${n[1] + 4} ${n[0]},${n[1]} `;                    // oyuga cik
+    d += `C${n[0] - 4},${n[1] + 10} ${t[0] + 8},${t[1] + 6} ${t[0]},${t[1]} `; // tutam bombesi
+  });
+  d += 'C258,934 264,952 266,982 Z';
+  const SIL = d;
+  const BACK = 'M244,976 C232,930 232,884 256,850 C282,816 322,804 346,806 C384,808 416,826 430,860 C444,894 440,936 424,976 L404,976 L402,930 L262,930 L264,976 Z';
   const j = (i, k, a) => (rnd(i, k) - 0.5) * a;
+  // tel cizgileri: ayrimdan her tutamin ucuna, tutamin bombesini izler
   let tel = '';
-  // percem tutamlari: ayrim (sagda ~384,828) -> her tutamin ucuna, disa (sol-yukari) bombeli
-  const tips = [[352, 906], [314, 914], [276, 918]];
-  tips.forEach((T, li) => {
-    for (let s = 0; s < 4; s++) {
+  T.forEach((t, li) => {
+    for (let s = 0; s < 3; s++) {
       const i = li * 10 + s;
-      const sx = 382 - li * 14 - s * 7 + j(i, 1, 4), sy = 828 + s * 3 + j(i, 2, 3);
-      const ex = T[0] + 3 + s * 6 + j(i, 3, 3), ey = T[1] - 4 - s * 5 + j(i, 4, 3);
-      const cx = (sx + ex) / 2 - 16 - li * 4, cy = (sy + ey) / 2 - 22;
+      const sx = 392 - li * 6 + j(i, 1, 6), sy = 826 + s * 4 + j(i, 2, 3);
+      const ex = t[0] + 6 + s * 5, ey = t[1] - 6 - s * 4;
+      const cx = (sx + ex) / 2 - 18 + j(i, 3, 6), cy = Math.min(sy, ey) + 8;
       tel += `M${sx.toFixed(1)},${sy.toFixed(1)} Q${cx.toFixed(1)},${cy.toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)} `;
     }
   });
-  // sol yan: tepeden favoriye asagi akar
-  for (let s = 0; s < 4; s++) { const i = 50 + s; tel += `M${(312 - s * 14 + j(i, 1, 4)).toFixed(1)},${(824 + s * 4).toFixed(1)} Q${(246 + s * 3).toFixed(1)},${(870 + s * 6).toFixed(1)} ${(252 + s * 4 + j(i, 2, 3)).toFixed(1)},${(940 + s * 14).toFixed(1)} `; }
-  // sag yan: ayrimdan saga ve asagi
-  for (let s = 0; s < 4; s++) { const i = 70 + s; tel += `M${(390 + s * 6 + j(i, 1, 4)).toFixed(1)},${(830 + s * 3).toFixed(1)} Q${(426 - s * 2).toFixed(1)},${(870 + s * 8).toFixed(1)} ${(400 + s * 5 + j(i, 2, 3)).toFixed(1)},${(940 + s * 14).toFixed(1)} `; }
+  // tutam ayrim cizgileri (oyuklardan yukari, koyu)
+  let ayrim = '';
+  N.slice(1).forEach((n, i) => { ayrim += `M${n[0]},${n[1]} Q${n[0] + 6 - i * 2},${n[1] - 30} ${n[0] + 30 - i * 4},${n[1] - 56} `; });
+  // yanlar: sol yan favoriye, sag yan asagi
+  for (let s = 0; s < 3; s++) { const i = 50 + s; tel += `M${(300 - s * 12 + j(i, 1, 4)).toFixed(1)},${(818 + s * 6).toFixed(1)} Q${(246 + s * 4).toFixed(1)},${(866 + s * 6).toFixed(1)} ${(250 + s * 4).toFixed(1)},${(944 + s * 12).toFixed(1)} `; }
+  for (let s = 0; s < 3; s++) { const i = 70 + s; tel += `M${(398 + s * 6 + j(i, 1, 4)).toFixed(1)},${(832 + s * 4).toFixed(1)} Q${(428 - s * 3).toFixed(1)},${(872 + s * 8).toFixed(1)} ${(412 + s * 2).toFixed(1)},${(934 + s * 12).toFixed(1)} `; }
   const back = `
-    <g filter="url(#pencil)"><path d="${BACK}" fill="#3e332d"/></g>
-    <g filter="url(#rough)"><path d="${BACK}" fill="none" stroke="#2a221e" stroke-width="3"/></g>`;
+    <g filter="url(#pencil)"><path d="${BACK}" fill="#2c1409"/></g>
+    <g filter="url(#rough)"><path d="${BACK}" fill="none" stroke="#241b16" stroke-width="3"/></g>`;
   const front = `
     <clipPath id="sonHairClip"><path d="${SIL}"/></clipPath>
-    <g filter="url(#pencil)"><path d="${SIL}" fill="#4a3d36"/></g>
+    <g filter="url(#pencil)"><path d="${SIL}" fill="#3a1c0b"/></g>
     <g clip-path="url(#sonHairClip)">
-      <!-- isik: tepe ve sol yan -->
-      <g filter="url(#rough)" fill="none" stroke="#86766b" stroke-linecap="round" opacity="0.55">
-        <path d="M368,826 Q306,826 262,872" stroke-width="7"/><path d="M352,840 Q300,846 270,894" stroke-width="5"/><path d="M330,818 Q290,824 254,858" stroke-width="4"/>
-        <path d="M398,836 Q418,850 418,872" stroke-width="4" opacity="0.6"/>
+      <!-- isik: tepe-sol, tutamlarin sirtinda -->
+      <g filter="url(#pencil)" fill="none" stroke="#a0704a" stroke-linecap="round" opacity="0.55">
+        <path d="M372,822 Q318,818 272,858" stroke-width="10"/>
+        <path d="M356,846 Q326,852 304,880" stroke-width="6"/><path d="M386,850 Q366,858 356,880" stroke-width="5"/>
       </g>
-      <!-- kenarlarda koyu tarama -->
-      <path d="M396,836 C430,856 442,920 420,990 L392,990 C404,940 404,880 386,846 Z" fill="url(#hatch)" opacity="0.45"/>
-      <path d="M240,900 C238,940 248,970 256,990 L270,990 C266,960 262,930 262,900 Z" fill="url(#hatch)" opacity="0.4"/>
-      <!-- tel tel akis -->
-      <path d="${tel}" filter="url(#rough)" fill="none" stroke="#2a221e" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+      <!-- golge: sag yan ve perçem alti -->
+      <path d="M404,840 C434,864 440,930 416,986 L398,986 C410,940 408,884 392,852 Z" fill="url(#hatch)" opacity="0.5"/>
+      <path d="M240,896 C238,936 248,966 258,990 L270,990 C266,960 262,930 262,900 Z" fill="url(#hatch)" opacity="0.4"/>
+      <path d="${ayrim}" filter="url(#rough)" fill="none" stroke="#1f1712" stroke-width="2.6" stroke-linecap="round" opacity="0.8"/>
+      <path d="${tel}" filter="url(#rough)" fill="none" stroke="#1f1712" stroke-width="1.7" stroke-linecap="round" opacity="0.55"/>
     </g>
-    <g filter="url(#rough)" fill="none" stroke="#2a221e" stroke-linecap="round" stroke-linejoin="round">
+    <g filter="url(#rough)" fill="none" stroke="#241b16" stroke-linecap="round" stroke-linejoin="round">
       <path d="${SIL}" stroke-width="3.5"/>
-      <path d="M330,815 q4,-14 18,-18 M354,815 q6,-10 18,-10 M262,844 q-10,-4 -14,-14" stroke-width="2"/>
+      <!-- tepede iki asi tel -->
+      <path d="M352,808 q6,-14 20,-16 M336,808 q2,-10 10,-14" stroke-width="2"/>
     </g>`;
   return { back, front };
 }
 
-// ---------- ANNE: BASORTUSU ----------
-// Tepede hacim; on kenar alni kasin ~30 px ustunden orter, yanaklardan iner (koyu serit);
-// cene altinda ignelenir, gogse ucgen dokum, omuzlara dokulur. Kivrimlar basin formunu izler.
+// ---------- ANNE: BASORTUSU (yemeni) ----------
+// Basin formunu saran yumusak ortu: tepede hafif hacim, alinda kasin ~35 px ustunde katlanmis kenar,
+// yanaklari sarar, cene altinda ignelenir; gogse kisa ucgen dokum, uclar omuzlara duser (paltodan ayri okunur).
 function basortusuAnne() {
-  const OUT = 'M722,826 C772,824 814,844 828,884 C840,920 834,962 822,1002 C812,1040 800,1070 798,1096 C818,1112 846,1140 860,1180 C866,1200 866,1222 860,1240 C844,1244 820,1230 804,1226 C788,1222 756,1262 726,1272 C696,1264 658,1222 642,1226 C626,1230 600,1244 584,1240 C578,1222 578,1200 584,1180 C598,1140 626,1112 646,1096 C642,1070 630,1040 620,1002 C608,962 604,920 616,884 C630,844 672,824 722,826 Z';
-  const HOLE = 'M660,962 C659,938 668,922 692,918 Q721,912 750,918 C774,922 783,938 782,962 C786,1000 780,1034 763,1058 C750,1074 736,1080 721,1080 C706,1080 692,1074 679,1058 C662,1034 656,1000 660,962 Z';
+  const OUT = 'M721,836 C770,834 806,856 818,896 C828,930 826,968 816,1004 C806,1036 794,1062 790,1088 C816,1102 846,1124 856,1160 C860,1180 858,1200 850,1214 C830,1208 808,1200 790,1196 C772,1212 748,1236 722,1250 C696,1236 672,1212 654,1196 C636,1200 614,1208 594,1214 C586,1200 584,1180 588,1160 C598,1124 626,1102 652,1088 C648,1062 636,1034 626,1004 C616,968 614,930 624,896 C636,856 672,834 721,836 Z';
+  const HOLE = 'M662,958 C660,932 678,912 721,910 C764,912 782,932 780,958 C786,996 782,1032 768,1056 C754,1078 738,1088 721,1088 C704,1088 688,1078 674,1056 C660,1032 656,996 662,958 Z';
   const BOTH = OUT + ' ' + HOLE;
   const kiv = [
-    // tepe: yay gibi
-    'M650,884 Q722,842 798,880', 'M676,860 Q724,840 774,852', 'M634,932 Q642,888 690,866', 'M812,930 Q806,892 770,872',
-    // yanlar: asagi akan
-    'M628,930 C624,990 634,1046 652,1096', 'M814,930 C820,990 808,1046 792,1096',
+    // tepe: kafatasini izleyen yaylar
+    'M652,892 Q721,852 792,890', 'M640,930 Q650,884 700,862',
+    // yanlar: sakaktan cene hizasina
+    'M636,936 C632,990 640,1040 652,1086', 'M806,936 C812,990 802,1040 790,1086',
     // cene alti sarma
-    'M664,1084 Q721,1112 778,1084', 'M652,1100 Q721,1132 792,1100',
+    'M668,1094 Q721,1118 774,1094',
     // igneden gogse ucgen dokum
-    'M714,1110 C704,1150 690,1190 666,1234', 'M721,1112 C717,1160 716,1214 722,1262', 'M730,1110 C744,1150 762,1192 784,1232',
+    'M712,1112 C700,1150 684,1180 664,1200', 'M722,1114 C720,1160 720,1208 722,1240', 'M732,1112 C746,1150 760,1180 780,1200',
     // omuzlar
-    'M800,1110 C826,1136 846,1176 846,1236', 'M790,1136 C806,1166 816,1200 820,1230',
-    'M642,1110 C616,1136 596,1176 596,1238', 'M652,1136 C636,1166 626,1200 622,1232'
+    'M798,1106 C822,1130 838,1160 842,1204', 'M646,1106 C622,1130 606,1160 602,1204'
   ].join(' ');
   return `
     <clipPath id="momScarfClip"><path d="${BOTH}" clip-rule="evenodd"/></clipPath>
-    <g filter="url(#pencil)"><path id="momScarfShape" d="${BOTH}" fill="#a89092" fill-rule="evenodd"/></g>
+    <linearGradient id="momHemFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0.55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+    <mask id="momHemMask" maskUnits="userSpaceOnUse" x="600" y="880" width="240" height="180"><rect x="600" y="880" width="240" height="180" fill="url(#momHemFade)"/></mask>
+    <g filter="url(#pencil)"><path id="momScarfShape" d="${BOTH}" fill="#bba6a3" fill-rule="evenodd"/></g>
     <g clip-path="url(#momScarfClip)">
       <!-- isik: tepe sol -->
-      <path d="M640,900 Q668,852 734,842" stroke="#c4afae" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.5" filter="url(#pencil)"/>
-      <!-- golge: sag yan, cene alti -->
-      <path d="M806,866 C842,910 836,1004 818,1096 C842,1120 866,1160 868,1246 L826,1238 C822,1160 794,1110 796,1040 C800,980 812,920 790,876 Z" fill="#7a6264" opacity="0.22"/>
-      <path d="M806,866 C842,910 836,1004 818,1096 C842,1120 866,1160 868,1246 L826,1238 C822,1160 794,1110 796,1040 C800,980 812,920 790,876 Z" fill="url(#hatch)" opacity="0.22"/>
-      <path d="M660,1076 Q721,1124 784,1076 L800,1112 Q721,1158 644,1112 Z" fill="url(#hatch)" opacity="0.25"/>
-      <!-- on kenar seridi -->
-      <path d="${HOLE}" fill="none" stroke="#8b7173" stroke-width="22"/>
-      <path d="${HOLE}" fill="none" stroke="#5a4446" stroke-width="1.8" opacity="0.55" transform="translate(721 997) scale(1.175 1.133) translate(-721 -997)"/>
+      <path d="M638,920 Q656,862 730,846" stroke="#d9c9c4" stroke-width="16" fill="none" stroke-linecap="round" opacity="0.55" filter="url(#pencil)"/>
+      <!-- golge: sag yan, cene alti, dokum ici -->
+      <path d="M800,870 C836,912 830,1004 814,1090 C840,1116 860,1160 862,1220 L830,1216 C826,1160 800,1120 798,1050 C800,990 808,920 786,878 Z" fill="#7a6264" opacity="0.25"/>
+      <path d="M800,870 C836,912 830,1004 814,1090 C840,1116 860,1160 862,1220 L830,1216 C826,1160 800,1120 798,1050 C800,990 808,920 786,878 Z" fill="url(#hatch)" opacity="0.2"/>
+      <path d="M664,1084 Q721,1134 778,1084 Q792,1104 784,1118 Q721,1152 660,1118 Q650,1104 664,1084 Z" fill="#7a6264" opacity="0.2" filter="url(#pencil)"/>
+      <!-- alinda katlanmis kenar: acik serit + kat cizgisi (yalnizca ust kisimda) -->
+      <g mask="url(#momHemMask)">
+        <path d="${HOLE}" fill="none" stroke="#d6c6c1" stroke-width="30" opacity="0.8" filter="url(#pencil)"/>
+        <path d="${HOLE}" fill="none" stroke="#6b5658" stroke-width="2" opacity="0.6" transform="translate(721 999) scale(1.15 1.11) translate(-721 -999)" filter="url(#rough)"/>
+      </g>
       <g id="momFlowers"></g>
-      <path d="${kiv}" filter="url(#rough)" fill="none" stroke="#6b5658" stroke-width="2.3" stroke-linecap="round" opacity="0.6"/>
+      <path d="${kiv}" filter="url(#rough)" fill="none" stroke="#6b5658" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
     </g>
     <g filter="url(#rough)" fill="none" stroke="#3a2f28" stroke-linecap="round" stroke-linejoin="round">
       <path d="${OUT}" stroke-width="4"/>
-      <path d="${HOLE}" stroke-width="3.5"/>
+      <path d="${HOLE}" stroke-width="3"/>
       <!-- igne -->
-      <path d="M712,1098 L728,1104" stroke="#6b625c" stroke-width="2"/>
-      <circle cx="711" cy="1097" r="4.5" fill="#d9d1c6" stroke-width="2"/>
+      <path d="M714,1104 L730,1110" stroke="#6b625c" stroke-width="2"/>
+      <circle cx="713" cy="1103" r="4.5" fill="#e6dfd4" stroke-width="2"/>
     </g>`;
 }
 // 5 yaprakli kucuk soluk cicekler; yalnizca kumasin ic kisminda (yuz ve kenarlardan en az 15 px uzak)
@@ -337,7 +354,7 @@ function cicekler(shape) {
   let g = '';
   for (let gy = 846, r = 0; gy < 1262; gy += 30, r++) for (let gx = 590 + (r % 2) * 17; gx < 860; gx += 34) {
     const i = r * 40 + gx;
-    if (rnd(i, 9) < 0.42) continue;
+    if (rnd(i, 9) < 0.55) continue;
     const x = gx + (rnd(i, 1) - 0.5) * 18, y = gy + (rnd(i, 2) - 0.5) * 16;
     let inside = ok(x, y);
     for (let a = 0; a < 8 && inside; a++) inside = ok(x + 15 * Math.cos(a * Math.PI / 4), y + 15 * Math.sin(a * Math.PI / 4));
@@ -347,7 +364,7 @@ function cicekler(shape) {
     for (let p = 0; p < 5; p++) g += `<ellipse cx="0" cy="-4.6" rx="2.9" ry="4.3" transform="rotate(${p * 72})" fill="#8c7275"/>`;
     g += `<circle r="1.8" fill="#d8c9bf"/></g>`;
   }
-  return `<g opacity="0.55">${g}</g>`;
+  return `<g opacity="0.4">${g}</g>`;
 }
 {
   const h = sacOgul();
