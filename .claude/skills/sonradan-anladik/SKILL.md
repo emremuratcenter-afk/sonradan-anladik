@@ -1,6 +1,6 @@
 ---
 name: sonradan-anladik
-description: "Sonradan Anladık" Instagram Reels serisi için bölüm üretir, sahne çizer veya düzeltir. Stil seçimi, senaryodan kurguya, kare render ve kontrol, ses ve altyazı ile MP4 teslimi. Patron "/sonradan-anladik" dediğinde ya da bir bölüm, sahne veya stil üzerinde çalışırken kullan.
+description: Sonradan Anladık Instagram Reels serisi için bölüm üretir, sahne çizer veya düzeltir. Stil seçimi, senaryodan kurguya, kare render ve kontrol, ses ve altyazı ile MP4 teslimi. Patron "/sonradan-anladik" dediğinde ya da bir bölüm, sahne veya stil üzerinde çalışırken kullan.
 ---
 
 # Sonradan Anladık · üretim skill'i
