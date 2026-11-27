@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<style>html,body{margin:0;background:#f3ead8;overflow:hidden}svg{display:block}</style>
+</head>
+<body>
+<!-- Alternatif 2 · Kalem + suluboya (eskiz defteri): ince sepya murekkep, cizgiden kaymis seffaf suluboya,
+     kenarlari kagida dagilan sayfa. Renk bilerek az; doygun tek renk iki altin para. Yuzler yalin (goz ve burun izi). -->
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+  <filter id="kagit" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.004 0.006" numOctaves="3" seed="2" result="a"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="9" result="b"/>
+    <feColorMatrix in="a" type="matrix" values="0 0 0 0 0.55  0 0 0 0 0.45  0 0 0 0 0.32  0 0 0 0.10 0" result="aa"/>
+    <feColorMatrix in="b" type="matrix" values="0 0 0 0 0.4  0 0 0 0 0.33  0 0 0 0 0.25  0 0 0 0.14 -0.02" result="bb"/>
+    <feMerge><feMergeNode in="aa"/><feMergeNode in="bb"/></feMerge>
+  </filter>
+  <!-- murekkep: hafif titrek -->
+  <filter id="murekkep" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <!-- suluboya: puruzlu kenar, kuruyunca koyulasan kenar, pigment tanesi -->
+  <filter id="boya" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="3" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="16" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feMorphology in="d" operator="erode" radius="3" result="ic"/>
+    <feComposite in="d" in2="ic" operator="out" result="kenar"/>
+    <feColorMatrix in="kenar" type="matrix" values="0.62 0 0 0 0  0 0.6 0 0 0  0 0 0.62 0 0  0 0 0 0.9 0" result="kenarK"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="12" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0.5  0 0 0 0 0.45  0 0 0 0 0.4  0.9 0 0 0 -0.25" result="gA"/>
+    <feComposite in="gA" in2="d" operator="in" result="gIn"/>
+    <feBlend in="gIn" in2="d" mode="multiply" result="tane"/>
+    <feMerge><feMergeNode in="tane"/><feMergeNode in="kenarK"/></feMerge>
+  </filter>
+  <!-- sayfa kenari: boya kenarlara dogru kagida dagilir -->
+  <filter id="dagil" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="4" seed="21" result="n"/>
+    <feGaussianBlur in="SourceGraphic" stdDeviation="40" result="bl"/>
+    <feDisplacementMap in="bl" in2="n" scale="160" xChannelSelector="R" yChannelSelector="G" result="dd"/>
+    <feComponentTransfer in="dd"><feFuncA type="discrete" tableValues="0 0 0 1 1 1 1 1"/></feComponentTransfer>
+  </filter>
+  <mask id="sayfa" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920">
+    <rect x="70" y="330" width="940" height="1270" rx="80" fill="#fff" filter="url(#dagil)"/>
+  </mask>
+  <radialGradient id="para" cx="0.38" cy="0.32" r="0.85"><stop offset="0" stop-color="#fff3b8"/><stop offset="0.5" stop-color="#f2b81e"/><stop offset="1" stop-color="#b37a08"/></radialGradient>
+</defs>
+
+<rect width="1080" height="1920" fill="#f4ecdb"/>
+
+<!-- ======== SULUBOYA (cizgiden 3-4 px kaymis, carpma ile) ======== -->
+<g mask="url(#sayfa)">
+  <g style="mix-blend-mode:multiply" transform="translate(5 4)">
+    <!-- arka cam: sabah sokagi, soguk-sicak iki yikama -->
+    <g filter="url(#boya)" opacity="0.5"><path d="M392,628 H704 V856 H392 Z" fill="#a9c3d3"/></g>
+    <g filter="url(#boya)" opacity="0.42"><path d="M400,760 L470,700 L520,730 L560,690 L620,720 L700,700 V856 H400 Z" fill="#c8b48e"/></g>
+    <!-- yan camlar -->
+    <g filter="url(#boya)" opacity="0.4"><path d="M84,560 L318,650 L318,900 L84,990 Z" fill="#b8cdd8"/></g>
+    <g filter="url(#boya)" opacity="0.4"><path d="M996,560 L762,650 L762,900 L996,990 Z" fill="#b8cdd8"/></g>
+    <!-- tavan ve duvarlar: tek sicak bej, golgede menekse -->
+    <g filter="url(#boya)" opacity="0.2"><path d="M60,330 H1020 L704,628 H392 Z" fill="#d8c4a0"/></g>
+    <g filter="url(#boya)" opacity="0.16"><path d="M60,330 L392,628 L392,860 L60,1180 Z M1020,330 L704,628 L704,860 L1020,1180 Z" fill="#9d8aa6"/></g>
+    <!-- perde -->
+    <g filter="url(#boya)" opacity="0.45"><path d="M84,548 L318,640 L318,676 Q260,690 200,650 Q140,640 84,600 Z M996,548 L762,640 L762,676 Q820,690 880,650 Q940,640 996,600 Z" fill="#b5675a"/></g>
+    <!-- koltuk -->
+    <g filter="url(#boya)" opacity="0.32"><path d="M110,1040 Q540,1010 970,1040 L976,1190 Q540,1170 104,1196 Z" fill="#8c6a55"/></g>
+    <!-- ogul: lacivert kapusonlu (hafif), sac koyu sepya kutle -->
+    <g filter="url(#boya)" opacity="0.4"><path d="M262,1040 Q324,1060 380,1030 Q440,1040 470,1090 Q486,1160 484,1300 L478,1390 Q400,1400 300,1380 Q330,1340 300,1300 Q260,1200 262,1040 Z" fill="#5f7390"/></g>
+    <g filter="url(#boya)" opacity="0.62"><path d="M262,860 Q258,790 330,782 Q402,786 412,850 Q414,880 406,904 Q392,850 360,846 Q320,860 290,850 Q276,876 270,910 Q258,890 262,860 Z" fill="#4e3b30"/></g>
+    <g filter="url(#boya)" opacity="0.18"><path d="M272,880 Q270,960 338,992 Q404,962 404,880 Q400,850 338,850 Q276,850 272,880 Z" fill="#d9a585"/></g>
+    <!-- anne: soluk gul basortusu, murdum palto, el cildi -->
+    <g filter="url(#boya)" opacity="0.38"><path d="M640,840 Q646,770 724,764 Q806,768 812,846 Q820,920 806,990 Q850,1030 880,1080 L700,1110 L600,1080 Q630,1030 642,990 Q632,920 640,840 Z" fill="#b98c8c"/></g>
+    <g filter="url(#boya)" opacity="0.38"><path d="M700,1100 Q790,1080 860,1110 Q880,1180 880,1330 L882,1390 Q800,1400 720,1380 Q740,1340 720,1300 Q700,1200 700,1100 Z" fill="#7a5a72"/></g>
+    <g filter="url(#boya)" opacity="0.2"><path d="M672,880 Q676,966 726,986 Q776,966 780,880 Q774,836 726,834 Q676,838 672,880 Z" fill="#d9a585"/></g>
+    <g filter="url(#boya)" opacity="0.42"><path d="M542,1270 Q580,1246 640,1250 Q690,1258 690,1290 Q680,1314 620,1316 Q560,1314 542,1296 Z" fill="#d8a080"/></g>
+    <g filter="url(#boya)" opacity="0.25"><path d="M200,1384 Q336,1360 476,1384 L466,1560 H214 Z" fill="#6f6a66"/></g>
+    <g filter="url(#boya)" opacity="0.25"><path d="M584,1384 Q730,1360 880,1384 L870,1560 H598 Z" fill="#6e5a66"/></g>
+    <!-- bordo orgu manset -->
+    <g filter="url(#boya)" opacity="0.6"><path d="M676,1236 Q700,1230 716,1246 L718,1300 Q700,1310 680,1302 Z" fill="#7d2a2e"/></g>
+  </g>
+  <!-- basortusunde kucuk boya noktalari (cicek) -->
+  <g id="cicek" style="mix-blend-mode:multiply" opacity="0.55"></g>
+</g>
+
+<!-- ======== MUREKKEP ======== -->
+<mask id="figurDisi" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920"><rect width="1080" height="1920" fill="#fff"/><path d="M262,860 Q256,780 336,776 Q416,780 412,880 Q406,966 360,992 L360,1022 Q424,1030 458,1074 Q484,1110 484,1250 L480,1600 L190,1600 L188,1250 Q190,1110 214,1074 Q250,1030 312,1022 L312,992 Q262,966 262,860 Z M640,846 Q646,764 726,760 Q810,766 814,846 Q822,920 810,990 Q830,1040 862,1076 Q876,1100 878,1140 L886,1600 L572,1600 L578,1140 Q584,1090 600,1080 Q626,1040 642,990 Q630,920 640,846 Z M500,1240 H720 V1330 H500 Z" fill="#000"/></mask>
+<g mask="url(#figurDisi)"><g filter="url(#murekkep)" fill="none" stroke="#4a3427" stroke-linecap="round" stroke-linejoin="round" id="arkaCizgi"></g></g>
+<g filter="url(#murekkep)" fill="none" stroke="#4a3427" stroke-linecap="round" stroke-linejoin="round" id="cizgi"></g>
+
+<!-- ======== CANLI NESNE: iki para (tam doygun, kagit beyazi parlak nokta) ======== -->
+<g id="paralar">
+  <circle cx="606" cy="1262" r="70" fill="#ffd34a" opacity="0.18"/>
+  <g filter="url(#murekkep)">
+    <ellipse cx="588" cy="1270" rx="30" ry="15" fill="url(#para)" stroke="#6b4a10" stroke-width="2.4"/>
+    <ellipse cx="626" cy="1258" rx="30" ry="15" fill="url(#para)" stroke="#6b4a10" stroke-width="2.4"/>
+    <ellipse cx="626" cy="1256" rx="18" ry="8" fill="none" stroke="#a87410" stroke-width="1.6"/>
+    <path d="M612,1250 q6,-4 12,-3" stroke="#fffbe8" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+</g>
+
+<!-- el yazisi notlar -->
+<g font-family="Caveat" fill="#4a3427">
+  <text x="96" y="262" font-size="40" transform="rotate(-2 96 262)">27 Kasım · sabah 7.40 · 14 numaralı dolmuş</text>
+  <text x="980" y="300" font-size="30" text-anchor="end" opacity="0.7">soğuk, güneşli</text>
+  <g id="yazi"></g>
+</g>
+<rect width="1080" height="1920" filter="url(#kagit)" style="mix-blend-mode:multiply" pointer-events="none"/>
+</svg>
+<script>
+const clamp = x => Math.max(0, Math.min(1, x));
+const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const rnd = (i, k) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
+// cizgi: [genislik, d]. Kose tasmalari ve ara yer bosluklari elle.
+const L = (w, d, o = 1) => `<path d="${d}" stroke-width="${w}" opacity="${o}"/>`;
+function arkaCizgiler() {
+  const g = [];
+  g.push(L(2, 'M40,322 L1040,334'), L(1.8, 'M52,318 L404,636'), L(1.8, 'M1030,326 L694,634'));
+  g.push(L(2.2, 'M384,624 L712,628 M392,616 L388,866 M704,620 L708,862 M378,858 L716,860'));
+  g.push(L(1.4, 'M404,752 L470,698 L520,728 L560,688 L622,718 L700,698', 0.8), L(1.2, 'M560,688 L560,640 M556,640 l4,-18 l4,18', 0.7));
+  g.push(L(1.6, 'M78,552 L322,644 L324,906 L80,1000 M70,548 L80,1010'), L(1.6, 'M1002,552 L758,644 L756,906 L1000,1000 M1010,548 L1000,1010'));
+  g.push(L(1.3, 'M80,600 Q140,640 200,650 Q260,690 320,676 M1000,600 Q940,640 880,650 Q820,690 760,676', 0.9));
+  for (let i = 0; i < 6; i++) { const x = 110 + i * 40, y = 612 + i * 15; g.push(L(1.2, `M${x},${y} l0,22 M${x - 4},${y + 24} q4,10 8,0`, 0.8)); const xr = 970 - i * 40; g.push(L(1.2, `M${xr},${y} l0,22 M${xr - 4},${y + 24} q4,10 8,0`, 0.8)); }
+  [[300, 420], [540, 470], [780, 420]].forEach(([x, y]) => g.push(L(1.6, `M${x},${y - 80} L${x},${y} M${x - 20},${y} q0,34 20,36 q20,-2 20,-36 Z`)));
+  g.push(L(2.4, 'M100,1046 Q540,1006 980,1044 M108,1040 L96,1580 M972,1040 L986,1580'), L(1.2, 'M140,1080 Q540,1050 940,1078', 0.6));
+  g.push(L(1.4, 'M110,1190 Q540,1168 970,1186', 0.7));
+  return g.join('');
+}
+function cizgiler(t) {
+  const g = [];
+  // ogul
+  g.push(L(2.6, 'M266,880 Q262,968 336,996 Q406,966 408,880'));
+  g.push(L(2.6, 'M262,862 Q256,790 330,780 Q404,784 414,850 Q418,880 408,906'));
+  g.push(L(1.6, 'M290,850 Q312,820 360,846 M300,842 Q330,800 380,818 M318,808 l-12,-16 M344,804 l4,-18', 0.85));
+  g.push(L(2.2, 'M296,906 l18,1 M352,904 l18,-2'));
+  g.push(L(2, 'M336,918 q-6,18 4,22'), L(2, 'M326,962 q10,4 20,0', 0.8));
+  g.push(L(1.6, 'M260,890 q-14,0 -12,18 q2,14 14,12 M410,890 q14,0 12,18 q-2,14 -14,12'));
+  g.push(L(2.2, 'M312,994 L312,1022 M360,994 L360,1022'));
+  g.push(L(2.6, 'M312,1022 Q250,1030 214,1074 Q192,1110 190,1250 L196,1380 M360,1022 Q424,1030 458,1074 Q482,1110 484,1250 L478,1380'));
+  g.push(L(2.2, 'M300,1020 Q336,1054 372,1020'), L(1.6, 'M322,1044 L318,1110 M352,1044 L356,1110', 0.85));
+  g.push(L(2.2, 'M238,1130 L240,1270 Q248,1310 304,1316 M434,1130 L432,1270 Q424,1310 370,1316'));
+  g.push(L(2.2, 'M300,1314 Q336,1334 374,1314 Q352,1298 336,1302 Q318,1298 300,1314'));
+  g.push(L(2.2, 'M196,1380 Q336,1350 478,1380 M200,1384 Q206,1470 214,1560 M474,1384 Q470,1470 466,1560 M336,1372 L334,1560'), L(1.4, 'M250,1440 q20,-8 40,0 M380,1440 q20,-8 40,0', 0.6));
+  // anne
+  g.push(L(2.6, 'M644,846 Q646,770 726,764 Q806,770 810,846 Q818,920 806,992 Q840,1040 866,1080'));
+  g.push(L(2.6, 'M644,846 Q634,920 646,992 Q624,1040 600,1080'));
+  g.push(L(2, 'M672,866 Q676,968 726,988 Q776,968 782,866 Q760,836 726,836 Q690,838 672,866'));
+  g.push(L(1.4, 'M664,850 Q726,820 790,850', 0.8), L(1.6, 'M690,1000 Q726,1060 760,1000 M726,990 L724,1120', 0.75));
+  g.push(L(2.2, 'M690,898 q12,6 24,2 M742,900 q12,4 24,-2'));
+  g.push(L(1.6, 'M688,884 q14,-8 28,-2 M740,882 q14,-6 28,2', 0.7));
+  g.push(L(2, 'M726,910 q-6,20 6,24'), L(1.8, 'M712,958 q14,6 28,0', 0.9), L(1.2, 'M700,940 q-4,14 4,24 M754,940 q4,14 -4,24', 0.6));
+  g.push(L(2.6, 'M600,1080 Q584,1100 580,1150 L578,1380 M866,1080 Q878,1100 880,1150 L882,1380'));
+  g.push(L(2.2, 'M852,1150 L848,1290 Q834,1330 790,1334 Q772,1318 794,1306'));
+  g.push(L(2.2, 'M580,1380 Q730,1350 882,1380 M584,1384 Q590,1470 598,1560 M878,1384 Q874,1470 870,1560 M730,1372 L728,1560'), L(1.4, 'M640,1440 q20,-8 40,0 M770,1440 q20,-8 40,0', 0.6), L(1.2, 'M760,1150 l2,4 M762,1250 l2,4', 0.8));
+  const k = smooth((t - 0.3) / 0.9);
+  g.push(L(2.6, `M672,1110 Q700,1190 712,${1248 - 6 * k}`), L(2.6, 'M616,1100 Q648,1180 676,1240'));
+  g.push(L(2.4, 'M676,1238 Q700,1228 716,1246 L718,1300 Q700,1310 680,1302 Z'));
+  g.push(L(1.2, 'M684,1250 v46 M694,1246 v52 M704,1246 v54', 0.7));
+  g.push(L(2.6, 'M680,1262 Q640,1246 596,1252 Q556,1258 542,1278 Q536,1298 558,1308 Q602,1320 652,1312 Q678,1304 684,1292'));
+  g.push(L(2, 'M550,1272 q-10,8 -4,22 M564,1264 q-12,10 -6,24 M578,1258 q-12,12 -6,26'), L(2.2, 'M664,1262 Q640,1238 614,1244'));
+  return g.join('');
+}
+function cicekler() {
+  let g = '';
+  for (let i = 0; i < 34; i++) {
+    const x = 640 + rnd(i, 1) * 180, y = 790 + rnd(i, 2) * 300;
+    const ins = ((x - 726) / 86) ** 2 + ((y - 910) / 90) ** 2;
+    if (ins < 1.15 || y > 1090 || (y > 1000 && Math.abs(x - 726) < 100)) continue;
+    g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(3 + rnd(i, 3) * 3).toFixed(1)}" fill="#9b5a62"/>`;
+  }
+  return g;
+}
+function yazi(t) {
+  const a = smooth((t - 0.2) / 0.6);
+  const n = Math.floor(a * 31), s = 'Annem yine iki kişilik uzattı.';
+  return `<text x="110" y="1720" font-size="66" transform="rotate(-1.5 110 1720)">${s.slice(0, n)}</text>
+    <path d="M118,1748 Q400,1738 ${118 + 700 * a},1746" stroke="#c9952a" stroke-width="3" fill="none" opacity="${a * 0.8}"/>
+    <text x="960" y="1830" font-size="34" text-anchor="end" opacity="0.65">— Sonradan Anladık</text>`;
+}
+window.renderFrame = f => {
+  const t = f / 30;
+  document.getElementById('arkaCizgi').innerHTML = arkaCizgiler();
+  document.getElementById('cizgi').innerHTML = cizgiler(t);
+  document.getElementById('cicek').innerHTML = cicekler();
+  document.getElementById('yazi').innerHTML = yazi(t);
+  return true;
+};
+document.fonts.ready.then(() => { window.renderFrame(0); window.ready = true; });
+</script>
+</body>
+</html>

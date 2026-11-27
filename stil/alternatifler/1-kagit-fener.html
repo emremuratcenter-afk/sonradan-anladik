@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<style>html,body{margin:0;background:#140603;overflow:hidden}svg{display:block}</style>
+</head>
+<body>
+<!-- Alternatif 1 · Kagit fener: arkadan isikli, katman katman kesik kagit. Profil kadraj, sabah gunesi pencereden sizar.
+     Deger merdiveni: arka katmanlar acik ve yari saydam, on katmanlar koyu. Tek vurgu: iki altin para. -->
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+  <!-- kagit katman: lif dokusu, ustte sicak isik kenari, altta koyu bant, arkaya dusen yumusak golge -->
+  <filter id="kat" x="-10%" y="-10%" width="120%" height="125%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="11" result="b"/>
+    <feOffset in="b" dx="7" dy="16" result="bo"/>
+    <feFlood flood-color="#120400" flood-opacity="0.62"/><feComposite in2="bo" operator="in" result="golge"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9 0.06" numOctaves="2" seed="4" result="lif"/>
+    <feColorMatrix in="lif" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.55 0.42" result="lifA"/>
+    <feComposite in="lifA" in2="SourceGraphic" operator="in" result="lifIn"/>
+    <feBlend in="lifIn" in2="SourceGraphic" mode="multiply" result="dokulu"/>
+    <feOffset in="SourceAlpha" dy="3.5" result="asagi"/>
+    <feComposite in="SourceAlpha" in2="asagi" operator="out" result="ustKenar"/>
+    <feFlood flood-color="#ffcf8a" flood-opacity="0.85"/><feComposite in2="ustKenar" operator="in" result="kenarIsik"/>
+    <feOffset in="SourceAlpha" dy="-5" result="yukari"/>
+    <feComposite in="SourceAlpha" in2="yukari" operator="out" result="altKenar"/>
+    <feFlood flood-color="#000" flood-opacity="0.45"/><feComposite in2="altKenar" operator="in" result="kenarKoyu"/>
+    <feMerge><feMergeNode in="golge"/><feMergeNode in="dokulu"/><feMergeNode in="kenarKoyu"/><feMergeNode in="kenarIsik"/></feMerge>
+  </filter>
+  <!-- isigin kagittan sizmasi: bulutlu hamur dokusu -->
+  <filter id="hamur" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="11"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 0.82  0 0 0 0 0.55  0 0 0 0.55 -0.12"/>
+  </filter>
+  <filter id="bloom" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
+  <filter id="bloomK" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="9"/></filter>
+  <filter id="dof" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.2"/></filter>
+  <radialGradient id="arkaIsik" cx="0.74" cy="0.4" r="0.8">
+    <stop offset="0" stop-color="#fffbea"/><stop offset="0.3" stop-color="#ffe9b8"/><stop offset="0.7" stop-color="#f7c07a"/><stop offset="1" stop-color="#d98a4c"/>
+  </radialGradient>
+  <radialGradient id="duvarIsik" cx="0.75" cy="0.42" r="0.55">
+    <stop offset="0" stop-color="#ffc070" stop-opacity="0.8"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="para" cx="0.38" cy="0.32" r="0.8"><stop offset="0" stop-color="#fff6c4"/><stop offset="0.45" stop-color="#ffc83a"/><stop offset="1" stop-color="#b87a06"/></radialGradient>
+  <radialGradient id="vinyet" cx="0.5" cy="0.45" r="0.78"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.6"/></radialGradient>
+  <linearGradient id="altBant" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c0302" stop-opacity="0"/><stop offset="0.35" stop-color="#0c0302" stop-opacity="0.7"/><stop offset="1" stop-color="#0c0302" stop-opacity="0.95"/></linearGradient>
+</defs>
+
+<g id="kam">
+  <!-- K0 · arka isik paneli (kagidin arkasindaki lamba) -->
+  <rect x="-60" y="-60" width="1200" height="2040" fill="url(#arkaIsik)"/>
+  <rect x="-60" y="-60" width="1200" height="2040" filter="url(#hamur)" style="mix-blend-mode:soft-light"/>
+  <!-- gunes -->
+  <circle cx="820" cy="760" r="64" fill="#fffbe9"/>
+  <circle cx="820" cy="760" r="170" fill="#fff1c2" opacity="0.55" filter="url(#bloom)"/>
+
+  <!-- K1 · uzak sehir: minare, kubbe, cati hatlari (acik, yari saydam, hafif bulanik) -->
+  <g id="uzak" filter="url(#dof)"><g filter="url(#kat)"><path id="uzakYol" fill="#f6cf98" opacity="0.8"/></g></g>
+  <!-- K2 · yakin sehir: binalar, isikli pencere delikleri -->
+  <g id="yakin"><g filter="url(#kat)"><path id="yakinYol" fill="#e2a064" fill-rule="evenodd"/></g></g>
+
+  <!-- K3 · dolmus govdesi: pencere delikleri kesilmis duvar + puskullu dantel perde -->
+  <g filter="url(#kat)">
+    <path id="duvar" fill="#a9532a" fill-rule="evenodd"/>
+    <path id="duvarIsikKatman" fill="url(#duvarIsik)" fill-rule="evenodd"/>
+  </g>
+  <g filter="url(#kat)"><path id="perde" fill="#c0612e" fill-rule="evenodd"/></g>
+  <g filter="url(#kat)"><path id="kulp" fill="#6e2a12" fill-rule="evenodd"/></g>
+
+  <!-- K4 · koltuk sirti -->
+  <g filter="url(#kat)"><path id="koltuk" fill="#6b2b14" fill-rule="evenodd"/></g>
+
+  <!-- K5 · figurler: ogul (solda) ve anne (sagda), profil, saga (soforun tarafina) bakarlar -->
+  <g filter="url(#kat)"><path id="ogul" fill="#2e1008" fill-rule="evenodd"/></g>
+  <g filter="url(#kat)"><path id="anne" fill="#2a0e06" fill-rule="evenodd"/></g>
+  <g filter="url(#kat)"><path id="kol" fill="#2a0e06" fill-rule="evenodd"/></g>
+
+  <!-- canli nesne: iki altin para (isik kaynagi gibi parlar) -->
+  <g id="paralar">
+    <circle id="paraHale" cx="950" cy="1050" r="130" fill="#ffcf55" opacity="0.5" filter="url(#bloom)"/>
+    <g filter="url(#bloomK)" opacity="0.9"><ellipse cx="934" cy="1060" rx="30" ry="12" fill="#ffd34d"/><ellipse cx="966" cy="1052" rx="30" ry="12" fill="#ffd34d"/></g>
+    <g><ellipse cx="934" cy="1060" rx="28" ry="11" fill="url(#para)" stroke="#8a5600" stroke-width="2"/><ellipse cx="934" cy="1058" rx="18" ry="6.5" fill="none" stroke="#c58a10" stroke-width="1.6"/>
+       <ellipse cx="966" cy="1052" rx="28" ry="11" fill="url(#para)" stroke="#8a5600" stroke-width="2"/><ellipse cx="966" cy="1050" rx="18" ry="6.5" fill="none" stroke="#c58a10" stroke-width="1.6"/></g>
+  </g>
+
+  <!-- K6 · on katman: on siranin koltuk sirti, direk, taban (en koyu, opak) -->
+  <g filter="url(#kat)"><path id="on" fill="#170603" fill-rule="evenodd"/></g>
+</g>
+
+<rect width="1080" height="1920" fill="url(#vinyet)"/>
+<rect x="0" y="1560" width="1080" height="360" fill="url(#altBant)"/>
+<g id="yazi"></g>
+</svg>
+<script>
+const rnd = (i, k) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
+const clamp = x => Math.max(0, Math.min(1, x));
+const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const $ = id => document.getElementById(id);
+const R = (x, y, w, h) => `M${x},${y}h${w}v${h}h${-w}Z`;
+const RR = (x, y, w, h, r) => `M${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h - r}Q${x + w},${y + h} ${x + w - r},${y + h}H${x + r}Q${x},${y + h} ${x},${y + h - r}V${y + r}Q${x},${y} ${x + r},${y}Z`;
+
+// ---------- sehir katmanlari (pencere bandinin arkasinda; zamanla kayar) ----------
+function uzakSehir(dx) {
+  let d = 'M-200,1100 ';
+  let x = -200;
+  for (let i = 0; x < 1400; i++) {
+    const w = 60 + rnd(i, 1) * 90, h = 50 + rnd(i, 2) * 90;
+    d += `L${x + dx},${1000 - h} L${x + w + dx},${1000 - h} `;
+    x += w;
+  }
+  d += 'L1400,1100 Z ';
+  // minare ve kubbe
+  const mx = 300 + dx;
+  d += `M${mx - 12},990 L${mx - 12},780 L${mx - 18},770 L${mx + 18},770 L${mx + 12},780 L${mx + 12},990 Z M${mx - 9},770 L${mx},700 L${mx + 9},770 Z `;
+  d += `M${mx + 30},990 L${mx + 30},900 Q${mx + 110},800 ${mx + 190},900 L${mx + 190},990 Z M${mx + 104},826 l6,-26 l6,26 Z`;
+  return d;
+}
+function yakinSehir(dx) {
+  let d = '';
+  let x = -300;
+  for (let i = 0; x < 1500; i++) {
+    const w = 110 + rnd(i, 4) * 120, h = 50 + rnd(i, 5) * 80, top = 1060 - h, X = x + dx;
+    d += `M${X},1100 L${X},${top + 14} L${X + w / 2},${top - 18} L${X + w},${top + 14} L${X + w},1100 Z `;
+    // isikli pencere delikleri
+    for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) {
+      if (rnd(i * 9 + r * 3 + c, 6) < 0.45) continue;
+      const px = X + 16 + c * (w - 32) / 3, py = top + 30 + r * 34;
+      if (py > 1060) continue;
+      d += R(px, py, 14, 18) + ' ';
+    }
+    x += w + 8;
+  }
+  // bir agac
+  const ax = 140 + dx * 1.0;
+  d += `M${ax},1100 L${ax},1010 ` + Array.from({ length: 9 }, (_, k) => { const a = Math.PI * (1.05 + k * 0.11); return `Q${ax + Math.cos(a) * 95},${960 + Math.sin(a) * 95} ${ax + Math.cos(a + 0.12) * 70},${960 + Math.sin(a + 0.12) * 70}`; }).join(' ') + ` L${ax + 8},1010 L${ax + 8},1100 Z`;
+  return d;
+}
+
+// ---------- dolmus duvari: pencere deliklerli ----------
+const PEN = [[40, 560, 430, 520, 28], [500, 560, 540, 520, 28]];   // iki pencere (x,y,w,h,r)
+function duvar() {
+  let d = 'M-60,-60 H1140 V1980 H-60 Z ';
+  PEN.forEach(p => d += RR(...p) + ' ');
+  return d;
+}
+// dantel perde: pencerelerin ustunde dalgali kenar, kesik cicek delikleri, puskuller
+function perde() {
+  let d = '';
+  PEN.forEach(([px, py, pw], j) => {
+    const y0 = py - 6, y1 = py + 70;
+    d += `M${px - 10},${y0} H${px + pw + 10} V${y1 - 20} `;
+    const n = Math.round(pw / 48);
+    for (let k = n; k > 0; k--) { const xa = px + pw * k / n, xb = px + pw * (k - 1) / n; d += `L${xa},${y1 - 20} Q${(xa + xb) / 2},${y1 + 18} ${xb},${y1 - 20} `; }
+    d += `L${px - 10},${y1 - 20} Z `;
+    // kesik desen: kucuk eskenar dortgen + daire delikleri
+    for (let k = 0; k < n; k++) {
+      const cx = px + pw * (k + 0.5) / n, cy = y0 + 34;
+      d += `M${cx},${cy - 12} L${cx + 9},${cy} L${cx},${cy + 12} L${cx - 9},${cy} Z `;
+      d += `M${cx + 24 - 4},${cy - 18} a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 Z `;
+    }
+    // puskuller: her dalganin ucunda ip + damla
+    for (let k = 0; k <= n; k++) {
+      const tx = px + pw * k / n, ty = y1 - 20;
+      d += `M${tx - 1.6},${ty} h3.2 v26 h-3.2 Z M${tx},${ty + 24} q9,10 0,22 q-9,-12 0,-22 Z `;
+    }
+  });
+  return d;
+}
+function kulplar() {
+  let d = '';
+  [[200, 0], [640, 0], [960, 0]].forEach(([x]) => {
+    d += `M${x - 4},380 h8 v120 h-8 Z `;
+    d += `M${x - 30},500 Q${x - 34},560 ${x},566 Q${x + 34},560 ${x + 30},500 Z M${x - 18},508 Q${x - 20},548 ${x},552 Q${x + 20},548 ${x + 18},508 Z `;
+  });
+  // tavan cubugu
+  d += 'M-60,370 H1140 V384 H-60 Z';
+  return d;
+}
+function koltuk() {
+  // alcak koltuk sirti, uzun minder bandi; ust kenarda dikis delikleri
+  let d = 'M-60,1050 Q60,1030 200,1034 H880 Q930,1036 950,1070 V1600 H-60 Z ';
+  for (let x = 20; x < 920; x += 36) d += `M${x},1062 h14 v4 h-14 Z `;
+  return d;
+}
+
+// ---------- figurler (profil, saga bakar) ----------
+function ogul(t) {
+  const bak = 4 * smooth((t - 1.2) / 0.6);   // basini anneye/parasina dogru hafif cevirir
+  return `M196,1340 L196,1250 Q190,1140 228,1090 Q262,1056 300,1048
+    L312,1030 Q300,1012 300,992 Q262,986 258,950 Q246,930 252,900 Q248,858 268,832 Q290,800 330,${796 - bak}
+    Q352,786 372,794 Q366,806 382,806 Q396,800 404,818 Q418,838 414,860 Q420,876 420,890 L438,${914 + bak} Q440,922 430,924
+    L426,928 Q430,944 422,956 Q426,968 414,974 Q400,980 392,978 L388,1000 Q386,1018 398,1032
+    Q452,1046 480,1086 Q512,1140 512,1230 L520,1340 Z
+    M300,900 a10,10 0 1,0 0.1,0 Z M290,824 Q320,812 352,812 L350,818 Q320,818 292,830 Z M306,1056 Q350,1080 388,1040 L392,1046 Q350,1090 302,1062 Z`; // kulak deligi, sac kesigi, yaka kesigi (isik sizar)
+}
+function anne(t) {
+  // basortusu: arkada kat, tepede hacim, onde yuzu cerceveleyen kenar; yuz profili ortunun icinden cikar
+  const ortu = `M566,1340 L568,1150 Q560,1080 574,1020 Q578,960 590,910 Q600,846 646,818 Q694,796 738,808 Q772,820 782,850
+    Q786,866 780,880 L784,898 Q794,912 798,922 L812,944 Q816,952 806,954 L800,956 Q806,964 800,972 Q806,982 796,988
+    Q790,996 776,996 Q770,1004 758,1008 Q770,1030 792,1062 Q812,1090 822,1130 Q836,1200 840,1340 Z`;
+  // yuz ile ortu arasindaki ince kesik (isik sizar) + basortusu cicek delikleri + cene alti kat cizgisi
+  const kesik = `M776,850 Q752,920 770,1000 L762,1002 Q742,920 768,850 Z`;
+  const delik = [[640, 870], [610, 930], [660, 960], [606, 1010], [650, 1040], [618, 1090], [700, 880]].map(([x, y]) => `M${x - 5},${y} a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 Z M${x - 11},${y} a2.5,2.5 0 1,0 5,0 a2.5,2.5 0 1,0 -5,0 Z M${x + 6},${y} a2.5,2.5 0 1,0 5,0 a2.5,2.5 0 1,0 -5,0 Z`).join(' ');
+  const kat = `M700,1040 Q740,1060 760,1104 L754,1108 Q734,1066 696,1046 Z`;
+  return ortu + ' ' + kesik + ' ' + delik + ' ' + kat;
+}
+function kol(t) {
+  // omuzdan one uzanan kol, orgu mansetli bilek, avuc yukari (paralar avucta)
+  const k = smooth((t - 0.3) / 0.9), ex = 770 + 20 * k, hx = 860 + 30 * k, hy = 1100 - 14 * k;
+  return `M700,1080 Q760,1100 ${ex + 30},1140 Q${hx - 40},1132 ${hx - 8},${hy + 6}
+    L${hx - 8},${hy + 30} Q${hx - 60},${hy + 36} ${ex + 10},1190 Q730,1180 690,1150 Z
+    M${hx - 14},${hy - 2} L${hx + 4},${hy - 4} L${hx + 6},${hy + 34} L${hx - 12},${hy + 36} Z
+    M${hx + 2},${hy + 6} Q${hx + 40},${hy + 4} ${hx + 96},${hy - 22} Q${hx + 110},${hy - 26} ${hx + 108},${hy - 14}
+    Q${hx + 98},${hy - 4} ${hx + 82},${hy + 2} Q${hx + 96},${hy + 2} ${hx + 98},${hy + 10} Q${hx + 90},${hy + 22} ${hx + 60},${hy + 26}
+    Q${hx + 30},${hy + 32} ${hx + 4},${hy + 30} Z
+    M${hx - 6},${hy + 2} l3,0 l2,28 l-3,0 Z`; // orgu manset kesigi
+}
+function onKatman() {
+  // sagda on siranin koltuk sirti, solda kapi diregi, altta taban golgesi
+  return `M-60,1980 L-60,1330 Q120,1300 300,1310 Q700,1330 1140,1290 L1140,1980 Z
+    M990,1980 L990,1180 Q992,1140 1030,1132 L1140,1128 L1140,1980 Z
+    M-60,-60 L40,-60 L40,1980 L-60,1980 Z
+    M-60,-60 H1140 V330 Q540,300 -60,330 Z ` + kilim();
+}
+// on koltugun ustune kesik kilim deseni: isik sizan baklava ve kanca motifleri
+function kilim() {
+  let d = '';
+  for (let x = 40; x < 1000; x += 64) {
+    const y = 1385;
+    d += `M${x},${y - 22} L${x + 18},${y} L${x},${y + 22} L${x - 18},${y} Z M${x},${y - 10} L${x + 8},${y} L${x},${y + 10} L${x - 8},${y} Z `;
+    d += `M${x + 30},${y - 4} h4 v8 h-4 Z `;
+  }
+  d += 'M20,1350 H990 V1354 H20 Z M20,1418 H990 V1422 H20 Z ';
+  return d;
+}
+
+function caption(t) {
+  const a = smooth((t - 0.2) / 0.5);
+  return `<g opacity="${a}">
+    <text x="540" y="1742" text-anchor="middle" font-family="Crimson Text" font-size="62" fill="#fbe9cc" style="paint-order:stroke" stroke="#0c0302" stroke-width="6" stroke-opacity="0.5">Annem yine</text>
+    <text x="540" y="1818" text-anchor="middle" font-family="Crimson Text" font-size="62" fill="#fbe9cc" style="paint-order:stroke" stroke="#0c0302" stroke-width="6" stroke-opacity="0.5">iki kişilik <tspan fill="#ffd36a" font-style="italic">uzattı.</tspan></text>
+  </g>
+  <text x="540" y="190" text-anchor="middle" font-family="Crimson Text" font-size="30" letter-spacing="12" fill="#ffd9a0" opacity="0.75">SONRADAN ANLADIK</text>`;
+}
+
+window.renderFrame = f => {
+  const t = f / 30;
+  const k = 1 + 0.03 * smooth(t / 5);                         // yavas yaklasma (dolly in)
+  const sway = Math.sin(t * 8.3) * 1.4;                       // dolmus sarsintisi
+  $('kam').setAttribute('transform', `translate(560 1060) scale(${1.16 * k}) translate(-600 ${-920 + sway})`);
+  $('uzakYol').setAttribute('d', uzakSehir(-t * 18));
+  $('yakinYol').setAttribute('d', yakinSehir(-t * 70));
+  $('duvar').setAttribute('d', duvar());
+  $('duvarIsikKatman').setAttribute('d', duvar());
+  $('perde').setAttribute('d', perde());
+  $('kulp').setAttribute('d', kulplar());
+  $('koltuk').setAttribute('d', koltuk());
+  $('ogul').setAttribute('d', ogul(t));
+  $('anne').setAttribute('d', anne(t));
+  $('kol').setAttribute('d', kol(t));
+  $('on').setAttribute('d', onKatman());
+  const fl = 1 + 0.06 * Math.sin(7.3 * t) * Math.sin(3.1 * t);
+  $('paraHale').setAttribute('opacity', 0.5 * fl);
+  $('yazi').innerHTML = caption(t);
+  return true;
+};
+document.fonts.ready.then(() => { window.renderFrame(0); window.ready = true; });
+</script>
+</body>
+</html>

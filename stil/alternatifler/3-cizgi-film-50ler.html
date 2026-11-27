@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<style>html,body{margin:0;background:#f1e6cf;overflow:hidden}svg{display:block}</style>
+</head>
+<body>
+<!-- Alternatif 3 · 50'ler cizgi film (UPA dili): geometrik insanlar, tek renk duzlem arka plan, cizgiden kaymis dolgu,
+     kesik ve nefes alan murekkep, atomik parilti. Duz renk, gradyan yok. Tek vurgu: iki altin para ve isin pervanesi. -->
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+  <filter id="tane" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0 0.18  0 0 0 0.13 0"/>
+  </filter>
+  <filter id="kuru" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.8 0.05" numOctaves="2" seed="8" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -0.9 0.62" result="m"/>
+    <feComposite in="SourceGraphic" in2="m" operator="in"/>
+  </filter>
+  <filter id="cizgi" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="1" seed="3" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="2.5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <radialGradient id="vinyet" cx="0.5" cy="0.48" r="0.75"><stop offset="0.65" stop-color="#5a3a20" stop-opacity="0"/><stop offset="1" stop-color="#5a3a20" stop-opacity="0.35"/></radialGradient>
+</defs>
+<g id="sahne"></g>
+<rect width="1080" height="1920" filter="url(#tane)" style="mix-blend-mode:multiply"/>
+<rect width="1080" height="1920" fill="url(#vinyet)"/>
+</svg>
+<script>
+const clamp = x => Math.max(0, Math.min(1, x));
+const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const backOut = x => { x = clamp(x); const s = 1.9; return 1 + (s + 1) * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2); };
+const rnd = (i, k) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
+const INK = '#2a201c';
+let OFS = [5, 4];  // dolgu kaydi (iki karede bir titrer)
+// sekil = dolgu (kaymis cel) + kesik murekkep cizgisi
+function S(d, fill, w = 4, opts = {}) {
+  const [ox, oy] = opts.noShift ? [0, 0] : OFS;
+  const dash = opts.solid ? '' : `stroke-dasharray="${opts.dash || '160 9 70 7'}"`;
+  return (fill ? `<path d="${d}" fill="${fill}" transform="translate(${ox} ${oy})" ${opts.dry ? 'filter="url(#kuru)"' : ''}/>` : '') +
+    (w ? `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${dash} filter="url(#cizgi)"/>` : '');
+}
+const F = (d, fill, o = 1) => `<path d="${d}" fill="${fill}" opacity="${o}"/>`;   // duz golge duzlemi (cizgisiz)
+const RR = (x, y, w, h, r) => `M${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h - r}Q${x + w},${y + h} ${x + w - r},${y + h}H${x + r}Q${x},${y + h} ${x},${y + h - r}V${y + r}Q${x},${y} ${x + r},${y}Z`;
+const star4 = (x, y, r) => `M${x},${y - r} Q${x + r * 0.16},${y - r * 0.16} ${x + r},${y} Q${x + r * 0.16},${y + r * 0.16} ${x},${y + r} Q${x - r * 0.16},${y + r * 0.16} ${x - r},${y} Q${x - r * 0.16},${y - r * 0.16} ${x},${y - r} Z`;
+
+function arkaPlan(t) {
+  let g = '';
+  g += F('M0,0 H1080 V1920 H0 Z', '#86b8ad');                    // tek renk duzlem: dolmusun ici
+  g += F('M0,1480 H1080 V1920 H0 Z', '#5f8f86');                 // taban bandi
+  g += `<path d="M0,1478 H360 M392,1478 H780 M806,1478 H1080" stroke="${INK}" stroke-width="4" stroke-dasharray="90 12"/>`;
+  // pencere bandi: krem gok, hardal gunes, soyut sehir (zamanla kayar)
+  g += S(RR(70, 520, 940, 330, 40), '#f3e2b4', 4.5);
+  const dx = -t * 40;
+  g += `<g clip-path="url(#pen)">`;
+  g += S('M800,700 a62,62 0 1,0 0.1,0 Z', '#e8b04a', 3.5);
+  for (let i = 0; i < 12; i++) {
+    const x = 40 + i * 100 + dx, w = 60 + rnd(i, 1) * 40, h = 70 + rnd(i, 2) * 110, c = ['#e07b5f', '#d9a441', '#c9b79a', '#7aa0b8'][i % 4];
+    g += S(`M${x},850 V${850 - h} H${x + w} V850 Z`, c, 3, { dash: '120 8' });
+    for (let k = 0; k < 3; k++) g += `<circle cx="${x + w / 2}" cy="${850 - h + 22 + k * 26}" r="5" fill="${INK}" opacity="${(k + i) % 2 ? 0.75 : 0}"/>`;
+  }
+  g += S(`M${300 + dx},850 V680 M${292 + dx},680 L${300 + dx},640 L${308 + dx},680 Z`, '#c9b79a', 3, { solid: true }); // minare cizgisi
+  g += `</g>`;
+  g += `<clipPath id="pen"><path d="${RR(74, 524, 932, 322, 38)}"/></clipPath>`;
+  // tutunma kulplari: tek cizgi ve halka
+  [250, 540, 830].forEach(x => { g += S(`M${x - 5},290 H${x + 5} V444 H${x - 5} Z`, '#c9b79a', 3, { solid: true }); g += S(`M${x},470 m-26,0 a26,26 0 1,0 52,0 a26,26 0 1,0 -52,0 Z`, null, 5, { solid: true }); });
+  // perde: puskullu, kidney kivrimlari
+  let p = 'M70,520 H1010 V570 ';
+  for (let i = 10; i > 0; i--) p += `Q${70 + 94 * i - 47},${612} ${70 + 94 * (i - 1)},570 `;
+  g += S(p + 'Z', '#d36f52', 4, { dash: '200 10' });
+  for (let i = 0; i <= 10; i++) g += `<circle cx="${70 + 94 * i}" cy="592" r="9" fill="#e8b04a" stroke="${INK}" stroke-width="3"/>`;
+  // koltuk
+  g += S(RR(90, 1060, 900, 330, 60), '#b0614a', 4.5);
+  g += F(RR(90, 1290, 900, 100, 50), '#8f4c3a', 0.9);
+  g += S('M90,1300 H990', null, 3, { dash: '50 14' });
+  return g;
+}
+
+function ogul(t) {
+  let g = '';
+  const look = smooth((t - 1.2) / 0.5);
+  // govde: yamuk mont, kapusonlu yaka
+  g += S('M268,1460 L284,1100 Q290,1048 360,1040 Q430,1048 436,1100 L452,1460 Z', '#3f5a7a');
+  g += F('M392,1050 Q430,1060 436,1100 L452,1460 L404,1460 Z', '#2f465f', 0.9);           // golge duzlemi
+  g += S('M318,1044 Q360,1086 402,1044', '#c9b79a', 4);                                     // yaka
+  g += S('M342,1070 L338,1150 M378,1070 L382,1150', null, 3, { solid: true });              // kapusonlu ipleri
+  // kollar: kucakta birlesen eller
+  g += S('M290,1120 Q270,1260 320,1340 L352,1336 Q316,1260 320,1140 Z', '#3f5a7a', 4);
+  g += S('M430,1120 Q450,1260 400,1340 L368,1336 Q404,1260 400,1140 Z', '#3f5a7a', 4);
+  g += S('M330,1340 Q360,1360 392,1340 Q376,1322 360,1326 Q344,1322 330,1340 Z', '#f0c39f', 3.5);
+  // bas: yumurta, burun yuz cizgisinin parcasi (anneye donuk), kulak
+  g += S('M296,930 Q292,840 360,834 Q426,838 426,920 Q428,948 440,962 Q430,970 424,976 Q418,1034 360,1040 Q300,1036 296,930 Z', '#f0c39f', 4);
+  g += S('M296,950 a14,18 0 1,0 0.1,0 Z', '#e8b296', 3.5, { solid: true });
+  // sac: duz bir kapak, zikzak percem
+  g += S('M290,920 Q282,830 360,822 Q440,826 432,912 L414,880 L398,904 L382,872 L364,900 L346,868 L330,896 L314,870 Z', '#3b2a22', 4);
+  // goz ve kas: merakla anneye/paraya bakar
+  const ex = 4 * look;
+  g += `<ellipse cx="${360 + ex}" cy="935" rx="8" ry="11" fill="${INK}"/><ellipse cx="${402 + ex}" cy="933" rx="8" ry="11" fill="${INK}"/>`;
+  g += S(`M346,${906 - 6 * look} Q362,${896 - 8 * look} 376,${906 - 6 * look}`, null, 5, { solid: true });
+  g += S('M392,906 Q406,900 418,906', null, 5, { solid: true });
+  g += S('M384,1000 q10,6 20,0', null, 3.5, { solid: true });
+  g += `<circle cx="336" cy="980" r="14" fill="#e48a74" opacity="0.5"/>`;
+  return g;
+}
+
+function anne(t) {
+  let g = '';
+  // govde: can gibi palto, dugmeler
+  g += S('M600,1460 Q596,1160 640,1100 Q680,1060 726,1058 Q772,1060 812,1100 Q856,1160 852,1460 Z', '#7a4a68');
+  g += F('M780,1070 Q840,1110 852,1200 L852,1460 L800,1460 Q806,1200 780,1070 Z', '#5f3851', 0.9);
+  [1200, 1290, 1380].forEach(y => g += `<circle cx="726" cy="${y}" r="10" fill="#e8b04a" stroke="${INK}" stroke-width="3"/>`);
+  // diger kol kucakta
+  g += S('M816,1140 Q846,1260 800,1352 L770,1344 Q806,1260 790,1150 Z', '#7a4a68', 4);
+  g += S('M770,1346 Q790,1370 812,1350 Q800,1332 784,1334 Z', '#f0c39f', 3.5);
+  // basortusu: buyuk damla sekli, cenede bag, iki uc; puantiye
+  g += S('M726,800 Q820,806 826,920 Q832,1000 800,1064 Q760,1092 726,1092 Q692,1092 652,1064 Q620,1000 626,920 Q632,806 726,800 Z', '#e3967f', 4.5);
+  g += F('M790,830 Q832,880 826,960 Q824,1020 800,1064 Q776,1076 770,1060 Q806,1000 800,900 Q796,850 790,830 Z', '#c97a66', 0.9);
+  for (let i = 0; i < 26; i++) {
+    const x = 640 + rnd(i, 4) * 176, y = 818 + rnd(i, 5) * 262;
+    const inFace = ((x - 726) / 72) ** 2 + ((y - 948) / 86) ** 2 < 1.25;
+    const inS = ((x - 726) / 96) ** 2 + ((y - 950) / 138) ** 2 < 0.96;
+    if (!inFace && inS) g += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="6" fill="#f6e7c9" transform="translate(${OFS[0]} ${OFS[1]})"/>`;
+  }
+  // yuz (ortunun icinde, burun yuz cizgisinin parcasi, asagi-sola bakar)
+  g += S('M668,930 Q668,872 726,868 Q784,872 786,930 Q788,1000 748,1030 Q726,1040 704,1030 Q666,1000 668,930 Z', '#f0c39f', 4);
+  g += S('M660,1040 Q700,1066 726,1080 Q752,1066 792,1040', null, 3.5);          // cene alti kat
+  g += S('M712,1080 l-30,64 l22,-4 Z M740,1080 l26,60 l-22,-2 Z', '#e3967f', 3.5); // bag uclari
+  // huzunlu gozler: agir kapak, ic uclar yukari kaslar
+  g += `<path d="M690,946 q12,-6 24,0 q-12,10 -24,0 Z M738,946 q12,-6 24,0 q-12,10 -24,0 Z" fill="${INK}"/>`;
+  g += S('M688,930 Q700,922 714,918 M738,918 Q752,922 764,930', null, 4.5, { solid: true });
+  g += S('M726,950 Q716,986 730,990', null, 3.5, { solid: true });
+  g += S('M712,1010 q14,-4 28,0', null, 3.5, { solid: true });
+  g += S('M694,968 q-4,10 2,18 M758,968 q4,10 -2,18', null, 2.5, { solid: true });
+  g += `<circle cx="694" cy="990" r="12" fill="#e48a74" opacity="0.4"/><circle cx="760" cy="990" r="12" fill="#e48a74" opacity="0.4"/>`;
+  return g;
+}
+
+function kolVeParalar(t) {
+  let g = '';
+  const k = backOut((t - 0.4) / 0.5), hx = 560 - 30 * (1 - k);
+  // uzanan kol: tup kol, bordo orgu manset (seritli), dort parmakli eldiven gibi avuc
+  g += S(`M640,1110 Q610,1180 ${hx + 70},1224 L${hx + 84},1262 Q620,1230 664,1150 Z`, '#7a4a68', 4);
+  g += S(`M${hx + 60},1214 L${hx + 96},1206 L${hx + 104},1262 L${hx + 70},1272 Z`, '#8e2f36', 4, { solid: true });
+  g += S(`M${hx + 72},1212 l8,56 M${hx + 84},1210 l8,56`, null, 2.5, { solid: true });
+  g += S(`M${hx + 64},1232 Q${hx + 20},1222 ${hx - 30},1238 Q${hx - 56},1246 ${hx - 52},1262 Q${hx - 44},1274 ${hx - 20},1272 Q${hx + 20},1280 ${hx + 70},1262 Z`, '#f0c39f', 4);
+  g += S(`M${hx - 40},1262 q14,4 26,0 M${hx - 24},1270 q14,2 24,-2`, null, 2.5, { solid: true });
+  // isin pervanesi (yari saydam kamalar) ve paralar
+  const cx = hx - 6, cy = 1222, rot = t * 12;
+  let rays = '';
+  for (let i = 0; i < 28; i++) { const a = (i / 28) * Math.PI * 2 + rot * Math.PI / 180, b = a + Math.PI / 56; rays += `M${cx},${cy} L${cx + Math.cos(a) * 190},${cy + Math.sin(a) * 190} L${cx + Math.cos(b) * 190},${cy + Math.sin(b) * 190} Z `; }
+  g = `<path d="${rays}" fill="#f6d36b" opacity="0.45"/>` + g;
+  g += S(`M${cx - 22},1230 m-28,0 a28,13 0 1,0 56,0 a28,13 0 1,0 -56,0 Z`, '#f2c12e', 4, { solid: true });
+  g += S(`M${cx + 18},1218 m-28,0 a28,13 0 1,0 56,0 a28,13 0 1,0 -56,0 Z`, '#f2c12e', 4, { solid: true });
+  g += `<ellipse cx="${cx + 18 + OFS[0]}" cy="${1216 + OFS[1]}" rx="14" ry="5" fill="#fbe7a1"/>`;
+  // atomik parlamalar (ikide bir donerek)
+  [[cx - 80, 1150, 22], [cx + 92, 1170, 16], [cx + 40, 1110, 12]].forEach(([x, y, r], i) => {
+    const s = 0.8 + 0.25 * Math.sin(t * 6 + i * 2);
+    g += S(star4(x, y, r * s), '#fbe7a1', 3, { solid: true });
+  });
+  return g;
+}
+
+function altyazi(t) {
+  const a = smooth((t - 0.2) / 0.25), rise = 14 * (1 - a);
+  return `<g opacity="${a}" transform="translate(0 ${rise})">
+    ${S(RR(120, 1610, 840, 190, 40), '#f6ecd6', 4)}
+    ${S(star4(160, 1705, 18), '#e8b04a', 3, { solid: true })}${S(star4(920, 1705, 18), '#e8b04a', 3, { solid: true })}
+    <text x="540" y="1694" text-anchor="middle" font-family="Fira Sans" font-weight="700" font-size="58" fill="${INK}">Annem yine</text>
+    <text x="540" y="1764" text-anchor="middle" font-family="Fira Sans" font-weight="700" font-size="58" fill="${INK}">iki kişilik <tspan fill="#c4891a">uzattı.</tspan></text>
+  </g>
+  <g>
+    ${S(RR(300, 150, 480, 84, 42), '#e07b5f', 4)}
+    <text x="540" y="207" text-anchor="middle" font-family="Fira Sans" font-weight="700" font-size="36" letter-spacing="8" fill="#f6ecd6">SONRADAN ANLADIK</text>
+  </g>`;
+}
+
+window.renderFrame = f => {
+  const t = f / 30, two = Math.floor(f / 2);
+  OFS = [5 + Math.round((rnd(two, 1) - 0.5) * 3), 4 + Math.round((rnd(two, 2) - 0.5) * 3)];
+  const k = 1 + 0.025 * smooth(t / 5);
+  document.getElementById('sahne').innerHTML =
+    `<g transform="translate(560 1150) scale(${k}) translate(-560 -1150)">` + arkaPlan(t) + ogul(t) + anne(t) + kolVeParalar(t) + `</g>` + altyazi(t);
+  return true;
+};
+document.fonts.ready.then(() => { window.renderFrame(0); window.ready = true; });
+</script>
+</body>
+</html>
