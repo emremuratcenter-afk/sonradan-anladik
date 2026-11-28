@@ -25,6 +25,8 @@ Bu klasör "Sonradan Anladık" Instagram Reels serisinin üretim projesi. Videol
     git submodule update --init --depth 1        # three.js hariç (update=none); gerekirse: git submodule update --init --checkout --depth 1 kaynaklar/three.js
 ffmpeg PATH'te olmalı. HyperFrames "usage note" (kullanım bildirimi) gönderme: patron onay vermedi.
 
-## Durum (27 Kasım 2026)
-- Stil: "soluk kalem" görünümü patron tarafından reddedildi; yeni stil seçilecek (lemo-opuscar / claude-animation-base / animation-styles ile). "Tek canlı nesne" mantığı korunabilir, patrona sor. Seçilen stil `.claude/skills/sonradan-anladik/stil-rehberi.md`'ye yazılacak.
-- Bölüm 01 "İkinci Yolcu": senaryo ve kurgu planı hazır (`bolumler/01-ikinci-yolcu/senaryo.md`). Eski gece versiyonu reddedildi; sahne mantığı ve zamanlama için `referans_gece_versiyonu/` klasörüne bak, görselini kopyalama.
+## Durum (28 Kasım 2026)
+- Stil: **çift pozlama** seçildi (Lemo-Opuscar double-exposure grameri, Canvas2D; fotoğraf yerine kodla çizilmiş "ikinci pozlama"; tek sıcak renk lamba ışığı). Kalem stili reddedildi.
+- Bölüm 01 "İkinci Yolcu": ilk tam video OpenMontage hattıyla üretildi (`bolumler/01-ikinci-yolcu/openmontage/`, kompozisyon `bolumler/01-ikinci-yolcu/video/`, render HyperFrames). Çıktı `cikti/ikinci-yolcu-cift-pozlama.mp4` (git dışı). Seslendirme Piper `tr_TR-dfki-medium` (`~/.piper/models`), müzik/ambiyans kodla.
+- Yeniden üretim: `sh bolumler/01-ikinci-yolcu/video/esitle.sh`, ardından `kaynaklar/OpenMontage` içinde sırayla `ses_uret.py`, `muzik_ambiyans.py`, `miks.py`, `render_final.py` (her betiğin başındaki komutla).
+- Patron onayına bağlı: finalde kapı ışığında küçük çantalı siluet (şu an yok).
