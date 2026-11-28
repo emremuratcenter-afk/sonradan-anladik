@@ -30,3 +30,6 @@ ffmpeg PATH'te olmalı. HyperFrames "usage note" (kullanım bildirimi) gönderme
 - Bölüm 01 "İkinci Yolcu": ilk tam video OpenMontage hattıyla üretildi (`bolumler/01-ikinci-yolcu/openmontage/`, kompozisyon `bolumler/01-ikinci-yolcu/video/`, render HyperFrames). Çıktı `cikti/ikinci-yolcu-cift-pozlama.mp4` (git dışı). Seslendirme Piper `tr_TR-dfki-medium` (`~/.piper/models`), müzik/ambiyans kodla.
 - Yeniden üretim: `sh bolumler/01-ikinci-yolcu/video/esitle.sh`, ardından `kaynaklar/OpenMontage` içinde sırayla `ses_uret.py`, `muzik_ambiyans.py`, `miks.py`, `render_final.py` (her betiğin başındaki komutla).
 - Patron onayına bağlı: finalde kapı ışığında küçük çantalı siluet (şu an yok).
+- Kod stili denemesi (B yolu, referans: kayipzamanlar.tv formatı): `stil/cel-deneme/` cel-anime, iki karakter diyaloğu, kelime kelime altyazı (Montserrat Black Italic, kilit kelime sarı).
+- **Ses koyma:** videolar sessiz teslim edilir; seslendirmeyi patron sonra ekler. Ağız ve altyazı zamanlaması patronun ses dosyası gelince ondan çıkarılır (`stil/cel-deneme/ses_kur.py` mantığı).
+- Karakterler hayvan olmak zorunda değil; insan da olabilir.
