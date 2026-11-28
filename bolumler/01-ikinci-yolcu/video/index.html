@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>İkinci Yolcu · çift pozlama</title>
+<style>
+  @font-face { font-family: "Newsreader"; font-weight: 500; src: url("assets/fonts/Newsreader-Medium.ttf") format("truetype"); }
+  @font-face { font-family: "Newsreader"; font-style: italic; font-weight: 400; src: url("assets/fonts/Newsreader-Italic.ttf") format("truetype"); }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #c { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+</style>
+<script src="lib/gsap.min.js"></script>
+</head>
+<body>
+<!-- Sonradan Anladık · Bölüm 01 "İkinci Yolcu" · çift pozlama (Lemo-Opuscar double-exposure grameri, Canvas2D).
+     HyperFrames: kök data-duration + hf-seek ile çizim; ses tek miks dosyası (OpenMontage audio_mixer full_mix). -->
+<div id="root" data-composition-id="main" data-start="0" data-duration="48.6" data-width="1080" data-height="1920">
+  <canvas id="c" width="1080" height="1920" data-layout-allow-overflow></canvas>
+  <audio id="miks" class="clip" src="assets/final_miks.wav" data-start="0" data-duration="48.6" data-track-index="2" data-volume="1"></audio>
+</div>
+<script src="sahne.js"></script>
+</body>
+</html>

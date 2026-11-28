@@ -1,0 +1,35 @@
+{
+  "sure": 48.6,
+  "replikler": [
+    {"id": "r01", "kim": "anlatıcı", "bas": 0.3, "son": 4.6, "metin": "Annem, babam öldükten sonra da dolmuşta iki kişilik para verirdi."},
+    {"id": "r02", "kim": "anlatıcı", "bas": 4.8, "son": 7.9, "metin": "Bir sabah onunla bindim. Kendi paramı verdim."},
+    {"id": "r03", "kim": "anlatıcı", "bas": 8.0, "son": 10.3, "metin": "Annem yine iki kişilik uzattı."},
+    {"id": "r04", "kim": "anlatıcı", "bas": 10.5, "son": 12.6, "metin": "“Babam için mi?” diye sordum.", "ses": "Babam için mi, diye sordum."},
+    {"id": "r05", "kim": "anlatıcı", "bas": 12.7, "son": 14.4, "metin": "Cevap vermedi."},
+    {"id": "r06", "kim": "anlatıcı", "bas": 14.6, "son": 17.6, "metin": "Sonraki durakta okul çantalı bir çocuk bindi."},
+    {"id": "r07", "kim": "anlatıcı", "bas": 17.7, "son": 19.0, "metin": "Ceplerini yokladı."},
+    {"id": "r08", "kim": "çocuk", "bas": 19.2, "son": 22.0, "metin": "“Abi, paramı evde unutmuşum. İneyim ben.”", "ses": "Abi, paramı evde unutmuşum. İneyim ben.", "ton": "mahcup, hızlı"},
+    {"id": "r09", "kim": "yaşlı şoför", "bas": 22.4, "son": 25.4, "metin": "“Otur oğlum. Seninki ödendi.”", "ses": "Otur oğlum. Seninki ödendi.", "ton": "şefkatli, yavaş"},
+    {"id": "r10", "kim": "anlatıcı", "bas": 25.8, "son": 28.9, "metin": "Çocuk okulun önünde inince annem bana döndü."},
+    {"id": "r11", "kim": "anne", "bas": 29.2, "son": 32.6, "metin": "“Baban da senin yaşındayken bir sabah böyle binmiş.”", "ses": "Baban da senin yaşındayken, bir sabah böyle binmiş.", "ton": "yumuşak, yavaş"},
+    {"id": "r12", "kim": "anne", "bas": 32.8, "son": 36.4, "metin": "“Parasını kimin ödediğini ömrü boyunca öğrenemedi.”", "ses": "Parasını kimin ödediğini, ömrü boyunca öğrenemedi.", "ton": "yumuşak, yavaş"},
+    {"id": "r13", "kim": "anlatıcı", "bas": 37.0, "son": 39.2, "metin": "Yıllar sonra aynı hatta bindim."},
+    {"id": "r14", "kim": "anlatıcı", "bas": 39.3, "son": 41.6, "metin": "Şoföre iki kişilik para uzattım."},
+    {"id": "r15", "kim": "genç şoför", "bas": 41.9, "son": 44.0, "metin": "“Diğer yolcu nerede?” diye sordu.", "ses": "Diğer yolcu nerede, diye sordu.", "ton": "şaşkın"},
+    {"id": "r16", "kim": "anlatıcı", "bas": 44.4, "son": 46.4, "metin": "“Daha binmedi.”", "ses": "Daha binmedi.", "ton": "sakin, son"}
+  ],
+  "sahneler": [
+    {"id": "s01", "bas": 0, "son": 4.8, "tur": "el", "kim": "anne", "aciklama": "Annenin eli silueti (bordo örgü manşet, alyans) içinde gece şehri; avuçta iki para sıcak lamba gibi yanar; dışarısı soluk şafak", "kadraj": "yakın, el", "hareket": "yavaş itme", "rol": "açılış, merak sorusu", "hero": true},
+    {"id": "s02", "bas": 4.8, "son": 10.4, "tur": "ikili", "aciklama": "Oğul ve annenin profil siluetleri yan yana; oğlun içinde tek lamba, annenin kolu uzanır, avucunda iki lamba", "kadraj": "orta ikili", "hareket": "yanal kayma, iç görüntü daha yavaş", "rol": "olay"},
+    {"id": "s03", "bas": 10.4, "son": 14.5, "tur": "bakis", "aciklama": "Oğul siluetin içinden anneye döner; annenin silueti pencereye bakar, içindeki şehir sisle örtülür", "kadraj": "ikili, anne önde", "hareket": "durağan, yalnızca iç kayar", "rol": "soru, sessizlik"},
+    {"id": "s04", "bas": 14.5, "son": 19.1, "tur": "durak", "aciklama": "Dolmuş kapısı açılır, ışıktan okul çantalı çocuk silueti girer; siluetin içinde sabah okul yolu; ceplerini yoklar", "kadraj": "geniş, kapı", "hareket": "kapı kayar", "rol": "yeni karakter"},
+    {"id": "s05", "bas": 19.1, "son": 22.2, "tur": "cocuk", "aciklama": "Çocuk silueti orta plan, başı eğik; arkasında kapı ışığı", "kadraj": "orta", "hareket": "çok hafif itme", "rol": "mahcubiyet"},
+    {"id": "s06", "bas": 22.2, "son": 25.7, "tur": "ayna", "kim": "yasli", "aciklama": "Dikiz aynası bir pencere: içinde yaşlı şoförün şefkatli gözleri, aynanın içinde yol akar; annenin avucundaki ışıklardan biri çocuğa geçer", "kadraj": "ayna yakın", "hareket": "durağan", "rol": "iyilik", "hero": true},
+    {"id": "s07", "bas": 25.7, "son": 29.0, "tur": "inis", "aciklama": "Okulun önünde çocuk silueti uzaklaşıp küçülür; annenin silueti oğluna döner", "kadraj": "geniş", "hareket": "çocuk uzaklaşır", "rol": "geçiş"},
+    {"id": "s08", "bas": 29.0, "son": 36.8, "tur": "ani", "aciklama": "Annenin siluetinin içine girilir (push-in, kenar kadrajdan çıkar); içeride sepya anı: küçük bir çocuk (baba) dolmuşta, yabancı bir el onun parasını uzatır", "kadraj": "siluetin içi", "hareket": "itme, sonra durağan", "rol": "gerçek cevap", "hero": true},
+    {"id": "s09", "bas": 36.8, "son": 39.3, "tur": "yetiskin", "aciklama": "Yıllar sonra: yetişkin oğlun profil silueti aynı koltukta; içinde aynı şehir, şimdi gün doğumunda", "kadraj": "orta", "hareket": "yanal kayma", "rol": "zaman atlaması"},
+    {"id": "s10", "bas": 39.3, "son": 41.8, "tur": "el", "kim": "ogul", "aciklama": "Oğlun eli silueti (lacivert mont, saat), birinci kareyle aynı açı; avuçta iki lamba", "kadraj": "yakın, el", "hareket": "yavaş itme", "rol": "kafiye", "hero": true},
+    {"id": "s11", "bas": 41.8, "son": 44.2, "tur": "ayna", "kim": "genc", "aciklama": "Dikiz aynası: genç şoförün şaşkın gözleri", "kadraj": "ayna yakın", "hareket": "durağan", "rol": "soru"},
+    {"id": "s12", "bas": 44.2, "son": 48.6, "tur": "final", "aciklama": "Oğlun eli aynı açıdan; replikten sonra arkada kapı açılır, dış ve iç görüntü hizalanır, ışık dolar; görüntü bir saniye tutulur", "kadraj": "yakın, el + kapı", "hareket": "hizalanma, tutma", "rol": "final", "hero": true}
+  ]
+}
