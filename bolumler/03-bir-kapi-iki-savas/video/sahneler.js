@@ -1,9 +1,8 @@
 // Sonradan Anladık · Bölüm 03 "Bir Kapı, İki Savaş" · 10 sahne, cel, sessiz. Yardımcılar: assets/lib/cel.js, assets/lib/insan.js.
 // İşgal askerleri yalnız gri siluet (arma/sembol yok). Altyazı zamanları okuma hızına göre tahmini.
-const W = 1080, H = 1920, FPS = 30, SURE = 50;
-const cv = document.getElementById('c'), ANA = cv.getContext('2d');
-let ctx = ANA;
-let GREN, BLOOM, OFIS, SARAY, EV, HAVA, KAGIT_DOKU;
+// Ortak iskelet (kamera, son işlem, altyazı, imza, kurulum): assets/lib/bolum.js.
+const SURE = 50;
+let OFIS, SARAY, EV, HAVA, KAGIT_DOKU;
 
 // ---------- karakterler ----------
 const LAMIJA = { kadin: 1, ten: TENLER.acik, sac: ['#4A3A36', '#2A201E', '#8A7A74'], kumas: ['#5E4E5A', '#32283A', '#A894A8'], yaka: 'palto', gomlek: ['#B8A07A', '#7A6644', '#E8D0A0'], ir: 10, iris: ['#5A4026', '#2A1A0E'] };
@@ -13,23 +12,6 @@ const SERVET = { kadin: 1, ten: TENLER.orta, basortusu: ['#EDE6DA', '#B0A496', '
 const DERVIS = { ten: TENLER.orta, fes: 1, gozluk: '#3A2A1A', biyik: ['#2A1A14', '#140C08', '#6A4A38'], kumas: ['#4A443E', '#26221E', '#8E867C'], yaka: 'ceket', kravat: ['#6A1E22', '#3A0E12', '#B0504A'] };
 const YASLI_MIRA = { kadin: 1, yasli: 1, ten: TENLER.acik, topuz: 1, sac: ['#C8C2BC', '#8A8480', '#F4F0EC'], gozluk: '#5A4A3A', kumas: ['#4A5A6E', '#26303E', '#8A9AB0'], yaka: 'elbise', bros: '#D9A93C' };
 const OGUL = { ten: TENLER.acik, sac: ['#5A5450', '#2E2A28', '#9A948E'], biyik: ['#6A6460', '#3A3634', '#AAA49E'], kumas: ['#9A7A56', '#5A4430', '#E0BE90'], yaka: 'palto', gomlek: ['#8EA4C0', '#56687E', '#C8D6E6'] };
-
-// ---------- ortak ----------
-function kam(s, cx, cy) { cx = cl(cx, 540 / s, 1080 - 540 / s); cy = cl(cy, 960 / s, 1920 - 960 / s); ctx.setTransform(s, 0, 0, s, 540 - cx * s, 960 - cy * s); }
-function son(t, o = {}) {
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  const bx = BLOOM.getContext('2d'); bx.clearRect(0, 0, 270, 480); bx.filter = 'brightness(.62) contrast(3.4)'; bx.drawImage(cv, 0, 0, 270, 480); bx.filter = 'none';
-  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = .3; ctx.filter = 'blur(12px)'; ctx.drawImage(BLOOM, 0, 0, W, H); ctx.globalAlpha = .2; ctx.filter = 'blur(44px)'; ctx.drawImage(BLOOM, 0, 0, W, H); ctx.restore();
-  if (o.sepya) { const k = document.createElement('canvas'); k.width = W; k.height = H; const kx = k.getContext('2d'); kx.filter = `sepia(${o.sepya}) saturate(.85) contrast(.95)`; kx.drawImage(cv, 0, 0); ctx.drawImage(k, 0, 0); }
-  const g = ctx.createRadialGradient(540, 1000, 420, 540, 1000, 1300); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(10,4,6,.6)');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = o.ton || 'rgba(255,150,80,.14)'; ctx.fillRect(0, 0, W, H); ctx.restore();
-  const r = rng(Math.floor(t * FPS) * 7 + 3);
-  ctx.save(); ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = .08; ctx.translate(-r() * 256, -r() * 256);
-  ctx.fillStyle = ctx.createPattern(GREN, 'repeat'); ctx.fillRect(0, 0, W + 256, H + 256); ctx.restore();
-}
-function plaka() { const c = document.createElement('canvas'); c.width = W; c.height = H; return [c, c.getContext('2d')]; }
-const isik = (x, y, lx, ly) => { const l = Math.hypot(lx - x, ly - y); return [(lx - x) / l, (ly - y) / l]; };
 
 // ---------- belge (fotokopi ya da aslı) ----------
 function boyaKagitDoku() {
@@ -365,26 +347,14 @@ function s10(t) {
     kollar: [{ ust: [-150, 200, -220, 330, 40, 32], alt: [-220, 330, lerp(-280, -330, yakin), 380, 32, 26], el: [lerp(-290, -340, yakin), 382] }, { ust: [150, 200, 160, 380, 40, 32], alt: [160, 380, 130, 540, 32, 26], el: [126, 550] }] };
   insan(og); insan(kad);
   if (duygu > .3) for (const [x, y] of [[og.x + 50 * og.k, og.y + 10 * og.k], [kad.x - 50 * kad.k, kad.y + 10 * kad.k]]) { ctx.save(); ctx.globalAlpha = duygu; fill(P(`M ${x} ${y} C ${x - 6} ${y + 14} ${x - 6} ${y + 22} ${x} ${y + 26} C ${x + 6} ${y + 22} ${x + 6} ${y + 14} ${x} ${y} Z`), 'rgba(200,230,255,.9)'); ctx.restore(); }
-  const im = ss(7.3, 7.9, t);
-  if (im > 0) {
-    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = `rgba(14,8,10,${im * .8})`; ctx.fillRect(0, 0, W, H);
-    ctx.save(); ctx.globalAlpha = im; ctx.font = 'italic 400 92px Newsreader'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#FFE2B0'; ctx.fillText('Sonradan Anladık', 540, 940);
-    ctx.globalAlpha = im * .7; ctx.fillStyle = '#FFC53A'; ctx.fillRect(440, 1010, 200, 3); ctx.restore();
-  }
 }
 
-// ---------- zaman çizelgesi, altyazı ----------
+// ---------- zaman çizelgesi, altyazı (standart: assets/lib/bolum.js) ----------
 const SAHNELER = [
-  { a: 0, b: 5.2, f: s01, y: 560, ton: 'rgba(160,190,220,.12)' }, { a: 5.2, b: 9, f: s02, y: 1640, sepyaF: t => ss(2.4, 3.8, t) * .8 },
-  { a: 9, b: 14, f: s03, y: 560, ton: 'rgba(120,140,220,.1)' }, { a: 14, b: 18.2, f: s04, y: 520 }, { a: 18.2, b: 20.6, f: s05, y: 1620 },
+  { a: 0, b: 5.2, f: s01, y: 560, ton: 'rgba(160,190,220,.12)' }, { a: 5.2, b: 9, f: s02, y: 1640, sepyaF: t => ss(2.4, 3.8, t) * .8, beyazCikis: .5 },
+  { a: 9, b: 14, f: s03, y: 560, ton: 'rgba(120,140,220,.1)', beyazGiris: .5 }, { a: 14, b: 18.2, f: s04, y: 520 }, { a: 18.2, b: 20.6, f: s05, y: 1620 },
   { a: 20.6, b: 25, f: s06, y: 540 }, { a: 25, b: 29.8, f: s07, y: 1780 }, { a: 29.8, b: 37, f: s08, y: 540, ton: 'rgba(160,190,220,.12)' },
   { a: 37, b: 41, f: s09, y: 560, ton: 'rgba(255,220,170,.1)' }, { a: 41, b: 50, f: s10, y: 600, ton: 'rgba(255,200,150,.14)' }];
-function satir(metin, a, b, sarilar = []) {
-  const ks = metin.replace(/[,.]/g, '').split(/\s+/).filter(Boolean), gr = [];
-  for (let i = 0; i < ks.length; i++) { let w = ks[i]; while (w.split(' ').pop().length <= 3 && i + 1 < ks.length && (w + ' ' + ks[i + 1]).length <= 15) w += ' ' + ks[++i]; gr.push(w.toLocaleUpperCase('tr-TR')); }
-  const ag = gr.map(w => w.length + 4), top = ag.reduce((x, y) => x + y, 0);
-  let t = a; return gr.map((w, i) => { const d = (b - a) * ag[i] / top, g = [w, t, t + d, sarilar.some(s => w.includes(s)) ? 1 : 0]; t += d; return g; });
-}
 const SATIRLAR = [
   [.3, 5.0, 'Kosova’dan kaçan bir kadın, yardım istemek için eski bir belgenin fotokopisini gösterdi.', ['FOTOKOPİSİNİ']],
   [5.4, 8.7, 'O belgenin hikâyesi, İkinci Dünya Savaşı’nda başlamıştı.', ['SAVAŞI']],
@@ -397,26 +367,4 @@ const SATIRLAR = [
   [37.2, 40.7, 'Havalimanında kadını hiç tanımadığı bir adam karşıladı.', ['TANIMADIĞI']],
   [41.2, 43.6, 'Adam, Mira’nın oğluydu.', ['OĞLUYDU']],
   [44.0, 48.2, 'Kosova’dan kaçan kadın ise Derviş ve Servet’in kızı.', ['KIZI']]];
-const ALTYAZI = SATIRLAR.flatMap(([a, b, m, s]) => satir(m, a, b, s));
-
-function ciz(t) {
-  const S = SAHNELER.find(s => t >= s.a && t < s.b) || SAHNELER[SAHNELER.length - 1];
-  const tl = t - S.a;
-  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
-  S.f(tl);
-  son(t, { ton: S.ton, sepya: S.sepyaF ? S.sepyaF(tl) : 0 });
-  if (S.f === s02) { const k = ss(3.3, 3.8, tl); if (k > 0) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = `rgba(255,240,215,${k})`; ctx.fillRect(0, 0, W, H); } }
-  if (S.f === s03) { const k = 1 - ss(0, .5, tl); if (k > 0) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = `rgba(255,240,215,${k})`; ctx.fillRect(0, 0, W, H); } }
-  altyazi(t, ALTYAZI.filter(g => g[1] >= S.a - .01 && g[1] < S.b), S.y);
-}
-
-window.DURATION = SURE;
-const fontlar = [new FontFace('Montserrat', 'url(../../../assets/fonts/Montserrat-BlackItalic.ttf)', { style: 'italic', weight: '900' }),
-  new FontFace('Newsreader', 'url(../../../assets/fonts/Newsreader-Italic.ttf)', { style: 'italic', weight: '400' }),
-  new FontFace('FiraSans', 'url(../../../assets/fonts/FiraSans-Bold.ttf)', { weight: '700' })];
-Promise.all(fontlar.map(f => f.load().then(x => document.fonts.add(x)))).then(() => {
-  GREN = grenKatmani(99); BLOOM = document.createElement('canvas'); BLOOM.width = 270; BLOOM.height = 480;
-  boyaKagitDoku(); boyaOfis(); boyaSaray(); boyaEv(); boyaHava();
-  window.renderFrame = f => ciz(f / FPS);
-  ciz(0); window.ready = true;
-});
+bolumKur({ sure: SURE, sahneler: SAHNELER, satirlar: SATIRLAR, boya: () => { boyaKagitDoku(); boyaOfis(); boyaSaray(); boyaEv(); boyaHava(); } });

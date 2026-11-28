@@ -15,12 +15,17 @@ Format: dikey 1080×1920, 30 fps, Türkçe altyazı. Her şey kodla (HTML/SVG/Ca
 | Kurgu, geçiş, altyazı, ses yerleşimi | `/hyperframes` ve `/hyperframes-cli` (HTML + GSAP → video) |
 | Kamera hareketi, ritim, "taşıma" (beat'ler birbirinden doğar) | `/onetake` tekniği — lisansı yalnız ticari olmayan kullanım: kodunu kopyalama, fikirlerini uygula |
 | Uçtan uca hat, yerel seslendirme (Piper) | kaynaklar/OpenMontage |
+| Seri iskeleti | `assets/lib/bolum.js` (kamera, son işlem, altyazı, imza, kurulum), `cel.js` (cel boyama), `insan.js` (karakterler) |
 | Kütüphaneler | `assets/lib/` : gsap.min.js (+CustomEase, DrawSVG, MorphSVG, MotionPath), three.module.js |
 
-## Akış
-1. `bolumler/NN-ad/senaryo.md`'yi oku. Stil rehberi: bu klasördeki `stil-rehberi.md` (onaylı stil seçildiğinde yazılır).
-2. Önce tek kare (anahtar an) çiz, `python araclar/render.py kare <html> <kare>` ile render et, görüntüye kendin bak, patrona göster. Onaysız tam bölüme geçme.
-3. Onaydan sonra sahne sahne kur; her sahnede kontrol kareleri al ve bak.
-4. Video: `python araclar/render.py video <html> --ses <wav>`; çıktı `cikti/`.
+## Seri standardı (patron kararı: her videoda yazılar ve her şey aynı)
+`stil-rehberi.md` bağlayıcıdır: cel çizim, Montserrat Black Italic kelime kelime altyazı (kilit kelime sarı), aynı son işlem, sonda "Sonradan Anladık" imzası, video sessiz. Ortak kod `assets/lib/bolum.js` (+ `cel.js`, `insan.js`); bu değerleri bölüm içinde değiştirme. Referans: `bolumler/03-bir-kapi-iki-savas/`.
+
+## Akış (patron yeni konu/senaryo gönderdiğinde)
+1. `bolumler/_sablon/` klasörünü `bolumler/NN-ad/` olarak kopyala; `senaryo.md`'ye senaryoyu değiştirmeden yaz, altına sahne tablosu (2,5–8 sn'lik sahneler, kadraj, metin, sarı kelime).
+2. Plakaları (`boya*`) ve sahneleri (`sNN(t)`) `video/sahneler.js`'e yaz; `SATIRLAR` cümle zamanlarını okuma hızına göre (~2,4 kelime/sn) ver.
+3. Her sahneden bir kare render et (`python araclar/render.py kare <html> <kare>...`), kendin bak, düzelt.
+4. Tam video: `python araclar/render.py video bolumler/NN-ad/video/index.html` (ses yok) → `cikti/NN-ad.mp4`; ~1,5 sn aralıklı kare şeridiyle kontrol et.
+5. `zamanlama.srt`'yi `SATIRLAR`'dan üret, commit + push, videoyu patrona gönder.
 
 Bu bulut makinesinde: `CHROME_PATH=/opt/pw-browsers/chromium`; Remotion tabanlı araçlar `~/.local/bin/chrome-proxy.sh` sarmalayıcısını kullanır.

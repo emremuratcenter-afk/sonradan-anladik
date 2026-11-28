@@ -15,7 +15,8 @@ Bu klasör "Sonradan Anladık" Instagram Reels serisinin üretim projesi. Videol
 - `kontrol/`, `cikti/` : render çıktıları (git'e eklenmez)
 - `kaynaklar/` : araç repoları (git alt modülleri): lemo-opuscar, ClaudeAnimationBase, hyperframes, OpenMontage, gsap, three.js
 - `.claude/skills/` : proje skill'leri: sonradan-anladik, lemo-opuscar, claude-animation-base, hyperframes (+ cli, registry, media-use, style-sampling, reverse-any-video, slideshow, figma, remotion-to-hyperframes), onetake (alt modül; lisansı yalnız ticari olmayan kullanım)
-- `assets/lib/` : gsap ve three.js derlenmiş dosyaları (sahnelerde doğrudan kullanılır)
+- `assets/lib/` : seri iskeleti (`bolum.js`, `cel.js`, `insan.js`) ile gsap ve three.js derlenmiş dosyaları
+- `bolumler/_sablon/` : yeni bölüm şablonu
 
 ## Komutlar
     pip install -r requirements.txt
@@ -34,3 +35,4 @@ ffmpeg PATH'te olmalı. HyperFrames "usage note" (kullanım bildirimi) gönderme
 - **Ses koyma:** videolar sessiz teslim edilir; seslendirmeyi patron sonra ekler. Ağız ve altyazı zamanlaması patronun ses dosyası gelince ondan çıkarılır (`stil/cel-deneme/ses_kur.py` mantığı).
 - Karakterler hayvan olmak zorunda değil; insan da olabilir.
 - **Peygamberlerin yüzü asla çizilmez** (patron kararı): arkadan, kapüşonlu, siluet ya da yalnız el/asa. Bölüm 02 "Bindiği Gemiyi Neden Deldi?" (`bolumler/02-delinen-gemi/`) bu kuralla, cel stilinde, sessiz.
+- **Seri standardı (patron kararı):** Bölüm 03'ten itibaren bütün videolarda yazılar ve her şey aynı. Kurallar `.claude/skills/sonradan-anladik/stil-rehberi.md`, ortak kod `assets/lib/bolum.js` + `cel.js` + `insan.js`, yeni bölüm `bolumler/_sablon/`'dan başlar. Referans: `bolumler/03-bir-kapi-iki-savas/`.
