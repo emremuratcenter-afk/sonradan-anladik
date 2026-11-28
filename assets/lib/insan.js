@@ -116,3 +116,77 @@ function arkaBas(o) {
   if (o.kipa) cel(P('M -56 -136 C -46 -166 46 -166 56 -136 C 22 -146 -22 -146 -56 -136 Z'), [{ c: ['#2A3050', '#14182A', '#6A78A8'] }], { L, s: 5, h: 3, line: '#0A0C18', lw: 2.5 });
   ctx.restore();
 }
+
+// ---------- yüzsüz figürler (peygamberler ve saygıyla yüzü gösterilmeyenler) ----------
+// arkadanYolcu: arkadan, kapüşonlu cüppe. tip 'musa' (kahverengi, asalı) | 'yesil' | 'acik'; yuru (faz), siluet, uzan (sağ kol 0..1).
+const YR = { musa: [['#6E5442', '#36261C', '#A8845E', '#FFCC90'], ['#5E4636', '#2E2016', '#987452', '#FFC488']],
+  yesil: [['#3C6A4A', '#1E3A2A', '#9CC488', '#FFD49A'], ['#335E40', '#1A3224', '#8AB678', '#FFD49A']],
+  siluet: [['#1E1512', '#0E0A08', '#FFB070', '#FFB070'], ['#1A120F', '#0C0806', '#F0A060', '#F0A060']] };
+const Y_CUB = P('M -62 22 C -152 60 -232 112 -252 202 C -272 302 -282 600 -302 820 L 332 820 C 322 600 302 302 272 202 C 252 122 172 60 72 22 Z');
+const Y_KAP = P('M -120 150 C -112 70 -98 0 -70 -40 C -48 -70 -14 -84 6 -90 C 30 -80 66 -64 88 -30 C 112 10 124 80 132 150 C 60 176 -50 176 -120 150 Z');
+const Y_EL = ['#B07650', '#6E3E2A', '#FFC48E'];
+function arkadanYolcu(o) {
+  const L = o.L || [0, -1], sil = !!o.siluet, musa = o.tip !== 'yesil';
+  const [R, RO] = sil ? YR.siluet : musa ? YR.musa : YR.yesil;
+  const ELR = sil ? ['#1E1512', '#0E0A08', '#FFB070'] : Y_EL, cz = sil ? '#080504' : '#1E140E';
+  const faz = o.yuru, bob = faz == null ? 0 : -Math.abs(Math.sin(faz)) * 10, sal = faz == null ? 0 : Math.sin(faz) * .02;
+  ctx.save(); ctx.translate(o.x, o.y + bob * o.k); ctx.scale(o.k * (musa ? 1 : .94), o.k); ctx.rotate(sal + (o.egim || 0));
+  const ust = { L, s: 40, h: sil ? 10 : 8, line: cz, lw: 3.4 / Math.max(.5, o.k) };
+  if (musa && o.asa !== false) cel(limb(-236, -140, -246, 840, 12, 14), [{ c: sil ? R : ['#7A5434', '#3E2A18', '#E8B47A'] }], { L, s: 8, h: 4, line: cz, lw: 2.5 });
+  if (faz != null) for (const [sx, ph] of [[-1, 0], [1, Math.PI]]) { const k = Math.max(0, Math.sin(faz + ph)); fill(ell(sx * 70, 826 - k * 10, 46, 16), sil ? '#0E0A08' : '#2A1C14'); }
+  cel(Y_CUB, [{ c: R }, { p: 'M -40 0 L 40 0 L 60 840 L -60 840 Z', c: RO }], ust);
+  for (const d of ['M -150 220 C -170 400 -180 600 -190 820', 'M 160 230 C 180 420 190 620 200 820', 'M -20 240 C -26 450 -30 650 -34 820']) stroke(d, 'rgba(10,8,6,.45)', 4);
+  cel(Y_KAP, [{ c: R }], { ...ust, s: 26 });
+  for (const d of ['M 6 -86 C -6 -20 -12 60 -20 160', 'M -60 -30 C -80 40 -90 100 -96 150', 'M 70 -20 C 90 40 100 100 104 156']) stroke(d, 'rgba(10,8,6,.45)', 4);
+  if (musa && o.asa !== false) { cel(limb(-244, 196, -238, 250, 40, 34), [{ c: R }], { ...ust, s: 14 }); ELK(-236, 262, 30, ELR); }
+  for (const sx of musa && o.asa !== false ? [1] : [1, -1]) { ctx.save(); ctx.scale(sx, 1); cel(limb(232, 190, 262, 430, 56, 44), [{ c: R }], { ...ust, L: [L[0] * sx, L[1]], s: 18 }); ctx.restore(); }
+  ctx.restore();
+}
+// oturanArka: arkadan bağdaş kurmuş, kapüşonlu; dua (0..1) iki eli omuz hizasına kaldırır, avuçlar göğe.
+function oturanArka(o) {
+  const L = o.L || [0, -1], [R, RO] = o.siluet ? YR.siluet : YR.musa, cz = '#1E140E', dua = o.dua || 0;
+  ctx.save(); ctx.translate(o.x, o.y); ctx.scale(o.k, o.k);
+  const ust = { L, s: 36, h: 8, line: cz, lw: 3.4 / Math.max(.5, o.k) };
+  if (o.asa) cel(limb(300, -300, 380, 420, 12, 14), [{ c: ['#7A5434', '#3E2A18', '#E8B47A'] }], { L, s: 8, h: 4, line: cz, lw: 2.5 });
+  const GOV = P('M -60 22 C -150 50 -206 100 -218 200 C -230 300 -270 400 -330 470 C -180 500 180 500 330 470 C 270 400 230 300 218 200 C 206 100 150 50 60 22 Z');
+  for (const sx of [1, -1]) {
+    if (dua <= 0) continue;
+    ctx.save(); ctx.scale(sx, 1);
+    const ex = lerp(190, 236, dua), ey = lerp(330, 96, dua);
+    cel(limb(170, 190, ex, ey, 56, 46), [{ c: R }], { ...ust, L: [L[0] * sx, L[1]], s: 16 });
+    cel(P(`M ${ex - 44} ${ey - 10} C ${ex - 52} ${ey - 90} ${ex - 12} ${ey - 124} ${ex + 24} ${ey - 108} C ${ex + 52} ${ey - 90} ${ex + 52} ${ey - 26} ${ex + 40} ${ey} Z`), [{ c: Y_EL }], { L: [L[0] * sx, L[1]], s: 10, h: 4, line: '#4A2418', lw: 2.5 });
+    ctx.restore();
+  }
+  cel(GOV, [{ c: R }, { p: 'M -40 0 L 40 0 L 60 500 L -60 500 Z', c: RO }], ust);
+  for (const d of ['M -120 170 C -150 280 -190 380 -240 470', 'M 120 170 C 150 280 190 380 240 470', 'M -10 200 C -14 300 -16 400 -18 480']) stroke(d, 'rgba(10,8,6,.45)', 4);
+  cel(Y_KAP, [{ c: R }], { ...ust, s: 26 });
+  for (const d of ['M 6 -86 C -6 -20 -12 60 -20 160', 'M -60 -30 C -80 40 -90 100 -96 150', 'M 70 -20 C 90 40 100 100 104 156']) stroke(d, 'rgba(10,8,6,.45)', 4);
+  ctx.restore();
+}
+// siluetOturan: arkadan ışık alan, yüz ayrıntısı olmayan oturan figür (sarık + sakal çizgisi). kenar: kenar ışığı rengi; el (0..1) konuşurken kalkar.
+function siluetOturan(o) {
+  const R = ['#3A2418', '#2A180E', null, o.kenar || '#FFB070'], cz = '#140A06';
+  ctx.save(); ctx.translate(o.x, o.y); ctx.scale(o.k, o.k);
+  const opt = { L: o.L || [0, -1], s: 10, r: 12, L2: o.L2 || [0, -1], line: cz, lw: 3 };
+  const el = o.el || 0;
+  cel(P('M -70 120 C -180 150 -250 230 -280 360 C -320 470 -360 520 -380 560 C -200 590 200 590 380 560 C 360 520 320 470 280 360 C 250 230 180 150 70 120 Z'), [{ c: R }], opt);
+  cel(limb(160, 220, lerp(200, 250, el), lerp(400, 250, el), 48, 40), [{ c: R }], opt);
+  cel(P('M -96 -10 C -100 70 -64 150 0 176 C 64 150 100 70 96 -10 C 104 -120 60 -160 0 -160 C -60 -160 -104 -120 -96 -10 Z'), [{ c: R }], opt);
+  cel(P('M -118 -40 C -130 -140 -60 -196 0 -196 C 60 -196 130 -140 118 -40 C 90 -70 -90 -70 -118 -40 Z'), [{ c: R }], opt);
+  for (const d of ['M -110 -70 C -60 -110 60 -110 110 -70', 'M -96 -120 C -50 -150 50 -150 96 -120']) stroke(d, 'rgba(255,200,140,.18)', 4);
+  ctx.restore();
+}
+// koyun: yün gövde + koyu baş; yon -1 sola bakar; egil (0..1) başı yere/suya indirir.
+function koyun(x, y, k, yon = 1, egil = 0, L = [0, -1], yun = ['#EDE2CC', '#B8A88E', '#FFFFFF']) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(k * yon, k);
+  for (const lx of [-50, -20, 30, 60]) cel(limb(lx, 30, lx + 2, 110, 9, 8), [{ c: ['#3A2A24', '#1E1410', '#6A5A50'] }], { L, s: 3, line: '#140C0A', lw: 2 });
+  const G = P('M -96 0 C -110 -50 -60 -80 -10 -74 C 40 -84 96 -60 100 -10 C 112 30 70 52 20 48 C -30 56 -96 46 -96 0 Z');
+  cel(G, [{ c: yun }], { L, s: 12, h: 5, line: '#6A5A48', lw: 2.5 });
+  ctx.save(); ctx.clip(G); for (const [a, b] of [[-60, -40], [-20, -50], [20, -46], [60, -30], [-40, 0], [10, -8], [50, 10]]) stroke(circ(a, b, 12), 'rgba(140,120,96,.35)', 2); ctx.restore();
+  ctx.save(); ctx.translate(96, -30); ctx.rotate(lerp(-.2, .9, egil));
+  cel(P('M 0 -14 C 20 -30 60 -20 70 4 C 74 18 60 30 40 28 C 20 28 4 16 0 -14 Z'), [{ c: ['#3A2A24', '#1E1410', '#7A6A5E'] }], { L, s: 5, h: 3, line: '#140C0A', lw: 2 });
+  cel(ell(14, -16, 16, 7, -.6), [{ c: ['#3A2A24', '#1E1410', '#7A6A5E'] }], { L, s: 3, line: '#140C0A', lw: 2 });
+  fill(circ(44, -4, 3), '#F0E0C0');
+  ctx.restore();
+  ctx.restore();
+}

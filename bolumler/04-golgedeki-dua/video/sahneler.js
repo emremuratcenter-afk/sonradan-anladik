@@ -1,0 +1,240 @@
+// Sonradan Anladık · Bölüm 04 "Gölgedeki Dua" · cel, sessiz. Standart: .claude/skills/sonradan-anladik/stil-rehberi.md
+// Hz. Mûsâ yalnız arkadan (arkadanYolcu, oturanArka); kızların babası yalnız siluet (siluetOturan). Kaynak: Kasas 22–28.
+const SURE = 50;
+let COL, KUYU, CADIR;
+
+// ---------- karakterler ----------
+const KIZ1 = { kadin: 1, tamBoy: 1, ten: TENLER.orta, basortusu: ['#8A2E2A', '#4E1614', '#D0605A'], kumas: ['#6A4A3A', '#3A2618', '#B08A6A'], yaka: 'elbise', iris: ['#3A2010', '#1A0E06'] };
+const KIZ2 = { kadin: 1, tamBoy: 1, ten: TENLER.orta, basortusu: ['#3A4A7A', '#1E2848', '#7A8AC0'], kumas: ['#7A6A4A', '#45392A', '#C0A878'], yaka: 'elbise', iris: ['#3A2010', '#1A0E06'] };
+const COBAN = (sarik, kumas) => ({ tamBoy: 1, ten: TENLER.esmer, sarik, kumas, sakal: ['#2A1A14', '#140C08', '#6A4A38'], pantolon: ['#5A4A3A', '#2E241A', '#9A8A70'] });
+const COBANLAR = [COBAN(['#E8DCC4', '#A89C84', '#FFFFFF'], ['#8A6A44', '#4A3820', '#D0AA78']), COBAN(['#5A3A2A', '#2E1C14', '#9A6A50'], ['#6A6A4A', '#3A3A26', '#AAAA80']), COBAN(['#C8A050', '#7A5E24', '#F0D090'], ['#7A4A3A', '#42261C', '#C07A60'])];
+const kollarSarkik = (k = 1) => [{ ust: [-150, 200, -170, 380, 40, 32], alt: [-170, 380, -150, 540, 32, 26], el: [-150, 550] }, { ust: [150, 200, 170, 380, 40, 32], alt: [170, 380, 150, 540, 32, 26], el: [150, 550] }];
+const kollarOnde = [{ ust: [-150, 200, -160, 380, 40, 32], alt: [-160, 380, -40, 430, 32, 26], el: [-30, 432] }, { ust: [150, 200, 160, 380, 40, 32], alt: [160, 380, 40, 440, 32, 26], el: [30, 442] }];
+
+// ---------- plakalar ----------
+function palmiye(b, x, y, k, renk = '#2E4A2A') {
+  b.save(); b.translate(x, y); b.scale(k, k); b.strokeStyle = '#4A3424'; b.lineWidth = 14; b.lineCap = 'round';
+  b.beginPath(); b.moveTo(0, 0); b.quadraticCurveTo(20, -150, 6, -300); b.stroke();
+  b.fillStyle = renk;
+  for (let i = 0; i < 7; i++) { const a = -Math.PI / 2 + (i - 3) * .55; b.save(); b.translate(6, -300); b.rotate(a); b.fill(P('M 0 0 C 40 -16 110 -10 150 30 C 100 10 50 10 0 8 Z')); b.restore(); }
+  b.restore();
+}
+function boyaCol() {
+  const [c, b] = plaka(), r = rng(4);
+  let g = b.createLinearGradient(0, 0, 0, 880); g.addColorStop(0, '#6E9CC4'); g.addColorStop(1, '#F4DDB0'); b.fillStyle = g; b.fillRect(0, 0, W, 900);
+  g = b.createRadialGradient(250, 260, 10, 250, 260, 500); g.addColorStop(0, 'rgba(255,250,220,.9)'); g.addColorStop(.15, 'rgba(255,240,200,.5)'); g.addColorStop(1, 'rgba(255,230,180,0)'); b.fillStyle = g; b.fillRect(0, 0, W, 900);
+  b.fillStyle = '#FFFBE8'; b.fill(circ(250, 260, 58));
+  b.fillStyle = '#A48496'; b.fill(P('M 0 840 C 160 740 300 790 420 760 C 560 720 700 800 840 750 C 940 720 1020 760 1080 740 L 1080 900 L 0 900 Z'));
+  b.fillStyle = '#C49A88'; b.fill(P('M 0 870 C 200 820 380 850 560 830 C 760 810 900 850 1080 820 L 1080 900 L 0 900 Z'));
+  for (let i = 0; i < 7; i++) { b.fillStyle = '#C8A070'; b.fillRect(500 + i * 24, 846 - (i % 3) * 8, 20, 22 + (i % 3) * 8); }
+  for (const [x, k] of [[490, .14], [540, .18], [640, .16], [680, .12]]) palmiye(b, x, 870, k);
+  g = b.createLinearGradient(0, 870, 0, H); g.addColorStop(0, '#E8C08A'); g.addColorStop(1, '#C8925A'); b.fillStyle = g; b.fillRect(0, 870, W, H - 870);
+  const kumul = (d, isik, golge) => { b.fillStyle = golge; b.fill(P(d)); };
+  for (const [y0, a, lit, sh] of [[1000, 0, '#F2CC92', '#D09E62'], [1250, 1, '#EEC48A', '#C48E56'], [1560, 2, '#F0C690', '#BE8650']]) {
+    const top = `M -20 ${y0 + 60} C 200 ${y0 - 40 - a * 20} 420 ${y0 + 20} 640 ${y0 - 30} C 820 ${y0 - 70} 960 ${y0 + 10} 1100 ${y0 - 20}`;
+    const dg = b.createLinearGradient(0, 0, W, 0); dg.addColorStop(0, lit); dg.addColorStop(.45, lit); dg.addColorStop(.75, sh); dg.addColorStop(1, sh);
+    b.fillStyle = dg; b.fill(P(top + ` L 1100 ${H} L -20 ${H} Z`));
+    const dy = b.createLinearGradient(0, y0 - 60, 0, y0 + 260); dy.addColorStop(0, 'rgba(255,240,200,.25)'); dy.addColorStop(1, 'rgba(120,70,30,.12)'); b.fillStyle = dy; b.fill(P(top + ` L 1100 ${H} L -20 ${H} Z`));
+    b.strokeStyle = 'rgba(255,240,210,.7)'; b.lineWidth = 3; b.stroke(P(top));
+  }
+  for (let i = 0; i < 1800; i++) { const x = r() * W, y = 880 + Math.pow(r(), .8) * 1040; b.fillStyle = `rgba(${r() < .5 ? '140,90,50' : '255,240,210'},${.1 + r() * .2})`; b.fillRect(x, y, 1 + (y - 880) / 500, 1 + (y - 880) / 500); }
+  COL = c;
+}
+function boyaKuyu() {
+  const [c, b] = plaka(), r = rng(9);
+  let g = b.createLinearGradient(0, 0, 0, 760); g.addColorStop(0, '#86B2D4'); g.addColorStop(1, '#F2DCB2'); b.fillStyle = g; b.fillRect(0, 0, W, 780);
+  b.fillStyle = '#B89478'; b.fill(P('M 0 760 C 200 680 400 720 600 690 C 800 660 950 720 1080 700 L 1080 800 L 0 800 Z'));
+  for (const [x, k] of [[60, .32], [130, .38], [210, .28]]) palmiye(b, x, 790, k, '#3A5A30');
+  g = b.createLinearGradient(0, 760, 0, H); g.addColorStop(0, '#E2BA82'); g.addColorStop(1, '#C49058'); b.fillStyle = g; b.fillRect(0, 760, W, H - 760);
+  for (let i = 0; i < 2200; i++) { const x = r() * W, y = 770 + Math.pow(r(), .8) * 1150; b.fillStyle = `rgba(${r() < .5 ? '140,90,50' : '255,240,210'},${.1 + r() * .2})`; b.fillRect(x, y, 1 + (y - 770) / 500, 1 + (y - 770) / 500); }
+  // akasya: gölge, gövde, şemsiye taç
+  b.fillStyle = 'rgba(70,36,14,.34)'; b.fill(ell(840, 1340, 330, 96));
+  b.strokeStyle = '#4A3020'; b.lineCap = 'round';
+  for (const [w, d] of [[44, 'M 900 1320 C 880 1100 900 900 860 720'], [20, 'M 870 900 C 800 820 740 760 680 690'], [18, 'M 880 840 C 960 780 1000 740 1040 690'], [14, 'M 860 760 C 840 700 830 660 820 620']]) { b.lineWidth = w; b.stroke(P(d)); }
+  const tac = new Path2D(); for (const [x, y, rx, ry] of [[700, 640, 130, 44], [840, 600, 170, 56], [980, 630, 130, 46], [770, 580, 110, 36], [920, 570, 120, 38]]) { tac.moveTo(x + rx, y); tac.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); }
+  const tc = document.createElement('canvas'); tc.width = W; tc.height = H; const tx = tc.getContext('2d');
+  tx.fillStyle = '#9AB868'; tx.fill(tac); tx.globalCompositeOperation = 'source-atop'; tx.translate(0, 12); tx.fillStyle = '#5E7E3C'; tx.fill(tac); tx.translate(0, 14); tx.fillStyle = '#3E5A2A'; tx.fill(tac);
+  b.drawImage(tc, 0, 0);
+  // kuyu
+  b.fillStyle = '#8A7058'; b.fill(P('M 280 1120 L 580 1120 L 580 1222 C 500 1252 360 1252 280 1222 Z'));
+  b.save(); b.clip(P('M 280 1120 L 580 1120 L 580 1222 C 500 1252 360 1252 280 1222 Z'));
+  for (let y = 1124; y < 1250; y += 26) for (let x = 270 + (y / 26 % 2) * 20; x < 600; x += 44) { b.fillStyle = `rgb(${130 + r() * 30},${104 + r() * 24},${80 + r() * 20})`; b.beginPath(); b.roundRect(x, y, 40, 22, 6); b.fill(); }
+  b.restore();
+  b.fillStyle = '#B09478'; b.fill(ell(430, 1120, 152, 44)); b.fillStyle = '#1E1410'; b.fill(ell(430, 1122, 120, 32));
+  b.fillStyle = 'rgba(80,140,170,.5)'; b.fill(ell(430, 1132, 80, 14));
+  b.fillStyle = '#5A3A22'; b.fillRect(300, 880, 22, 250); b.fillRect(538, 880, 22, 250); b.fillRect(286, 878, 288, 22);
+  b.fillStyle = 'rgba(255,220,170,.4)'; b.fillRect(300, 880, 5, 250); b.fillRect(538, 880, 5, 250);
+  b.fillStyle = '#3A2414'; b.fill(circ(430, 914, 22)); b.fillStyle = '#7A5A3A'; b.fill(circ(430, 914, 10));
+  // yalak
+  b.fillStyle = '#9A8268'; b.fillRect(600, 1250, 240, 56); b.fillStyle = '#6AA6C0'; b.fillRect(612, 1254, 216, 14);
+  b.fillStyle = 'rgba(255,255,255,.5)'; b.fillRect(630, 1256, 60, 3);
+  KUYU = c;
+}
+function boyaCadir() {
+  const [c, b] = plaka(), r = rng(21);
+  let g = b.createLinearGradient(0, 0, 0, 1400); g.addColorStop(0, '#3A2418'); g.addColorStop(1, '#7A4E32'); b.fillStyle = g; b.fillRect(0, 0, W, H);
+  for (let x = 0; x < W; x += 90) { b.fillStyle = `rgba(${r() < .5 ? '0,0,0' : '255,200,150'},.08)`; b.fillRect(x, 0, 45, 1400); }
+  for (const y of [300, 330, 900, 930]) { b.fillStyle = 'rgba(140,40,30,.5)'; b.fillRect(0, y, W, 14); }
+  // kapı: akşam gökyüzü
+  g = b.createLinearGradient(0, 520, 0, 1380); g.addColorStop(0, '#F0A060'); g.addColorStop(1, '#6A3A4A'); b.fillStyle = g; b.fill(P('M 880 1380 L 880 600 C 920 520 1040 520 1080 600 L 1080 1380 Z'));
+  b.fillStyle = '#2A1A10'; b.fill(P('M 900 1380 C 960 1300 1040 1310 1080 1340 L 1080 1380 Z'));
+  // yer: kilim
+  b.fillStyle = '#5A2A1E'; b.fillRect(0, 1380, W, 540);
+  for (let y = 1400; y < H; y += 110) for (let x = -60; x < W + 60; x += 140) { b.fillStyle = (x / 140 + y / 110) % 2 < 1 ? '#C89A4A' : '#2A3A4A'; b.fill(P(`M ${x} ${y + 50} L ${x + 60} ${y} L ${x + 120} ${y + 50} L ${x + 60} ${y + 100} Z`)); }
+  b.fillStyle = 'rgba(0,0,0,.3)'; b.fillRect(0, 1380, W, 40);
+  // minderler
+  for (const [x, w] of [[80, 220], [620, 220]]) { b.fillStyle = '#8A3A2A'; b.beginPath(); b.roundRect(x, 1290, w, 110, 30); b.fill(); b.fillStyle = 'rgba(255,200,140,.25)'; b.fillRect(x + 20, 1296, w - 40, 6); }
+  CADIR = c;
+}
+function kandil(x, y, t, olcek = 1) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(olcek, olcek);
+  fill('M -60 30 L 60 30 L 50 60 L -50 60 Z', '#4A2A16');
+  fill(P('M -40 0 C -40 -24 40 -24 50 0 C 56 10 40 24 0 24 C -30 24 -44 14 -40 0 Z'), '#B07A3A'); fill(P('M 50 -4 L 70 -14 L 62 4 Z'), '#B07A3A');
+  const fl = 1 + Math.sin(t * 17) * .07; fill(ell(66, -34 * fl, 9 * fl, 22 * fl), '#FFE8A0'); fill(ell(66, -28, 4, 10), '#FFFFFF');
+  ctx.restore();
+  ctx.save(); ctx.globalCompositeOperation = 'screen'; const g = ctx.createRadialGradient(x + 66 * olcek, y - 30 * olcek, 4, x + 66 * olcek, y - 30 * olcek, 520 * olcek);
+  g.addColorStop(0, `rgba(255,200,120,${.55 * (1 + Math.sin(t * 17) * .05)})`); g.addColorStop(1, 'rgba(255,150,80,0)'); ctx.fillStyle = g; ctx.fillRect(x - 600, y - 600, 1300, 1300); ctx.restore();
+}
+// kalabalık sürü: [x, y, k, yön, faz]
+function suru(dizi, t, egilFn) { for (const [x, y, k, yon, f] of dizi.slice().sort((a, b) => a[1] - b[1])) koyun(x + Math.sin(t * 2 + f) * 3, y, k, yon, egilFn ? egilFn(f) : (Math.sin(t * 3 + f) * .5 + .5) * .4, [0, -1]); }
+
+// ---------- sahneler ----------
+function s01(t) {
+  const f = ease(cl(t / 3.8));
+  kam(lerp(1, 1.06, f), 560, 1000);
+  ctx.drawImage(COL, 0, 0);
+  const x = lerp(560, 572, f), y = lerp(1180, 1050, f), k = lerp(.5, .38, f);
+  for (let i = 0; i < 14; i++) { const q = i / 14, px = lerp(x, 520 + i * 6, q), py = lerp(y + 830 * k, 2000, q), s = lerp(k, .9, q); if (py < 1960) fill(ell(px + (i % 2 ? 26 : -26) * s, py, 15 * s, 24 * s), 'rgba(140,90,50,.4)'); }
+  ctx.save(); ctx.globalAlpha = .22; fill(P(`M ${x - 80 * k} ${y + 830 * k} L ${x + 70 * k} ${y + 830 * k} L ${x + 330 * k} ${y + 830 * k + 300} L ${x + 120 * k} ${y + 830 * k + 320} Z`), '#6A3E1E'); ctx.restore();
+  arkadanYolcu({ tip: 'musa', x, y, k, yuru: t * 6.2, L: isik(x, y, 250, 260) });
+}
+const SURU_KALABALIK = [[620, 1290, .5, 1, 0], [700, 1300, .55, -1, 1], [760, 1290, .5, 1, 2], [650, 1360, .6, 1, 3], [800, 1370, .62, -1, 4], [520, 1400, .64, 1, 5], [880, 1420, .66, -1, 6], [600, 1480, .72, 1, 7], [720, 1500, .74, -1, 8], [460, 1540, .78, 1, 9], [860, 1560, .8, -1, 10]];
+function cobanlar(t, gor = 1) {
+  if (gor <= 0) return;
+  ctx.save(); ctx.globalAlpha = gor;
+  const tq = Math.floor(t * 12) / 12, ip = Math.sin(tq * 5) * 30;
+  insan({ ...COBANLAR[0], x: 360, y: 900, k: .3, L: [0, -1], gx: 3, gy: 6, lid: .2, agiz: -1,
+    kollar: [{ ust: [-150, 200, -120, 60 + ip, 40, 32], alt: [-120, 60 + ip, -20, -40 + ip, 32, 26], el: [-10, -50 + ip] }, { ust: [150, 200, 120, 60 - ip, 40, 32], alt: [120, 60 - ip, 20, -40 - ip, 32, 26], el: [10, -50 - ip] }] });
+  insan({ ...COBANLAR[1], x: 220, y: 960, k: .34, L: [0, -1], gx: 6, gy: 4, agiz: -1, kollar: kollarSarkik() });
+  insan({ ...COBANLAR[2], x: 960, y: 980, k: .36, L: [0, -1], gx: -6, gy: 6, agiz: -1, kollar: kollarOnde });
+  ctx.restore();
+}
+function s02(t) {
+  kam(lerp(1.08, 1.02, ease(cl(t / 3.2))), 560, 1060);
+  ctx.drawImage(KUYU, 0, 0);
+  cobanlar(t);
+  suru(SURU_KALABALIK, t, f => (f % 3 === 0 ? .9 : (Math.sin(t * 3 + f) * .5 + .5) * .6));
+}
+const SURU_KIZLAR = [[150, 1440, .44, 1, 0], [260, 1460, .46, 1, 1], [90, 1500, .5, 1, 2], [220, 1530, .5, 1, 3]];
+function kizlar(t, o = {}) {
+  const tq = Math.floor(t * 12) / 12;
+  insan({ ...KIZ1, x: 110, y: 1110, k: .44, L: [.4, -1], gx: 6, gy: 6, lid: .35 + blinkK(tq, 0), kas: .3, agiz: -1, basEgim: .03,
+    kollar: [{ ust: [-150, 200, -170, 380, 40, 32], alt: [-170, 380, -160, 540, 32, 26], el: [-160, 550] }, { ust: [150, 200, 220, 330, 40, 32], alt: [220, 330, 300, 420, 32, 26], el: [310, 424] }], ...o.k1 });
+  insan({ ...KIZ2, x: 290, y: 1124, k: .42, L: [.4, -1], gx: 4, gy: 7, lid: .4 + blinkK(tq, 1.3), kas: .4, agiz: -1, basEgim: -.03, kollar: kollarOnde, ...o.k2 });
+  stroke('M 262 1290 L 316 1610', '#5A3A22', 6);
+}
+const blinkK = (t, f) => { const d = (t + f) % 3.3; return d < .1 ? .7 : 0; };
+function s03(t) {
+  const f = ease(cl(t / 4.6));
+  kam(1.3, lerp(520, 330, f), 1180);
+  ctx.drawImage(KUYU, 0, 0);
+  cobanlar(t);
+  suru(SURU_KALABALIK, t + 3);
+  suru(SURU_KIZLAR, t, ff => .1);
+  kizlar(t);
+}
+function s04(t) {
+  const tq = Math.floor(t * 12) / 12;
+  kam(1.18, 520, 1100);
+  ctx.drawImage(KUYU, 0, 0);
+  // kova: kuyudan çıkar, yalağa dökülür
+  const cek = ss(0, 1.1, tq), tas = ss(1.1, 1.6, tq), dok = ss(1.6, 2.0, tq) * (1 - ss(2.4, 2.7, tq));
+  const kx = lerp(430, 610, tas), ky = lerp(lerp(1110, 960, cek), 1190, tas);
+  stroke(`M 430 914 L ${kx} ${ky - 40}`, '#8A7050', 3);
+  suru(SURU_KIZLAR.map(([x, y, k, yon, f]) => [x + 500, y - 190, k, yon, f]), t, ff => .95);
+  if (dok > .05) { ctx.save(); ctx.globalAlpha = dok; stroke(`M ${kx + 30} ${ky + 10} C ${kx + 60} ${ky + 40} ${kx + 70} 1220 ${kx + 74} 1258`, '#9AD0E4', 12); stroke(`M ${kx + 30} ${ky + 10} C ${kx + 60} ${ky + 40} ${kx + 70} 1220 ${kx + 74} 1258`, 'rgba(255,255,255,.8)', 3); ctx.restore(); }
+  ctx.save(); ctx.translate(kx, ky); ctx.rotate(dok * 1.1);
+  cel(P('M -30 -40 L 30 -40 L 24 20 L -24 20 Z'), [{ c: ['#7A5434', '#3E2A18', '#C89A6A'] }], { L: [0, -1], s: 6, h: 3, line: '#2A160A', lw: 2.5 });
+  ctx.restore();
+  const yuru = ss(2.7, 4.4, t);
+  arkadanYolcu({ tip: 'musa', x: lerp(470, 820, yuru), y: lerp(980, 1000, yuru), k: lerp(.4, .34, yuru), yuru: yuru > 0 && yuru < 1 ? t * 6 : null, L: [0, -1], egim: yuru > 0 ? 0 : -.04 });
+  kizlar(t, { k1: { gx: 9, gy: 2 }, k2: { gx: 9, gy: 3 } });
+}
+function s05(t) {
+  const tq = Math.floor(t * 12) / 12;
+  kam(lerp(1.62, 1.75, ease(cl(t / 6.9))), 820, 1140);
+  ctx.drawImage(KUYU, 0, 0);
+  const dua = ease(ss(.2, 1.4, tq));
+  oturanArka({ x: 800, y: 1080, k: .34, dua, L: [-.3, -1], asa: 1 });
+  // yaprak gölgesinden ışık benekleri
+  ctx.save(); ctx.globalCompositeOperation = 'screen';
+  const r = rng(12);
+  for (let i = 0; i < 26; i++) { const x = 560 + r() * 560, y = 880 + r() * 560, rr = 8 + r() * 22, s = Math.sin(t * 1.3 + i) * .5 + .5; fill(ell(x + Math.sin(t * .7 + i) * 10, y, rr, rr * .6), `rgba(255,220,150,${.12 + s * .18})`); }
+  ctx.restore();
+  ctx.save(); ctx.globalCompositeOperation = 'screen'; const g = ctx.createRadialGradient(800, 1000, 20, 800, 1000, 420); g.addColorStop(0, `rgba(255,214,150,${.18 * dua})`); g.addColorStop(1, 'rgba(255,200,140,0)'); ctx.fillStyle = g; ctx.fillRect(300, 500, 1000, 1100); ctx.restore();
+}
+function s06(t) {
+  const tq = Math.floor(t * 12) / 12, f = ease(cl(t / 4.2)), gos = ss(4.6, 5.4, tq);
+  kam(lerp(1.12, 1.2, ease(cl(t / 7.9))), 620, 1120);
+  ctx.drawImage(KUYU, 0, 0);
+  insan({ ...KIZ1, adim: f < 1 ? tq * 5 : null, x: lerp(210, 470, f), y: lerp(960, 1010, f) - Math.abs(Math.sin(tq * 5)) * 6 * (1 - ss(.9, 1, f)), k: lerp(.3, .42, f), L: [.3, -1],
+    gx: lerp(4, 7, gos), gy: lerp(8, 4, gos), lid: .45 + blinkK(tq, .4), kas: .2, agiz: gos > .3 ? (Math.floor(tq * 6) % 2 ? 0 : -1) : -1, basEgim: .05,
+    kollar: [{ ust: [-150, 200, lerp(-160, -240, gos), lerp(380, 250, gos), 40, 32], alt: [lerp(-160, -240, gos), lerp(380, 250, gos), lerp(-40, -380, gos), lerp(430, 200, gos), 32, 26], el: [lerp(-30, -392, gos), lerp(432, 196, gos)] }, kollarOnde[1]] });
+  oturanArka({ x: 800, y: 1080, k: .34, dua: 0, L: [-.3, -1], asa: 1 });
+}
+function s07(t) {
+  const tq = Math.floor(t * 12) / 12;
+  kam(lerp(1.04, 1.1, ease(cl(t / 5.4))), 520, 1060);
+  ctx.drawImage(CADIR, 0, 0);
+  kandil(470, 900, t, 1.0);
+  const konus = ss(2.4, 2.8, tq) * (1 - ss(5, 5.4, tq));
+  siluetOturan({ x: 420, y: 1000, k: .62, el: konus * (Math.sin(tq * 6) * .3 + .7), L2: isik(420, 1000, 536, 870), kenar: '#FFD08A' });
+  oturanArka({ x: 790, y: 1240, k: .5, dua: 0, L: isik(790, 1240, 536, 870), asa: 0 });
+}
+function s08(t) {
+  const tq = Math.floor(t * 12) / 12, don = ss(.3, 1, tq), konus = ss(1.6, 2, tq) * (1 - ss(5.2, 5.6, tq));
+  kam(lerp(1.06, 1.12, ease(cl(t / 5.8))), 560, 1020);
+  ctx.drawImage(CADIR, 0, 0);
+  kandil(470, 900, t, 1.0);
+  siluetOturan({ x: 420, y: 1000, k: .62, el: 0, L2: isik(420, 1000, 536, 870), kenar: '#FFD08A' });
+  insan({ ...KIZ2, x: 760, y: 820, k: .52, L: isik(760, 820, 536, 870), gx: lerp(0, -9, don), gy: lerp(6, 1, don), lid: lerp(.4, .15, don) + blinkK(tq, .7), kas: .2,
+    agiz: konus > .3 ? (Math.floor(tq * 7) % 3 === 0 ? -1 : Math.floor(tq * 7) % 2 ? .3 : .1) : -1, basEgim: lerp(.02, -.08, don),
+    kollar: [{ ust: [-150, 200, -200, 330, 40, 32], alt: [-200, 330, lerp(-120, -300, konus), lerp(440, 300, konus), 32, 26], el: [lerp(-110, -314, konus), lerp(446, 296, konus)] }, kollarOnde[1]] });
+  oturanArka({ x: 1010, y: 1320, k: .48, dua: 0, L: isik(1010, 1320, 536, 870), asa: 0 });
+}
+function s09(t) {
+  const f = ease(cl(t / 6.4));
+  kam(lerp(1, 1.08, ease(cl(t / 8))), 560, 1000);
+  ctx.drawImage(COL, 0, 0);
+  ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = 'rgba(255,140,90,.6)'; ctx.fillRect(-200, -200, W + 400, H + 400); ctx.restore();
+  ctx.save(); ctx.globalCompositeOperation = 'screen'; const g = ctx.createRadialGradient(700, 820, 10, 700, 820, 700); g.addColorStop(0, 'rgba(255,190,120,.6)'); g.addColorStop(1, 'rgba(255,150,90,0)'); ctx.fillStyle = g; ctx.fillRect(-200, 0, W + 400, 1400); ctx.restore();
+  // ev: ışığı yanan kapı
+  cel(P('M 450 1010 L 450 900 L 690 900 L 690 1010 Z'), [{ c: ['#B07A52', '#6A4430', '#F0B888'] }], { L: [.5, -1], s: 12, h: 4, line: '#3A2214', lw: 3 });
+  fill('M 440 900 L 700 900 L 690 884 L 450 884 Z', '#7A5038');
+  fill('M 548 1010 L 548 944 C 548 930 592 930 592 944 L 592 1010 Z', '#FFD58A');
+  ctx.save(); ctx.globalCompositeOperation = 'screen'; const g2 = ctx.createRadialGradient(570, 980, 4, 570, 980, 160); g2.addColorStop(0, 'rgba(255,200,120,.7)'); g2.addColorStop(1, 'rgba(255,170,90,0)'); ctx.fillStyle = g2; ctx.fillRect(400, 820, 340, 340); ctx.restore();
+  fill('M 640 950 h 26 v 22 h -26 Z', '#FFD58A');
+  ctx.save(); ctx.globalAlpha = 1; ctx.restore();
+  for (let i = 0; i < 6; i++) { const q = (i % 3) / 3, x = lerp(520 + i * 30, 540 + i * 14, f), y = lerp(1180 + (i % 3) * 20, 1040 + (i % 3) * 8, f), k = lerp(.34, .2, f); koyun(x + Math.sin(t * 6 + i) * 3, y - Math.abs(Math.sin(t * 6 + i)) * 4, k, i % 2 ? 1 : -1, .1, [.3, -1]); }
+  arkadanYolcu({ tip: 'musa', x: lerp(560, 572, f), y: lerp(1260, 1080, f), k: lerp(.5, .3, f), yuru: f < 1 ? t * 6 : null, L: [.4, -1] });
+}
+
+// ---------- zaman çizelgesi, altyazı (standart: assets/lib/bolum.js) ----------
+const SAHNELER = [
+  { a: 0, b: 3.8, f: s01, y: 600 }, { a: 3.8, b: 7, f: s02, y: 560 }, { a: 7, b: 11.6, f: s03, y: 560 }, { a: 11.6, b: 16, f: s04, y: 560 },
+  { a: 16, b: 22.9, f: s05, y: 1620, ton: 'rgba(255,170,90,.18)' }, { a: 22.9, b: 30.8, f: s06, y: 560 }, { a: 30.8, b: 36.2, f: s07, y: 560 },
+  { a: 36.2, b: 42, f: s08, y: 560 }, { a: 42, b: 50, f: s09, y: 600, ton: 'rgba(255,140,80,.18)' }];
+const SATIRLAR = [
+  [.3, 3.6, 'Hazreti Musa, Mısır’dan ayrılıp Medyen’e vardı.', ['MEDYEN']],
+  [3.9, 6.8, 'Suyun başında herkes hayvanlarını suluyordu.', []],
+  [7.2, 11.3, 'İki kadınsa sürülerini geride tutmuş, kalabalığın dağılmasını bekliyordu.', ['BEKLİYORDU']],
+  [11.8, 14.0, 'Musa onların hayvanlarını suladı.', ['SULADI']],
+  [14.3, 15.8, 'Sonra gölgeye çekildi.', ['GÖLGEYE']],
+  [16.2, 18.6, 'Kendi ihtiyacını orada dile getirdi.', ['İHTİYACINI']],
+  [18.9, 22.6, '“Rabbim, bana vereceğin her hayra muhtacım.”', ['MUHTACIM']],
+  [23.1, 26.2, 'Bir süre sonra kadınlardan biri geri geldi.', ['GERİ']],
+  [26.5, 30.6, 'Babası, yaptığı yardımın karşılığını vermek için Musa’yı evine çağırıyordu.', ['EVİNE']],
+  [31.0, 36.0, 'Musa başından geçenleri anlatınca adam ona artık korkmasına gerek olmadığını söyledi.', ['KORKMASINA']],
+  [36.4, 41.8, 'Kızlarından biri de babasına dönüp, “Onu işe al. Güçlü ve güvenilir biri,” dedi.', ['GÜVENİLİR']],
+  [42.3, 48.2, 'Suyun başında iki yabancıya yardım eden Musa, Medyen’de bir iş ve bir yuva buldu.', ['YUVA']]];
+bolumKur({ sure: SURE, sahneler: SAHNELER, satirlar: SATIRLAR, kaynak: 'Kasas Suresi, 22–28. ayetler', boya: () => { boyaCol(); boyaKuyu(); boyaCadir(); } });

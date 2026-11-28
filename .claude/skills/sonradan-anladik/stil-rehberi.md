@@ -11,7 +11,7 @@ Patron kararı (28 Kasım 2026): **Bölüm 03'ten itibaren bütün videolarda ya
 - Yalnız kod: Canvas2D, `assets/lib/cel.js` (düz dolgu → ışığa kaydırılmış siluetle sert gölge hilali → ışık hilali → renkli kontur) ve `assets/lib/insan.js` (önden yüzlü insan karakterler, tam boy, kıyafet ve başlık seçenekleri).
 - Her sahnede tek ana ışık yönü (`isik(x, y, ışıkX, ışıkY)`); arka plan bir kez boyanan plaka (`plaka()`), karakterler her karede.
 - Karakter hareketi 12 fps adımlı (`Math.floor(t * 12) / 12`), kamera akıcı; her sahnede yavaş itme/çekme (`kam(s, cx, cy)`, s 1,00–1,10).
-- **Peygamberlerin yüzü asla çizilmez:** arkadan, kapüşonlu, siluet ya da yalnız el/asa.
+- **Peygamberlerin yüzü asla çizilmez:** arkadan, kapüşonlu, siluet ya da yalnız el/asa (`arkadanYolcu`, `oturanArka`). Gelenekte peygamber kabul edilen kişiler de (ör. Medyen'deki yaşlı baba, Hz. Şuayb) yalnız siluet (`siluetOturan`).
 - Savaş/işgal askerleri: arma, bayrak, nefret sembolü yok; siluet ya da sade üniforma.
 - Gerçek kişiler saygılı, sade karakterler; marka/logo çizilmez.
 
@@ -27,7 +27,7 @@ Patron kararı (28 Kasım 2026): **Bölüm 03'ten itibaren bütün videolarda ya
 Bloom (parlak bölgeler, 12 px ve 44 px bulanık, ekleme), isteğe bağlı sepya (hatıra), vinyet (kenar #0A0406 %60), yumuşak ışık tonu (varsayılan sıcak rgba(255,150,80,.14); sahne `ton` ile soğuk/sıcak kaydırılabilir), film greni (%8 overlay).
 
 ## Kapanış (değişmez, `imza()`)
-Son sahnenin son 1,7 sn'si: koyu perde (%80), ortada **"Sonradan Anladık"** Newsreader Italic 92 px #FFE2B0, altında 200×3 px sarı çizgi #FFC53A. Başta başlık kartı yok.
+Son sahnenin son 1,7 sn'si: koyu perde (%80), ortada **"Sonradan Anladık"** Newsreader Italic 92 px #FFE2B0, altında 200×3 px sarı çizgi #FFC53A. Senaryoda kaynak varsa (ör. "Kaynak · Kasas Suresi, 22–28. ayetler") çizginin altına Newsreader Italic 44 px #E8D2B0 ile yazılır (`bolumKur({ kaynak })`). Başta başlık kartı yok.
 
 ## Kontrol
 Her sahneden bir kare render edip bak; sonra tam video, bitmiş videodan ~1,5 sn aralıklı kare şeridi çıkar ve bak. Görmeden "oldu" deme.

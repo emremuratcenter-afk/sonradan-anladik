@@ -1,9 +1,7 @@
 // Sonradan Anladık · Bölüm 02 · cel sahneleri (Canvas2D, assets/lib/cel.js yardımcılarıyla).
 // Şimdilik anahtar an s04: tekne içi, şafak; delikten su fışkırır, yeşil cüppeli diz çökmüş, Mûsâ arkadan eli uzanmış, balıkçılar telaşlı.
-const W = 1080, H = 1920, FPS = 30;
-const cv = document.getElementById('c'), ANA = cv.getContext('2d');
-let ctx = ANA;
-let GREN, BLOOM, GOKDENIZ, TEKNE;
+// Tuval, ctx, W/H/FPS, GREN/BLOOM: assets/lib/bolum.js
+let GOKDENIZ, TEKNE;
 const GUNES = [700, 858], UFUK = 880;
 const nrm = (x, y) => { const l = Math.hypot(x, y); return [x / l, y / l]; };
 const gunesYonu = (x, y) => nrm(GUNES[0] - x, GUNES[1] - y);

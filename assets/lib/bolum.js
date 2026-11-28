@@ -8,7 +8,7 @@ let ctx = ANA;
 let GREN, BLOOM;
 
 // Kamera: s yakınlaştırma (>=1), (cx, cy) bakılan nokta; kadraj dışına taşmayacak şekilde sınırlanır.
-function kam(s, cx, cy) { cx = cl(cx, 540 / s, 1080 - 540 / s); cy = cl(cy, 960 / s, 1920 - 960 / s); ctx.setTransform(s, 0, 0, s, 540 - cx * s, 960 - cy * s); }
+function kam(s, cx, cy, sars = [0, 0]) { cx = cl(cx, 540 / s, 1080 - 540 / s); cy = cl(cy, 960 / s, 1920 - 960 / s); ctx.setTransform(s, 0, 0, s, 540 - cx * s + sars[0], 960 - cy * s + sars[1]); }
 const isik = (x, y, lx, ly) => { const l = Math.hypot(lx - x, ly - y); return [(lx - x) / l, (ly - y) / l]; };
 function plaka() { const c = document.createElement('canvas'); c.width = W; c.height = H; return [c, c.getContext('2d')]; }
 
@@ -34,18 +34,20 @@ function satir(metin, a, b, sarilar = []) {
   let t = a; return gr.map((w, i) => { const d = (b - a) * ag[i] / top, g = [w, t, t + d, sarilar.some(s => w.includes(s)) ? 1 : 0]; t += d; return g; });
 }
 
-// Kapanış imzası: son sahnede bas saniyesinden itibaren koyulaşan perde + "Sonradan Anladık" + sarı çizgi.
-function imza(tl, bas) {
+// Kapanış imzası: son sahnede bas saniyesinden itibaren koyulaşan perde + "Sonradan Anladık" + sarı çizgi (+ varsa kaynak satırı).
+function imza(tl, bas, kaynak) {
   const im = ss(bas, bas + .6, tl);
   if (im <= 0) return;
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = `rgba(14,8,10,${im * .8})`; ctx.fillRect(0, 0, W, H);
   ctx.save(); ctx.globalAlpha = im; ctx.font = 'italic 400 92px Newsreader'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#FFE2B0'; ctx.fillText('Sonradan Anladık', 540, 940);
-  ctx.globalAlpha = im * .7; ctx.fillStyle = '#FFC53A'; ctx.fillRect(440, 1010, 200, 3); ctx.restore();
+  ctx.globalAlpha = im * .7; ctx.fillStyle = '#FFC53A'; ctx.fillRect(440, 1010, 200, 3);
+  if (kaynak) { ctx.globalAlpha = im * .85; ctx.font = 'italic 400 44px Newsreader'; ctx.fillStyle = '#E8D2B0'; ctx.fillText(kaynak, 540, 1078); }
+  ctx.restore();
 }
 
 // sahneler: [{ a, b, f(tl), y (altyazı yüksekliği), ton, sepyaF(tl), beyazGiris (sn), beyazCikis (sn) }]
-// satirlar: [[başlangıç, bitiş, 'cümle', ['SARI', ...]], ...]   boya(): plakaları bir kez boyar.
-function bolumKur({ sure, sahneler, satirlar, boya }) {
+// satirlar: [[başlangıç, bitiş, 'cümle', ['SARI', ...]], ...]   boya(): plakaları bir kez boyar.   kaynak: imza altındaki kaynak (ör. ayet).
+function bolumKur({ sure, sahneler, satirlar, boya, kaynak }) {
   const ALTYAZI = satirlar.flatMap(([a, b, m, s]) => satir(m, a, b, s || []));
   const ciz = t => {
     const S = sahneler.find(s => t >= s.a && t < s.b) || sahneler[sahneler.length - 1];
@@ -56,7 +58,7 @@ function bolumKur({ sure, sahneler, satirlar, boya }) {
     const beyaz = Math.max(S.beyazGiris ? 1 - ss(0, S.beyazGiris, tl) : 0, S.beyazCikis ? ss(d - S.beyazCikis, d, tl) : 0);
     if (beyaz > 0) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = `rgba(255,240,215,${beyaz})`; ctx.fillRect(0, 0, W, H); }
     altyazi(t, ALTYAZI.filter(g => g[1] >= S.a - .01 && g[1] < S.b), S.y);
-    if (S === sahneler[sahneler.length - 1]) imza(tl, d - 1.7);
+    if (S === sahneler[sahneler.length - 1]) imza(tl, d - 1.7, kaynak);
   };
   window.DURATION = sure;
   window.ALTYAZI_SATIRLARI = satirlar;
