@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>Cift pozlama · stil karesi</title>
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+</head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Sonradan Anladik · Bolum 01 anahtar karesi, cift pozlama (Lemo-Opuscar double-exposure grameri, Canvas2D ile).
+// Siluet bir penceredir: annenin basortulu profili, icinde baska bir yer (babanin cocukluk sabahi: gece sehri ve yolda bir dolmus).
+// Fotograf yok: "ikinci pozlama" da kodla cizilir. Siyah-beyaz; tek sicak renk lamba isigi (pencereler, dolmus, avuctaki iki para).
+const W = 1080, H = 1920;
+const out = document.getElementById('c'), g = out.getContext('2d');
+const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, t) => a + (b - a) * t, ss = t => { t = clamp(t); return t * t * (3 - 2 * t); }, seg = (t, a, b) => clamp((t - a) / (b - a));
+function mulberry(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const LAMP = [255, 161, 82], CORE = [255, 219, 158];
+
+// ---------- 1. pozlama (disarisi): yuksek anahtar safak gogu, sis, uzak sirt ----------
+function disari() {
+  const c = mk(W, H), x = c.getContext('2d');
+  const gr = x.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#d9d8d4'); gr.addColorStop(.45, '#eceae5'); gr.addColorStop(.75, '#c9c8c3'); gr.addColorStop(1, '#8f8f8b');
+  x.fillStyle = gr; x.fillRect(0, 0, W, H);
+  const r = mulberry(5);
+  x.filter = 'blur(30px)'; for (let i = 0; i < 24; i++) { x.fillStyle = `rgba(255,255,255,${.12 + r() * .18})`; x.beginPath(); x.ellipse(r() * W, 300 + r() * 1100, 200 + r() * 300, 40 + r() * 60, 0, 0, 7); x.fill(); }
+  x.filter = 'blur(2px)'; x.fillStyle = 'rgba(120,120,116,.35)';           // uzak sirt ve minareler, sisin icinde
+  x.beginPath(); x.moveTo(0, 1500); for (let X = 0; X <= W; X += 20) x.lineTo(X, 1440 - 40 * Math.sin(X / 170) - 26 * Math.sin(X / 61)); x.lineTo(W, H); x.lineTo(0, H); x.fill();
+  for (const mx of [120, 980]) { x.fillRect(mx - 5, 1290, 10, 170); x.beginPath(); x.moveTo(mx - 6, 1292); x.lineTo(mx, 1250); x.lineTo(mx + 6, 1292); x.fill(); }
+  x.filter = 'none';
+  return c;
+}
+
+// ---------- 2. pozlama (pencerenin ici): gece sehri, tepeler, kubbeler, yanan pencereler, yolda bir dolmus ----------
+function sehirFoto() {
+  const Wf = 1500, Hf = 2200, c = mk(Wf, Hf), x = c.getContext('2d'), r = mulberry(9);
+  const gk = x.createLinearGradient(0, 0, 0, Hf); gk.addColorStop(0, '#d8d6d2'); gk.addColorStop(.28, '#77767a'); gk.addColorStop(.46, '#2c2c30'); gk.addColorStop(1, '#0e0e10');
+  x.fillStyle = gk; x.fillRect(0, 0, Wf, Hf);                                    // gok: ust kisim beyaza kalkar (ikinci pozlama karanliga basilir)
+  x.filter = 'blur(18px)'; for (let i = 0; i < 18; i++) { x.fillStyle = `rgba(230,230,228,${.08 + r() * .1})`; x.beginPath(); x.ellipse(r() * Wf, 200 + r() * 400, 260, 50, 0, 0, 7); x.fill(); } x.filter = 'none';
+  const tepe = (y0, amp, col, seed) => { const q = mulberry(seed); x.fillStyle = col; x.beginPath(); x.moveTo(0, Hf); for (let X = 0; X <= Wf; X += 10) x.lineTo(X, y0 - amp * (.5 + .5 * Math.sin(X / 260 + seed)) - 14 * Math.sin(X / 47 + seed)); x.lineTo(Wf, Hf); x.fill(); };
+  tepe(820, 120, '#4a4a4e', 1); tepe(930, 90, '#323236', 2);
+  // cami: kubbeler ve minareler (tepe sirtinda)
+  const cami = (cx, by, s, col) => {
+    x.fillStyle = col; x.fillRect(cx - 120 * s, by - 80 * s, 240 * s, 80 * s);
+    x.beginPath(); x.ellipse(cx, by - 80 * s, 95 * s, 90 * s, 0, Math.PI, 0); x.fill();
+    for (const d of [-150, 150]) { x.fillRect(cx + d * s - 7 * s, by - 330 * s, 14 * s, 330 * s); x.beginPath(); x.moveTo(cx + d * s - 9 * s, by - 328 * s); x.lineTo(cx + d * s, by - 400 * s); x.lineTo(cx + d * s + 9 * s, by - 328 * s); x.fill(); x.fillRect(cx + d * s - 13 * s, by - 250 * s, 26 * s, 8 * s); }
+    for (const d of [-70, 70]) { x.beginPath(); x.ellipse(cx + d * s, by - 80 * s, 40 * s, 36 * s, 0, Math.PI, 0); x.fill(); }
+  };
+  cami(980, 830, 1.0, '#3e3e42'); cami(360, 900, .7, '#2e2e32');
+  // sira evler: uc kat, cati, cok sayida kucuk pencere (bir kismi sicak lamba)
+  const evler = (y0, n, h0, col, lit, seed) => {
+    const q = mulberry(seed); let X = -40;
+    for (let i = 0; i < n && X < Wf; i++) {
+      const w = 70 + q() * 90, h = h0 * (.7 + q() * .6), y = y0 + q() * 30;
+      x.fillStyle = col; x.fillRect(X, y - h, w, h + 400); x.beginPath(); x.moveTo(X - 6, y - h); x.lineTo(X + w / 2, y - h - 26 - q() * 20); x.lineTo(X + w + 6, y - h); x.fill();
+      for (let ry = y - h + 16; ry < y + 300; ry += 30) for (let rx = X + 10; rx < X + w - 16; rx += 22) {
+        if (q() < .55) continue;
+        if (q() < lit) { const L = .55 + q() * .45; WIN.push([rx + 5, ry + 7, L]); x.fillStyle = `rgba(${LAMP.join(',')},.9)`; }
+        else x.fillStyle = `rgba(20,20,22,${.5 + q() * .4})`;
+        x.fillRect(rx, ry, 10, 14);
+      }
+      X += w + 2;
+    }
+  };
+  evler(1060, 30, 150, '#28282b', .16, 3); evler(1200, 26, 170, '#1d1d20', .22, 4);
+  // yol ve dolmus: pencereleri yanan kucuk bir minibus (anidaki sabah)
+  x.fillStyle = '#121214'; x.fillRect(0, 1380, Wf, 900);
+  const yg = x.createLinearGradient(0, 1500, 0, 2200); yg.addColorStop(0, 'rgba(60,60,64,0)'); yg.addColorStop(1, 'rgba(60,60,64,.35)'); x.fillStyle = yg; x.fillRect(0, 1500, Wf, 700);
+  x.fillStyle = '#3a3a3e'; for (let X = 0; X < Wf; X += 90) x.fillRect(X, 1470, 50, 6);
+  const dx = 620, dy = 1440;
+  x.fillStyle = '#505054'; x.beginPath(); x.roundRect(dx, dy - 120, 330, 110, 22); x.fill();
+  x.fillStyle = '#3a3a3e'; x.fillRect(dx + 10, dy - 40, 310, 14);
+  for (let i = 0; i < 4; i++) { WIN.push([dx + 40 + i * 70, dy - 82, 1.2]); x.fillStyle = `rgba(${LAMP.join(',')},.95)`; x.beginPath(); x.roundRect(dx + 18 + i * 70, dy - 104, 52, 40, 6); x.fill(); }
+  x.fillStyle = '#0b0b0c'; for (const wx of [dx + 70, dx + 260]) { x.beginPath(); x.arc(wx, dy - 6, 24, 0, 7); x.fill(); }
+  WIN.push([dx + 336, dy - 46, 1.6]); WIN.push([dx + 336, dy - 30, 1.0]);   // farlar
+  x.fillStyle = 'rgba(255,219,158,.10)'; x.beginPath(); x.moveTo(dx + 330, dy - 50); x.lineTo(dx + 700, dy - 120); x.lineTo(dx + 700, dy + 40); x.closePath(); x.fill();   // far huzmesi
+  // fotograf yumusakligi: hafif bulaniklik + ince gren
+  const b = mk(Wf, Hf), bx = b.getContext('2d'); bx.filter = 'blur(1.6px)'; bx.drawImage(c, 0, 0); x.clearRect(0, 0, Wf, Hf); x.drawImage(b, 0, 0);
+  const id = x.getImageData(0, 0, Wf, Hf), d = id.data, rr = mulberry(77);
+  for (let i = 0; i < d.length; i += 4) { const n = (rr() - .5) * 18; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+  x.putImageData(id, 0, 0);
+  return { c, Wf, Hf };
+}
+const WIN = [];
+
+// ---------- siluet: annenin basortulu profili + one uzanan kolu, avuc yukari ----------
+function siluetYolu(t) {
+  const k = ss(seg(t, .3, 1.2)), hx = lerp(860, 930, k), hy = lerp(1230, 1180, k);
+  const p = new Path2D();
+  p.moveTo(120, H + 20);
+  p.bezierCurveTo(130, 1600, 170, 1330, 260, 1130);                     // sirt ve ortunun arka dokumu
+  p.bezierCurveTo(300, 1020, 250, 900, 270, 760);
+  p.bezierCurveTo(290, 560, 430, 440, 600, 440);                         // basortusu tepesi
+  p.bezierCurveTo(740, 440, 826, 516, 834, 612);                         // ortunun on kenari alnin ustune tasar
+  p.bezierCurveTo(836, 636, 818, 640, 808, 648);
+  p.bezierCurveTo(806, 672, 812, 694, 818, 712);                         // alin
+  p.bezierCurveTo(830, 742, 856, 770, 872, 800);                         // burun kemeri
+  p.lineTo(878, 818); p.bezierCurveTo(866, 826, 852, 828, 846, 836);    // burun ucu, burun alti
+  p.bezierCurveTo(856, 848, 858, 860, 848, 868);                         // dudaklar
+  p.bezierCurveTo(856, 880, 852, 900, 838, 912);                         // cene
+  p.bezierCurveTo(822, 928, 806, 940, 800, 952);                         // ortu cenenin altindan sarar
+  p.bezierCurveTo(818, 966, 812, 992, 788, 990);                         // cene alti dugum
+  p.bezierCurveTo(790, 1000, 796, 1010, 800, 1020);
+  p.bezierCurveTo(820, 1040, 850, 1060, 860, 1090);                      // omuz on
+  p.bezierCurveTo(900, 1110, hx - 40, hy - 30, hx, hy - 40);             // kolun ustu
+  p.bezierCurveTo(hx + 30, hy - 56, hx + 80, hy - 70, hx + 96, hy - 62); // avuc ve parmak uclari (yukari kivrik)
+  p.bezierCurveTo(hx + 104, hy - 54, hx + 84, hy - 40, hx + 70, hy - 34);
+  p.bezierCurveTo(hx + 86, hy - 30, hx + 80, hy - 12, hx + 50, hy - 6);
+  p.bezierCurveTo(hx + 10, hy + 4, hx - 30, hy + 30, 880, hy + 60);      // kolun alti
+  p.bezierCurveTo(860, 1340, 900, 1600, 960, H + 20);
+  p.closePath();
+  return { p, avuc: [hx + 46, hy - 46] };
+}
+
+let DIS, FOTO;
+window.renderFrame = f => {
+  const t = f / 30;
+  WIN.length = 0; if (!FOTO) FOTO = sehirFoto();
+  const { p, avuc } = siluetYolu(t);
+  // maske: keskin + bulanik (ic kenar kararmasi ve dis hale icin)
+  const m = mk(W, H), mx = m.getContext('2d'); mx.fillStyle = '#fff'; mx.fill(p);
+  const mb = mk(W, H), mbx = mb.getContext('2d'); mbx.filter = 'blur(46px)'; mbx.drawImage(m, 0, 0);
+  g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(DIS, 0, 0);
+  // dis hale: siluetin etrafinda hafif koyulasma
+  g.save(); g.globalAlpha = .28; g.globalCompositeOperation = 'multiply'; const hal = mk(W, H), hx = hal.getContext('2d'); hx.drawImage(mb, 0, 0); hx.globalCompositeOperation = 'source-in'; hx.fillStyle = '#6a6a68'; hx.fillRect(0, 0, W, H); g.drawImage(hal, 0, 0); g.restore();
+  // ikinci pozlama: sehir fotografi siluetin icinde, kamera hareketinden daha yavas kayar (iki hiz)
+  const ins = mk(W, H), ix = ins.getContext('2d');
+  const par = -.65 * 40 * t, sx = -160 + par, sy = -40;
+  ix.fillStyle = '#0e0e10'; ix.fillRect(0, 0, W, H); ix.drawImage(FOTO.c, sx, sy);
+  for (const [wx, wy, L] of WIN) {                                      // lambalar: sicak hale + kucuk sicak cekirdek
+    const X = wx + sx, Y = wy + sy, R = 26 * L, gr = ix.createRadialGradient(X, Y, 0, X, Y, R);
+    gr.addColorStop(0, `rgba(${CORE.join(',')},${.55 * L})`); gr.addColorStop(.25, `rgba(${LAMP.join(',')},${.3 * L})`); gr.addColorStop(1, `rgba(${LAMP.join(',')},0)`);
+    ix.fillStyle = gr; ix.fillRect(X - R, Y - R, 2 * R, 2 * R);
+  }
+  // ic kenar kararmasi: bulanik maskenin tersi kenarda koyulastirir
+  const rim = mk(W, H), rx = rim.getContext('2d'); rx.fillStyle = '#000'; rx.fillRect(0, 0, W, H); rx.globalCompositeOperation = 'destination-out'; rx.drawImage(mb, 0, 0);
+  ix.globalAlpha = .55; ix.drawImage(rim, 0, 0); ix.globalAlpha = 1;
+  ix.globalCompositeOperation = 'destination-in'; ix.drawImage(m, 0, 0);
+  g.drawImage(ins, 0, 0);
+  // avuctaki iki para: iki sicak lamba (stilin tek sicak isigi, hikayenin tek canli nesnesi)
+  const sw = 1 + .06 * Math.sin(t * 3.1);
+  for (const [dx, dy] of [[-24, 4], [22, -8]]) {
+    const X = avuc[0] + dx, Y = avuc[1] + dy, R = 110 * sw, gr = g.createRadialGradient(X, Y, 0, X, Y, R);
+    gr.addColorStop(0, `rgba(${CORE.join(',')},.95)`); gr.addColorStop(.12, `rgba(${CORE.join(',')},.8)`); gr.addColorStop(.35, `rgba(${LAMP.join(',')},.35)`); gr.addColorStop(1, `rgba(${LAMP.join(',')},0)`);
+    g.globalCompositeOperation = 'screen'; g.fillStyle = gr; g.fillRect(X - R, Y - R, 2 * R, 2 * R);
+    g.globalCompositeOperation = 'source-over'; g.fillStyle = `rgb(${CORE.join(',')})`; g.beginPath(); g.ellipse(X, Y, 17, 7, -.1, 0, 7); g.fill();
+  }
+  // yazi: baskida "banyo edilir" gibi bulaniktan netlesir; altyazi gogun bos kisminda
+  const a = ss(seg(t, .2, .9)), bl = 6 * (1 - a);
+  g.save(); g.filter = `blur(${bl}px)`; g.fillStyle = `rgba(40,38,36,${.85 * a})`; g.font = '500 64px Newsreader'; g.letterSpacing = '14px'; g.fillText('SONRADAN ANLADIK', 96, 210);
+  g.font = 'italic 400 34px Newsreader'; g.letterSpacing = '2px'; g.fillStyle = `rgba(40,38,36,${.65 * a})`; g.fillText('Bölüm 1 · İkinci Yolcu', 100, 262); g.restore();
+  const sa = ss(seg(t, .3, .6));
+  const gr2 = g.createRadialGradient(330, 345, 10, 330, 345, 300); gr2.addColorStop(0, `rgba(255,255,252,${.35 * sa})`); gr2.addColorStop(1, 'rgba(255,255,252,0)');
+  g.fillStyle = gr2; g.fillRect(0, 250, 700, 200);
+  g.fillStyle = `rgba(36,34,32,${sa})`; g.font = 'italic 400 50px Newsreader'; g.letterSpacing = '0px'; g.fillText('Annem yine iki kişilik uzattı.', 96, 362);
+  // son islem: yumusak S egrisi, hafif soguk golge / sicak isik ayrimi, vinyet, ince gren
+  g.save(); g.globalCompositeOperation = 'soft-light'; g.fillStyle = 'rgba(70,80,92,.35)'; g.fillRect(0, 0, W, H); g.restore();
+  const v = g.createRadialGradient(W / 2, H * .5, H * .3, W / 2, H * .5, H * .78); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.5)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
+  const id = g.getImageData(0, 0, W, H), d = id.data, rr = mulberry(1000 + f);
+  for (let i = 0; i < d.length; i += 4) { const n = (rr() - .5) * 14; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+  g.putImageData(id, 0, 0);
+  return true;
+};
+(async () => {
+  await document.fonts.load('500 64px Newsreader'); await document.fonts.load('italic 400 50px Newsreader');
+  DIS = disari(); window.renderFrame(0); window.ready = true;
+})();
+</script>
+</body></html>
