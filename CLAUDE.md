@@ -33,3 +33,4 @@ ffmpeg PATH'te olmalı. HyperFrames "usage note" (kullanım bildirimi) gönderme
 - Kod stili denemesi (B yolu, referans: kayipzamanlar.tv formatı): `stil/cel-deneme/` cel-anime, iki karakter diyaloğu, kelime kelime altyazı (Montserrat Black Italic, kilit kelime sarı).
 - **Ses koyma:** videolar sessiz teslim edilir; seslendirmeyi patron sonra ekler. Ağız ve altyazı zamanlaması patronun ses dosyası gelince ondan çıkarılır (`stil/cel-deneme/ses_kur.py` mantığı).
 - Karakterler hayvan olmak zorunda değil; insan da olabilir.
+- **Peygamberlerin yüzü asla çizilmez** (patron kararı): arkadan, kapüşonlu, siluet ya da yalnız el/asa. Bölüm 02 "Bindiği Gemiyi Neden Deldi?" (`bolumler/02-delinen-gemi/`) bu kuralla, cel stilinde, sessiz.
