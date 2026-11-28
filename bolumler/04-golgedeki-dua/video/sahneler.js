@@ -1,7 +1,7 @@
 // Sonradan Anladık · Bölüm 04 "Gölgedeki Dua" · cel, sessiz. Standart: .claude/skills/sonradan-anladik/stil-rehberi.md
 // Hz. Mûsâ yalnız arkadan (arkadanYolcu, oturanArka); kızların babası yalnız siluet (siluetOturan). Kaynak: Kasas 22–28.
 const SURE = 50;
-let COL, KUYU, CADIR;
+let COL, KUYU, CADIR, VADI;
 
 // ---------- karakterler ----------
 const KIZ1 = { kadin: 1, tamBoy: 1, ten: TENLER.orta, basortusu: ['#8A2E2A', '#4E1614', '#D0605A'], kumas: ['#6A4A3A', '#3A2618', '#B08A6A'], yaka: 'elbise', iris: ['#3A2010', '#1A0E06'] };
@@ -99,14 +99,77 @@ function kandil(x, y, t, olcek = 1) {
 function suru(dizi, t, egilFn) { for (const [x, y, k, yon, f] of dizi.slice().sort((a, b) => a[1] - b[1])) koyun(x + Math.sin(t * 2 + f) * 3, y, k, yon, egilFn ? egilFn(f) : (Math.sin(t * 3 + f) * .5 + .5) * .4, [0, -1]); }
 
 // ---------- sahneler ----------
+// s01: iki çekimli açılış. A: dev güneşin önünde asa kuma iner, ayak basar (sarsıntı, kum). B: tepe üstünde siluet, vadide Medyen açılır.
+function boyaVadi() {
+  const [c, b] = plaka(), r = rng(44);
+  let g = b.createLinearGradient(0, 0, 0, 1000); g.addColorStop(0, '#4E5E8E'); g.addColorStop(.55, '#D8946E'); g.addColorStop(1, '#FFD08A'); b.fillStyle = g; b.fillRect(0, 0, W, H);
+  g = b.createRadialGradient(320, 900, 20, 320, 900, 760); g.addColorStop(0, 'rgba(255,240,190,.95)'); g.addColorStop(.18, 'rgba(255,200,120,.55)'); g.addColorStop(1, 'rgba(255,160,90,0)'); b.fillStyle = g; b.fillRect(0, 0, W, H);
+  b.fillStyle = '#FFF6D8'; b.fill(circ(320, 900, 96));
+  b.fillStyle = '#9A6A78'; b.fill(P('M 0 980 C 160 900 300 950 460 910 C 620 870 760 940 900 900 C 980 880 1040 900 1080 890 L 1080 1100 L 0 1100 Z'));
+  b.fillStyle = '#B88070'; b.fill(P('M 0 1030 C 220 990 420 1020 620 1000 C 820 980 940 1010 1080 990 L 1080 1100 L 0 1100 Z'));
+  g = b.createLinearGradient(0, 1020, 0, 1600); g.addColorStop(0, '#E0A870'); g.addColorStop(1, '#C88A52'); b.fillStyle = g; b.fillRect(0, 1020, W, 900);
+  // Medyen: palmiyeler, evler, kuyu ve kalabalık
+  for (let i = 0; i < 9; i++) { b.fillStyle = i % 2 ? '#C89466' : '#B8845A'; b.fillRect(560 + i * 50, 1130 - (i % 3) * 14, 44, 40 + (i % 3) * 14); b.fillStyle = 'rgba(60,30,20,.5)'; b.fillRect(574 + i * 50, 1150 - (i % 3) * 14, 12, 16); }
+  for (const [x, k] of [[540, .3], [600, .36], [880, .34], [960, .28], [1020, .32], [700, .26]]) palmiye(b, x, 1170, k, '#3A5A30');
+  b.fillStyle = '#8A7058'; b.fill(ell(790, 1290, 40, 12)); b.fillStyle = '#1E1410'; b.fill(ell(790, 1290, 30, 8));
+  for (let i = 0; i < 26; i++) { const a = r() * Math.PI * 2, d = 50 + r() * 90, x = 790 + Math.cos(a) * d * 1.6, y = 1300 + Math.sin(a) * d * .35;
+    if (i < 7) { b.fillStyle = ['#E8DCC4', '#5A3A2A', '#C8A050'][i % 3]; b.fillRect(x - 3, y - 18, 6, 18); b.fillStyle = '#7A4A30'; b.fill(circ(x, y - 22, 4)); }
+    else { b.fillStyle = '#F2E8D4'; b.fill(ell(x, y, 7, 4)); } }
+  for (let i = 0; i < 1600; i++) { const x = r() * W, y = 1040 + r() * 880; b.fillStyle = `rgba(${r() < .5 ? '140,90,50' : '255,240,210'},${.08 + r() * .15})`; b.fillRect(x, y, 2, 2); }
+  VADI = c;
+}
+function kumSavrulma(t, x0, y0, x1, y1, n, a = .5) {
+  const r = rng(7);
+  for (let i = 0; i < n; i++) { const f = (t * (.6 + r() * .6) + r()) % 1, sx = lerp(x0, x1, r()), sy = lerp(y0, y1, r()) - f * 30;
+    ctx.save(); ctx.globalAlpha = (1 - f) * a; stroke(`M ${sx + f * 420} ${sy} l ${40 + r() * 60} ${-4 - r() * 6}`, '#FFE4B0', 2 + r() * 2); ctx.restore(); }
+}
 function s01(t) {
-  const f = ease(cl(t / 3.8));
-  kam(lerp(1, 1.06, f), 560, 1000);
-  ctx.drawImage(COL, 0, 0);
-  const x = lerp(560, 572, f), y = lerp(1180, 1050, f), k = lerp(.5, .38, f);
-  for (let i = 0; i < 14; i++) { const q = i / 14, px = lerp(x, 520 + i * 6, q), py = lerp(y + 830 * k, 2000, q), s = lerp(k, .9, q); if (py < 1960) fill(ell(px + (i % 2 ? 26 : -26) * s, py, 15 * s, 24 * s), 'rgba(140,90,50,.4)'); }
-  ctx.save(); ctx.globalAlpha = .22; fill(P(`M ${x - 80 * k} ${y + 830 * k} L ${x + 70 * k} ${y + 830 * k} L ${x + 330 * k} ${y + 830 * k + 300} L ${x + 120 * k} ${y + 830 * k + 320} Z`), '#6A3E1E'); ctx.restore();
-  arkadanYolcu({ tip: 'musa', x, y, k, yuru: t * 6.2, L: isik(x, y, 250, 260) });
+  const tq = Math.floor(t * 24) / 24;
+  if (t < 1.5) {
+    // A: asa ve ayak, dev güneş
+    const vur = .34, bas = .86;
+    let sx = 0, sy = 0; for (const ts of [vur, bas]) if (t > ts) { const d = t - ts, a = (ts === vur ? 18 : 10) * Math.exp(-d * 14); sx += a * Math.sin(d * 80); sy += a * Math.cos(d * 64); }
+    kam(lerp(1.04, 1.12, ease(t / 1.5)), 540, 1100, [sx, sy]);
+    let g = ctx.createLinearGradient(0, 0, 0, 1400); g.addColorStop(0, '#5A5A86'); g.addColorStop(.6, '#F0A070'); g.addColorStop(1, '#FFE0A0'); ctx.fillStyle = g; ctx.fillRect(-100, -100, W + 200, H + 200);
+    g = ctx.createRadialGradient(540, 1220, 40, 540, 1220, 900); g.addColorStop(0, 'rgba(255,250,220,1)'); g.addColorStop(.36, 'rgba(255,214,140,.8)'); g.addColorStop(1, 'rgba(255,170,100,0)'); ctx.fillStyle = g; ctx.fillRect(-100, 200, W + 200, 1800);
+    fill(circ(540, 1220, 360), '#FFF4D0');
+    const TEPE = P('M -100 1480 C 200 1420 400 1470 620 1440 C 820 1410 980 1460 1180 1430 L 1180 2100 L -100 2100 Z');
+    fill(TEPE, '#7A4422'); stroke('M -100 1480 C 200 1420 400 1470 620 1440 C 820 1410 980 1460 1180 1430', '#FFD08A', 6);
+    ctx.save(); ctx.clip(TEPE); const g2 = ctx.createLinearGradient(0, 1430, 0, 1920); g2.addColorStop(0, 'rgba(255,190,120,.35)'); g2.addColorStop(1, 'rgba(30,10,4,.5)'); ctx.fillStyle = g2; ctx.fillRect(-100, 1400, W + 200, 600); ctx.restore();
+    kumSavrulma(t, -100, 1380, 900, 1460, 40, .7);
+    // asa iner
+    const ai = ease(cl(t / vur)), ucY = lerp(900, 1452, ai);
+    cel(limb(530, ucY - 1400, 556, ucY, 22, 18), [{ c: ['#4A2E1A', '#24160C', '#FFC070'] }], { L: [0, 1], s: 6, h: 5, line: '#140A04', lw: 3 });
+    if (t > vur) { const d = t - vur, r = rng(3); for (let i = 0; i < 60; i++) { const vx = (r() - .5) * 1100, vy = -300 - r() * 900, x = 556 + vx * d, y = 1452 + vy * d + 1800 * d * d;
+      ctx.save(); ctx.globalAlpha = Math.max(0, 1 - d / .8); fill(circ(x, y, 4 + r() * 10), r() < .5 ? '#FFE2B0' : '#8A4E28'); ctx.restore(); }
+      ctx.save(); ctx.globalAlpha = Math.max(0, .6 - d * .6); fill(ell(556, 1440 - d * 40, 60 + d * 260, 20 + d * 60), 'rgba(255,214,160,.5)'); ctx.restore(); }
+    // cüppe eteği ve sandaletli ayak
+    const bi = ease(cl((t - .5) / (bas - .5))), ay = lerp(1200, 1470, bi), ax = lerp(820, 760, bi);
+    if (t > .5) {
+      // rüzgârda dalgalanan etek: alt kenar dalgalı, kıvrımlar; güneş tarafında kenar ışığı
+      const dl = x => Math.sin(tq * 9 + x * .03) * 14;
+      let d = `M ${ax - 190} ${ay - 1700} C ${ax - 210} ${ay - 560} ${ax - 200} ${ay - 300} ${ax - 176} ${ay - 96 + dl(0)}`;
+      for (let k = 1; k <= 6; k++) { const x = ax - 176 + k * 60, y = ay - 96 + dl(k * 60) + (k % 2 ? 22 : -6); d += ` Q ${x - 30} ${y + (k % 2 ? 20 : -14)} ${x} ${y}`; }
+      d += ` C ${ax + 210} ${ay - 300} ${ax + 190} ${ay - 600} ${ax + 160} ${ay - 1700} Z`;
+      cel(P(d), [{ c: ['#6E5442', '#36261C', '#FFC48A'] }], { L: [-.5, -1], s: 22, h: 10, line: '#140A06', lw: 3 });
+      for (const k of [-110, -40, 30, 100]) stroke(`M ${ax + k} ${ay - 1680} C ${ax + k - 10} ${ay - 600} ${ax + k + 10 + dl(k) * .6} ${ay - 300} ${ax + k + dl(k)} ${ay - 90}`, 'rgba(20,10,6,.45)', 5);
+      cel(P(`M ${ax - 96} ${ay - 60} C ${ax - 104} ${ay - 20} ${ax - 84} ${ay + 8} ${ax - 30} ${ay + 12} L ${ax + 150} ${ay + 14} C ${ax + 178} ${ay - 2} ${ax + 166} ${ay - 34} ${ax + 116} ${ay - 44} C ${ax + 50} ${ay - 56} ${ax + 20} ${ay - 84} ${ax - 96} ${ay - 60} Z`), [{ c: ['#A86E4A', '#6A3E2A', '#FFC890'] }], { L: [-.3, -1], s: 8, h: 5, line: '#3A1A10', lw: 3 });
+      for (const k of [0, 1, 2, 3]) fill(ell(ax + 130 - k * 4, ay + 2 - k * 12, 16, 10), '#B87A52');
+      stroke(`M ${ax - 80} ${ay + 14} L ${ax + 160} ${ay + 16}`, '#3A2210', 12); stroke(`M ${ax + 10} ${ay - 56} L ${ax + 60} ${ay + 10}`, '#5A3418', 8); stroke(`M ${ax + 90} ${ay - 40} L ${ax + 60} ${ay + 10}`, '#5A3418', 8);
+      if (t > bas) { const d = t - bas; ctx.save(); ctx.globalAlpha = Math.max(0, .7 - d); fill(ell(ax + 30, ay - d * 30, 90 + d * 200, 18 + d * 40), 'rgba(255,220,170,.55)'); ctx.restore(); }
+    }
+    if (t > 1.38) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = `rgba(255,246,220,${ss(1.38, 1.5, t)})`; ctx.fillRect(0, 0, W, H); }
+  } else {
+    // B: tepe üstünde siluet; vadide Medyen
+    const tb = t - 1.5, f = ease(cl(tb / 2.3));
+    kam(lerp(1.3, 1.0, f), lerp(380, 540, f), lerp(1180, 1000, f));
+    ctx.drawImage(VADI, 0, 0);
+    const SIRT = P('M -60 1510 C 120 1470 300 1440 430 1452 C 560 1466 650 1560 740 1700 C 800 1800 840 1880 860 1990 L -60 1990 Z');
+    cel(SIRT, [{ c: ['#6A3A1E', '#3A1E0E', '#FFC07A'] }], { L: isik(300, 1500, 320, 900), s: 20, h: 10, line: '#1E0E06', lw: 3 });
+    kumSavrulma(tb, 200, 1430, 700, 1520, 34, .6);
+    arkadanYolcu({ tip: 'musa', siluet: true, x: 300, y: 1060, k: .5, L: isik(300, 1060, 320, 900) });
+    if (tb < .25) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = `rgba(255,246,220,${1 - tb / .25})`; ctx.fillRect(0, 0, W, H); }
+  }
 }
 const SURU_KALABALIK = [[620, 1290, .5, 1, 0], [700, 1300, .55, -1, 1], [760, 1290, .5, 1, 2], [650, 1360, .6, 1, 3], [800, 1370, .62, -1, 4], [520, 1400, .64, 1, 5], [880, 1420, .66, -1, 6], [600, 1480, .72, 1, 7], [720, 1500, .74, -1, 8], [460, 1540, .78, 1, 9], [860, 1560, .8, -1, 10]];
 function cobanlar(t, gor = 1) {
@@ -237,4 +300,4 @@ const SATIRLAR = [
   [31.0, 36.0, 'Musa başından geçenleri anlatınca adam ona artık korkmasına gerek olmadığını söyledi.', ['KORKMASINA']],
   [36.4, 41.8, 'Kızlarından biri de babasına dönüp, “Onu işe al. Güçlü ve güvenilir biri,” dedi.', ['GÜVENİLİR']],
   [42.3, 48.2, 'Suyun başında iki yabancıya yardım eden Musa, Medyen’de bir iş ve bir yuva buldu.', ['YUVA']]];
-bolumKur({ sure: SURE, sahneler: SAHNELER, satirlar: SATIRLAR, kaynak: 'Kasas Suresi, 22–28. ayetler', boya: () => { boyaCol(); boyaKuyu(); boyaCadir(); } });
+bolumKur({ sure: SURE, sahneler: SAHNELER, satirlar: SATIRLAR, kaynak: 'Kasas Suresi, 22–28. ayetler', boya: () => { boyaCol(); boyaKuyu(); boyaCadir(); boyaVadi(); } });

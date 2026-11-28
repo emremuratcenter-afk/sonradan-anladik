@@ -26,7 +26,7 @@ Kaynak · Kasas Suresi, 22–28. ayetler.
 
 | # | Süre | Kadraj | Metin | Sarı |
 |---|---|---|---|---|
-| s01 | 0–3,8 | Çöl; Mûsâ arkadan, uzakta Medyen'e yürür | Hazreti Musa, Mısır'dan ayrılıp Medyen'e vardı. | MEDYEN'E |
+| s01 | 0–3,8 | İki çekimli açılış: dev güneşin önünde asa kuma iner, sandaletli ayak basar (sarsıntı, kum); beyaz geçişle tepe üstünde siluet ve vadide Medyen (kuyu, kalabalık) | Hazreti Musa, Mısır'dan ayrılıp Medyen'e vardı. | MEDYEN'E |
 | s02 | 3,8–7 | Kuyu başı: çobanlar ve kalabalık sürüler | Suyun başında herkes hayvanlarını suluyordu. | |
 | s03 | 7–11,6 | Kenarda iki kız sürülerini geride tutar | İki kadınsa sürülerini geride tutmuş, kalabalığın dağılmasını bekliyordu. | BEKLİYORDU |
 | s04 | 11,6–16 | Mûsâ kovayı çeker, koyunlar yalakta içer; sonra ağaca yürür | Musa onların hayvanlarını suladı. Sonra gölgeye çekildi. | SULADI, GÖLGEYE |
