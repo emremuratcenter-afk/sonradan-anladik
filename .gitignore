@@ -1,3 +1,6 @@
 kontrol/
 cikti/
 __pycache__/
+# Üçüncü taraf müzik ve onu içeren miksler repoya girmez
+bolumler/*/ses/muzik*
+bolumler/*/ses/final_miks.wav

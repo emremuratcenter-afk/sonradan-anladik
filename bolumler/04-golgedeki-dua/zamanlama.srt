@@ -1,47 +1,47 @@
 1
-00:00:00,300 --> 00:00:03,600
+00:00:00,300 --> 00:00:03,050
 Hazreti Musa, Mısır’dan ayrılıp Medyen’e vardı.
 
 2
-00:00:03,900 --> 00:00:06,800
+00:00:03,300 --> 00:00:05,810
 Suyun başında herkes hayvanlarını suluyordu.
 
 3
-00:00:07,200 --> 00:00:11,300
+00:00:05,800 --> 00:00:09,850
 İki kadınsa sürülerini geride tutmuş, kalabalığın dağılmasını bekliyordu.
 
 4
-00:00:11,800 --> 00:00:14,000
+00:00:10,120 --> 00:00:12,010
 Musa onların hayvanlarını suladı.
 
 5
-00:00:14,300 --> 00:00:15,800
+00:00:11,960 --> 00:00:14,110
 Sonra gölgeye çekildi.
 
 6
-00:00:16,200 --> 00:00:18,600
+00:00:14,280 --> 00:00:16,330
 Kendi ihtiyacını orada dile getirdi.
 
 7
-00:00:18,900 --> 00:00:22,600
+00:00:16,480 --> 00:00:19,250
 “Rabbim, bana vereceğin her hayra muhtacım.”
 
 8
-00:00:23,100 --> 00:00:26,200
+00:00:19,860 --> 00:00:22,190
 Bir süre sonra kadınlardan biri geri geldi.
 
 9
-00:00:26,500 --> 00:00:30,600
+00:00:22,460 --> 00:00:26,190
 Babası, yaptığı yardımın karşılığını vermek için Musa’yı evine çağırıyordu.
 
 10
-00:00:31,000 --> 00:00:36,000
+00:00:25,940 --> 00:00:31,970
 Musa başından geçenleri anlatınca adam ona artık korkmasına gerek olmadığını söyledi.
 
 11
-00:00:36,400 --> 00:00:41,800
+00:00:31,820 --> 00:00:36,290
 Kızlarından biri de babasına dönüp, “Onu işe al. Güçlü ve güvenilir biri,” dedi.
 
 12
-00:00:42,300 --> 00:00:48,200
+00:00:36,500 --> 00:00:41,630
 Suyun başında iki yabancıya yardım eden Musa, Medyen’de bir iş ve bir yuva buldu.

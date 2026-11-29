@@ -27,11 +27,14 @@ function son(t, o = {}) {
 }
 
 // Altyazı grupları: 3 harf ve altı kelimeler sonrakine bağlanır (grup <= 15 harf); süre harf sayısıyla orantılı; sarı = kilit kelime.
-function satir(metin, a, b, sarilar = []) {
-  const ks = metin.replace(/Hz\./g, 'Hz§').replace(/[,.]/g, '').replace(/Hz§/g, 'Hz.').split(/\s+/).filter(Boolean), gr = [];
-  for (let i = 0; i < ks.length; i++) { let w = ks[i]; while (w.split(' ').pop().length <= 3 && i + 1 < ks.length && (w + ' ' + ks[i + 1]).length <= 15) w += ' ' + ks[++i]; gr.push(w.toLocaleUpperCase('tr-TR')); }
+// kelimeler (isteğe bağlı): her kelimenin seslendirmedeki başlangıç saniyesi; verilirse grup o kelimenin söylendiği an çıkar.
+function satir(metin, a, b, sarilar = [], kelimeler = null) {
+  const ks = metin.replace(/Hz\./g, 'Hz§').replace(/[,.]/g, '').replace(/Hz§/g, 'Hz.').split(/\s+/).filter(Boolean), gr = [], ilk = [];
+  for (let i = 0; i < ks.length; i++) { ilk.push(i); let w = ks[i]; while (w.split(' ').pop().length <= 3 && i + 1 < ks.length && (w + ' ' + ks[i + 1]).length <= 15) w += ' ' + ks[++i]; gr.push(w.toLocaleUpperCase('tr-TR')); }
+  const sari = w => sarilar.some(s => w.includes(s)) ? 1 : 0;
+  if (kelimeler && kelimeler.length === ks.length) return gr.map((w, i) => [w, kelimeler[ilk[i]], i + 1 < gr.length ? kelimeler[ilk[i + 1]] : b, sari(w)]);
   const ag = gr.map(w => w.length + 4), top = ag.reduce((x, y) => x + y, 0);
-  let t = a; return gr.map((w, i) => { const d = (b - a) * ag[i] / top, g = [w, t, t + d, sarilar.some(s => w.includes(s)) ? 1 : 0]; t += d; return g; });
+  let t = a; return gr.map((w, i) => { const d = (b - a) * ag[i] / top, g = [w, t, t + d, sari(w)]; t += d; return g; });
 }
 
 // Kapanış imzası: son sahnede bas saniyesinden itibaren koyulaşan perde + "Sonradan Anladık" + sarı çizgi (+ varsa kaynak satırı).
@@ -46,9 +49,9 @@ function imza(tl, bas, kaynak) {
 }
 
 // sahneler: [{ a, b, f(tl), y (altyazı yüksekliği), ton, sepyaF(tl), beyazGiris (sn), beyazCikis (sn) }]
-// satirlar: [[başlangıç, bitiş, 'cümle', ['SARI', ...]], ...]   boya(): plakaları bir kez boyar.   kaynak: imza altındaki kaynak (ör. ayet).
+// satirlar: [[başlangıç, bitiş, 'cümle', ['SARI', ...], (kelime başlangıçları)], ...]   boya(): plakaları bir kez boyar.   kaynak: imza altındaki kaynak (ör. ayet).
 function bolumKur({ sure, sahneler, satirlar, boya, kaynak }) {
-  const ALTYAZI = satirlar.flatMap(([a, b, m, s]) => satir(m, a, b, s || []));
+  const ALTYAZI = satirlar.flatMap(([a, b, m, s, k]) => satir(m, a, b, s || [], k));
   const ciz = t => {
     const S = sahneler.find(s => t >= s.a && t < s.b) || sahneler[sahneler.length - 1];
     const tl = t - S.a, d = S.b - S.a;

@@ -1,6 +1,6 @@
 // Sonradan Anladık · Bölüm 04 "Gölgedeki Dua" · cel, sessiz. Standart: .claude/skills/sonradan-anladik/stil-rehberi.md
 // Hz. Mûsâ yalnız arkadan (arkadanYolcu, oturanArka); kızların babası yalnız siluet (siluetOturan). Kaynak: Kasas 22–28.
-const SURE = 50;
+const SURE = 43.6;
 let COL, KUYU, CADIR, VADI;
 
 // ---------- karakterler ----------
@@ -219,7 +219,7 @@ function s04(t) {
   ctx.save(); ctx.translate(kx, ky); ctx.rotate(dok * 1.1);
   cel(P('M -30 -40 L 30 -40 L 24 20 L -24 20 Z'), [{ c: ['#7A5434', '#3E2A18', '#C89A6A'] }], { L: [0, -1], s: 6, h: 3, line: '#2A160A', lw: 2.5 });
   ctx.restore();
-  const yuru = ss(2.7, 4.4, t);
+  const yuru = ss(2.2, 4.0, t);
   arkadanYolcu({ tip: 'musa', x: lerp(470, 820, yuru), y: lerp(980, 1000, yuru), k: lerp(.4, .34, yuru), yuru: yuru > 0 && yuru < 1 ? t * 6 : null, L: [0, -1], egim: yuru > 0 ? 0 : -.04 });
   kizlar(t, { k1: { gx: 9, gy: 2 }, k2: { gx: 9, gy: 3 } });
 }
@@ -255,7 +255,7 @@ function s07(t) {
   oturanArka({ x: 790, y: 1240, k: .5, dua: 0, L: isik(790, 1240, 536, 870), asa: 0 });
 }
 function s08(t) {
-  const tq = Math.floor(t * 12) / 12, don = ss(.3, 1, tq), konus = ss(1.6, 2, tq) * (1 - ss(5.2, 5.6, tq));
+  const tq = Math.floor(t * 12) / 12, don = ss(.3, 1, tq), konus = ss(1.8, 2.1, tq) * (1 - ss(4.2, 4.5, tq));
   kam(lerp(1.06, 1.12, ease(cl(t / 5.8))), 560, 1020);
   ctx.drawImage(CADIR, 0, 0);
   kandil(470, 900, t, 1.0);
@@ -284,20 +284,27 @@ function s09(t) {
 
 // ---------- zaman çizelgesi, altyazı (standart: assets/lib/bolum.js) ----------
 const SAHNELER = [
-  { a: 0, b: 3.8, f: s01, y: 600 }, { a: 3.8, b: 7, f: s02, y: 560 }, { a: 7, b: 11.6, f: s03, y: 560 }, { a: 11.6, b: 16, f: s04, y: 560 },
-  { a: 16, b: 22.9, f: s05, y: 1620, ton: 'rgba(255,170,90,.18)' }, { a: 22.9, b: 30.8, f: s06, y: 560 }, { a: 30.8, b: 36.2, f: s07, y: 560 },
-  { a: 36.2, b: 42, f: s08, y: 560 }, { a: 42, b: 50, f: s09, y: 600, ton: 'rgba(255,140,80,.18)' }];
+  { a: 0, b: 3.0, f: s01, y: 600 },
+  { a: 3.0, b: 5.5, f: s02, y: 560 },
+  { a: 5.5, b: 9.82, f: s03, y: 560 },
+  { a: 9.82, b: 13.98, f: s04, y: 560 },
+  { a: 13.98, b: 19.56, f: s05, y: 1620, ton: 'rgba(255,170,90,.18)' },
+  { a: 19.56, b: 25.64, f: s06, y: 560 },
+  { a: 25.64, b: 31.52, f: s07, y: 560 },
+  { a: 31.52, b: 36.2, f: s08, y: 560 },
+  { a: 36.2, b: 43.6, f: s09, y: 600, ton: 'rgba(255,140,80,.18)' }];
+// Zamanlar patronun seslendirmesinden (ses/seslendirme.wav, videoda 0,3 sn'de başlar); kelime başlangıçları faster-whisper ile.
 const SATIRLAR = [
-  [.3, 3.6, 'Hazreti Musa, Mısır’dan ayrılıp Medyen’e vardı.', ['MEDYEN']],
-  [3.9, 6.8, 'Suyun başında herkes hayvanlarını suluyordu.', []],
-  [7.2, 11.3, 'İki kadınsa sürülerini geride tutmuş, kalabalığın dağılmasını bekliyordu.', ['BEKLİYORDU']],
-  [11.8, 14.0, 'Musa onların hayvanlarını suladı.', ['SULADI']],
-  [14.3, 15.8, 'Sonra gölgeye çekildi.', ['GÖLGEYE']],
-  [16.2, 18.6, 'Kendi ihtiyacını orada dile getirdi.', ['İHTİYACINI']],
-  [18.9, 22.6, '“Rabbim, bana vereceğin her hayra muhtacım.”', ['MUHTACIM']],
-  [23.1, 26.2, 'Bir süre sonra kadınlardan biri geri geldi.', ['GERİ']],
-  [26.5, 30.6, 'Babası, yaptığı yardımın karşılığını vermek için Musa’yı evine çağırıyordu.', ['EVİNE']],
-  [31.0, 36.0, 'Musa başından geçenleri anlatınca adam ona artık korkmasına gerek olmadığını söyledi.', ['KORKMASINA']],
-  [36.4, 41.8, 'Kızlarından biri de babasına dönüp, “Onu işe al. Güçlü ve güvenilir biri,” dedi.', ['GÜVENİLİR']],
-  [42.3, 48.2, 'Suyun başında iki yabancıya yardım eden Musa, Medyen’de bir iş ve bir yuva buldu.', ['YUVA']]];
+  [0.3, 3.05, 'Hazreti Musa, Mısır’dan ayrılıp Medyen’e vardı.', ['MEDYEN'], [0.3, 0.88, 1.14, 1.66, 2.02, 2.44]],
+  [3.3, 5.78, 'Suyun başında herkes hayvanlarını suluyordu.', [], [3.3, 3.52, 3.9, 4.26, 4.92]],
+  [5.8, 9.85, 'İki kadınsa sürülerini geride tutmuş, kalabalığın dağılmasını bekliyordu.', ['BEKLİYORDU'], [5.8, 6.02, 6.44, 6.88, 7.26, 7.74, 8.14, 8.88]],
+  [10.12, 11.94, 'Musa onların hayvanlarını suladı.', ['SULADI'], [10.12, 10.32, 10.7, 11.34]],
+  [11.96, 14.11, 'Sonra gölgeye çekildi.', ['GÖLGEYE'], [11.96, 12.14, 12.62]],
+  [14.28, 16.33, 'Kendi ihtiyacını orada dile getirdi.', ['İHTİYACINI'], [14.28, 14.5, 15.08, 15.36, 15.56]],
+  [16.48, 19.25, '“Rabbim, bana vereceğin her hayra muhtacım.”', ['MUHTACIM'], [16.48, 17.12, 17.42, 17.94, 18.16, 18.36]],
+  [19.86, 22.19, 'Bir süre sonra kadınlardan biri geri geldi.', ['GERİ'], [19.86, 20.08, 20.3, 20.54, 21.12, 21.3, 21.6]],
+  [22.46, 25.92, 'Babası, yaptığı yardımın karşılığını vermek için Musa’yı evine çağırıyordu.', ['EVİNE'], [22.46, 22.76, 23.12, 23.62, 24.04, 24.44, 24.56, 24.92, 25.14]],
+  [25.94, 31.8, 'Musa başından geçenleri anlatınca adam ona artık korkmasına gerek olmadığını söyledi.', ['KORKMASINA'], [25.94, 26.96, 27.4, 27.94, 28.6, 28.86, 29.32, 29.62, 30.24, 30.48, 31.02]],
+  [31.82, 36.29, 'Kızlarından biri de babasına dönüp, “Onu işe al. Güçlü ve güvenilir biri,” dedi.', ['GÜVENİLİR'], [31.82, 32.32, 32.5, 32.66, 33.02, 33.76, 33.82, 34.2, 34.66, 34.96, 35.1, 35.6, 35.72]],
+  [36.5, 41.63, 'Suyun başında iki yabancıya yardım eden Musa, Medyen’de bir iş ve bir yuva buldu.', ['YUVA'], [36.5, 36.7, 37.16, 37.46, 38.0, 38.26, 38.48, 39.8, 40.2, 40.42, 40.58, 40.8, 40.94, 41.08]]];
 bolumKur({ sure: SURE, sahneler: SAHNELER, satirlar: SATIRLAR, kaynak: 'Kasas Suresi, 22–28. ayetler', boya: () => { boyaCol(); boyaKuyu(); boyaCadir(); boyaVadi(); } });
