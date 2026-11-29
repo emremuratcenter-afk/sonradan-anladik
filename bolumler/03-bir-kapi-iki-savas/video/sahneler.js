@@ -1,7 +1,7 @@
 // Sonradan Anladık · Bölüm 03 "Bir Kapı, İki Savaş" · 10 sahne, cel, sessiz. Yardımcılar: assets/lib/cel.js, assets/lib/insan.js.
 // İşgal askerleri yalnız gri siluet (arma/sembol yok). Altyazı zamanları okuma hızına göre tahmini.
 // Ortak iskelet (kamera, son işlem, altyazı, imza, kurulum): assets/lib/bolum.js.
-const SURE = 50;
+const SURE = 44.9;
 let OFIS, SARAY, EV, HAVA, KAGIT_DOKU;
 
 // ---------- karakterler ----------
@@ -249,7 +249,7 @@ function s05(t) {
   devriye(lerp(560, 1040, t / 2.4), 850, .35, t * 6 + 1.3, '#05070E', 'rgba(140,150,200,.5)');
   ctx.restore();
   ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = `rgba(150,170,255,${.12 + .1 * Math.sin(t * 3)})`; ctx.fillRect(712, 522, 296, 556); ctx.restore();
-  const rahat = ss(1.6, 2.3, t);
+  const rahat = ss(.4, 1.1, t);
   insan({ ...MIRA, tamBoy: 1, x: 700, y: 860, k: .6, L: isik(700, 880, 400, 1200), gx: 9, gy: 0, kas: lerp(.9, .5, rahat), lid: lerp(0, .3, rahat), agiz: -1, basEgim: .06,
     kollar: [{ ust: [-150, 200, -150, 360, 40, 32], alt: [-150, 360, -40, 300, 32, 26], el: [-30, 296] }, { ust: [150, 200, 200, 300, 40, 32], alt: [200, 300, 250, 160, 32, 26], el: [254, 150] }] });
   fill(P('M 790 500 L 900 500 C 880 700 880 900 900 1100 L 780 1100 C 770 900 770 700 790 500 Z'), 'rgba(238,226,204,.93)');
@@ -335,7 +335,7 @@ function s10(t) {
   ctx.drawImage(HAVA, 0, 0);
   ctx.save(); ctx.filter = 'blur(6px)'; ctx.globalAlpha = .6; ctx.drawImage(HAVA, 0, 0); ctx.restore();
   // hayaletler: Mira ve Korkut çifti, silik çift pozlama
-  const m = ss(1, 2.2, t) * (1 - ss(4.4, 5.4, t)) * .5, k = ss(3.4, 4.6, t) * .5;
+  const m = ss(0.25, 1.15, t) * (1 - ss(1.91, 2.71, t)) * .5, k = ss(2.11, 3.11, t) * .5;
   ctx.save(); ctx.globalCompositeOperation = 'screen';
   ctx.globalAlpha = m; insan({ ...MIRA, x: 330, y: 470, k: .5, L: [0, -1], gx: 0, kas: .2, agiz: -3, kollar: [] });
   ctx.globalAlpha = k; insan({ ...DERVIS, x: 660, y: 480, k: .44, L: [0, -1], agiz: -3, kollar: [] }); insan({ ...SERVET, x: 880, y: 500, k: .42, L: [0, -1], agiz: -3, kollar: [] });
@@ -351,20 +351,21 @@ function s10(t) {
 
 // ---------- zaman çizelgesi, altyazı (standart: assets/lib/bolum.js) ----------
 const SAHNELER = [
-  { a: 0, b: 5.2, f: s01, y: 560, ton: 'rgba(160,190,220,.12)' }, { a: 5.2, b: 9, f: s02, y: 1640, sepyaF: t => ss(2.4, 3.8, t) * .8, beyazCikis: .5 },
-  { a: 9, b: 14, f: s03, y: 560, ton: 'rgba(120,140,220,.1)', beyazGiris: .5 }, { a: 14, b: 18.2, f: s04, y: 520 }, { a: 18.2, b: 20.6, f: s05, y: 1620 },
-  { a: 20.6, b: 25, f: s06, y: 540 }, { a: 25, b: 29.8, f: s07, y: 1780 }, { a: 29.8, b: 37, f: s08, y: 540, ton: 'rgba(160,190,220,.12)' },
-  { a: 37, b: 41, f: s09, y: 560, ton: 'rgba(255,220,170,.1)' }, { a: 41, b: 50, f: s10, y: 600, ton: 'rgba(255,200,150,.14)' }];
+  { a: 0, b: 5.15, f: s01, y: 560, ton: 'rgba(160,190,220,.12)' }, { a: 5.15, b: 8.69, f: s02, y: 1640, sepyaF: t => ss(2.23, 3.54, t) * .8, beyazCikis: .5 },
+  { a: 8.69, b: 13.67, f: s03, y: 560, ton: 'rgba(120,140,220,.1)', beyazGiris: .5 }, { a: 13.67, b: 16.87, f: s04, y: 520 }, { a: 16.87, b: 18.17, f: s05, y: 1620 },
+  { a: 18.17, b: 21.81, f: s06, y: 540 }, { a: 21.81, b: 25.89, f: s07, y: 1780 }, { a: 25.89, b: 34.59, f: s08, y: 540, ton: 'rgba(160,190,220,.12)' },
+  { a: 34.59, b: 37.91, f: s09, y: 560, ton: 'rgba(255,220,170,.1)' }, { a: 37.91, b: 44.9, f: s10, y: 600, ton: 'rgba(255,200,150,.14)' }];
+// Zamanlar patronun seslendirmesinden (ses/seslendirme.wav, videoda 0,3 sn'de başlar): araclar/ses_hizala.py
 const SATIRLAR = [
-  [.3, 5.0, 'Kosova’dan kaçan bir kadın, yardım istemek için eski bir belgenin fotokopisini gösterdi.', ['FOTOKOPİSİNİ']],
-  [5.4, 8.7, 'O belgenin hikâyesi, İkinci Dünya Savaşı’nda başlamıştı.', ['SAVAŞI']],
-  [9.2, 13.8, 'Saraybosna işgal altındayken Müslüman bir çift, Derviş ve Servet Korkut,', ['MÜSLÜMAN']],
-  [14.1, 17.9, 'Mira adında genç bir Yahudi kadını evlerinde sakladı.', ['YAHUDİ', 'SAKLADI']],
-  [18.4, 20.4, 'Mira hayatta kaldı.', ['HAYATTA']],
-  [20.8, 24.7, 'Yıllar sonra, kendisini kimin kurtardığını bir mektupla anlattı.', ['MEKTUPLA']],
-  [25.2, 29.5, 'Bu tanıklık sayesinde Korkut çiftine bir onur belgesi verildi.', ['ONUR']],
-  [30.0, 36.7, '1999’da Makedonya’daki Yahudi cemaati o belgeyi görünce, Kosova’dan kaçan ailenin İsrail’e ulaşmasına yardım etti.', ['YARDIM']],
-  [37.2, 40.7, 'Havalimanında kadını hiç tanımadığı bir adam karşıladı.', ['TANIMADIĞI']],
-  [41.2, 43.6, 'Adam, Mira’nın oğluydu.', ['OĞLUYDU']],
-  [44.0, 48.2, 'Kosova’dan kaçan kadın ise Derviş ve Servet’in kızı.', ['KIZI']]];
+  [0.3, 5.38, 'Kosova’dan kaçan bir kadın, yardım istemek için eski bir belgenin fotokopisini gösterdi.', ['FOTOKOPİSİNİ'], [0.3, 0.96, 1.32, 1.58, 2.24, 2.3, 2.76, 2.96, 3.3, 3.56, 3.92, 4.46]],
+  [5.4, 8.92, 'O belgenin hikâyesi, İkinci Dünya Savaşı’nda başlamıştı.', ['SAVAŞI'], [5.4, 5.52, 5.98, 6.84, 7.0, 7.3, 7.88]],
+  [8.94, 13.19, 'Saraybosna işgal altındayken Müslüman bir çift, Derviş ve Servet Korkut,', ['MÜSLÜMAN'], [8.94, 9.38, 9.8, 10.3, 10.8, 11.02, 11.46, 11.8, 11.98, 12.36]],
+  [13.92, 16.91, 'Mira adında genç bir Yahudi kadını evlerinde sakladı.', ['YAHUDİ', 'SAKLADI'], [13.92, 14.06, 14.52, 14.88, 15.1, 15.4, 15.68, 16.18]],
+  [17.12, 18.4, 'Mira hayatta kaldı.', ['HAYATTA'], [17.12, 17.28, 17.7]],
+  [18.42, 22.04, 'Yıllar sonra, kendisini kimin kurtardığını bir mektupla anlattı.', ['MEKTUPLA'], [18.42, 18.76, 19.44, 19.7, 19.98, 20.68, 20.96, 21.34]],
+  [22.06, 26.12, 'Bu tanıklık sayesinde Korkut çiftine bir onur belgesi verildi.', ['ONUR'], [22.06, 22.2, 22.6, 23.68, 23.9, 24.3, 24.54, 24.74, 25.22]],
+  [26.14, 34.43, '1999’da Makedonya’daki Yahudi cemaati o belgeyi görünce, Kosova’dan kaçan ailenin İsrail’e ulaşmasına yardım etti.', ['YARDIM'], [26.14, 27.64, 28.5, 28.92, 29.36, 29.62, 29.96, 30.92, 31.4, 31.8, 32.34, 32.86, 33.42, 33.74]],
+  [34.84, 37.77, 'Havalimanında kadını hiç tanımadığı bir adam karşıladı.', ['TANIMADIĞI'], [34.84, 35.4, 35.68, 35.96, 36.44, 36.66, 36.8]],
+  [38.16, 39.65, 'Adam, Mira’nın oğluydu.', ['OĞLUYDU'], [38.16, 38.4, 38.76]],
+  [40.02, 42.93, 'Kosova’dan kaçan kadın ise Derviş ve Servet’in kızı.', ['KIZI'], [40.02, 40.6, 40.94, 41.14, 41.4, 41.8, 41.96, 42.42]]];
 bolumKur({ sure: SURE, sahneler: SAHNELER, satirlar: SATIRLAR, boya: () => { boyaKagitDoku(); boyaOfis(); boyaSaray(); boyaEv(); boyaHava(); } });

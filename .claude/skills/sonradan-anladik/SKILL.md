@@ -27,5 +27,7 @@ Format: dikey 1080×1920, 30 fps, Türkçe altyazı. Her şey kodla (HTML/SVG/Ca
 3. Her sahneden bir kare render et (`python araclar/render.py kare <html> <kare>...`), kendin bak, düzelt.
 4. Tam video: `python araclar/render.py video bolumler/NN-ad/video/index.html` (ses yok) → `cikti/NN-ad.mp4`; ~1,5 sn aralıklı kare şeridiyle kontrol et.
 5. `zamanlama.srt`'yi `SATIRLAR`'dan üret, commit + push, videoyu patrona gönder.
+6. **Patron seslendirme gönderirse:** kaydı `bolumler/NN-ad/ses/seslendirme.wav` olarak koy; faster-whisper (medium, `condition_on_previous_text=False`, kelime zamanlı) ile kelimeleri çıkar; `python3 araclar/ses_hizala.py <sahneler.js> <kelimeler.json> --gecikme 0.3` altyazıyı kelime kelime sese oturtur ve `zamanlama.srt`'yi yazar; sahne sınırlarını cümle başlarının 0,25 sn öncesine kaydır, son sahne = son kelime + 1,95 sn (imza). Sahne içi zamanlamaları yeni sürelere uydur.
+7. **Müzik:** varsayılan özgün kod bestesi (örnek `bolumler/03-bir-kapi-iki-savas/ses/beste.py`, dönüm noktaları `donum.json`); patronun verdiği hazır müzik de olabilir (telif uyarısı yap; dosya git'e girmez). Miks `ses/miks.sh`: ses 0,3 sn gecikmeli, müzik konuşmanın ~13 dB altında ve konuşmada sidechain ile kısılır, -14 LUFS.
 
 Bu bulut makinesinde: `CHROME_PATH=/opt/pw-browsers/chromium`; Remotion tabanlı araçlar `~/.local/bin/chrome-proxy.sh` sarmalayıcısını kullanır.
