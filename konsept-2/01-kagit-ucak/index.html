@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:#050508;overflow:hidden}svg{display:block}</style>
+</head>
+<body>
+<!-- Konsept 2 · Bölüm 01 "Kağıt Uçak" · 13,4 sn · yazısız · tamamen kodla.
+     Hikâye: iki çocuk iki çatıdan tek başına uçak atar, ikisi de kısa düşer.
+     Sonra AYNI ANDA atarlar, uçaklar boşlukta buluşur ve ışıktan bir köprü çizer; köprüde yürüyüp el sıkışırlar.
+     Palet: siyah dünya + parlayan beyaz manken + sahibine özel az neon (camgöbeği / pembe). -->
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#04040a"/><stop offset="0.6" stop-color="#0a0a12"/><stop offset="1" stop-color="#050508"/>
+  </linearGradient>
+  <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#16161f"/><stop offset="1" stop-color="#050508"/>
+  </linearGradient>
+  <linearGradient id="reflFadeG" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <mask id="reflMask" maskUnits="userSpaceOnUse" x="0" y="1280" width="1080" height="320">
+    <rect x="0" y="1280" width="1080" height="320" fill="url(#reflFadeG)"/>
+  </mask>
+  <clipPath id="reflClip">
+    <rect x="0" y="1280" width="300" height="600"/><rect x="780" y="1280" width="300" height="600"/>
+    <rect id="bcL" x="300" y="1280" width="0" height="600"/><rect id="bcR" x="780" y="1280" width="0" height="600"/>
+  </clipPath>
+  <linearGradient id="bridgeGrad" gradientUnits="userSpaceOnUse" x1="300" y1="0" x2="780" y2="0">
+    <stop offset="0" stop-color="#19f0ff"/><stop offset="0.5" stop-color="#ffffff"/><stop offset="1" stop-color="#ff2d95"/>
+  </linearGradient>
+  <clipPath id="bridgeShow">
+    <rect id="bsL" x="300" y="1200" width="0" height="160"/><rect id="bsR" x="780" y="1200" width="0" height="160"/>
+  </clipPath>
+  <radialGradient id="vig" cx="0.5" cy="0.5" r="0.78">
+    <stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.65"/>
+  </radialGradient>
+  <radialGradient id="beadG" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#fff"/><stop offset="0.35" stop-color="#fff" stop-opacity="0.9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="glowL" filterUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="16" result="a"/>
+    <feFlood id="floodL" flood-color="#19f0ff" flood-opacity="0.45"/><feComposite in2="a" operator="in" result="halo"/>
+    <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="w"/>
+    <feComponentTransfer in="w" result="w2"><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+    <feMerge><feMergeNode in="halo"/><feMergeNode in="w2"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="glowR" filterUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="16" result="a"/>
+    <feFlood id="floodR" flood-color="#ff2d95" flood-opacity="0.45"/><feComposite in2="a" operator="in" result="halo"/>
+    <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="w"/>
+    <feComponentTransfer in="w" result="w2"><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
+    <feMerge><feMergeNode in="halo"/><feMergeNode in="w2"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="lineGlow" x="-5%" y="-900%" width="110%" height="1900%">
+    <feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="aglow" x="-150%" y="-150%" width="400%" height="400%">
+    <feGaussianBlur stdDeviation="10" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="fxGlow" x="-100%" y="-100%" width="300%" height="300%">
+    <feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
+
+<rect width="1080" height="1920" fill="url(#bg)"/>
+
+<g id="cam">
+  <!-- iki çatı -->
+  <rect x="-20" y="1280" width="320" height="900" fill="url(#wall)"/>
+  <rect x="780" y="1280" width="320" height="900" fill="url(#wall)"/>
+  <rect x="298" y="1281" width="2" height="700" fill="#20202c"/>
+  <rect x="780" y="1281" width="2" height="700" fill="#20202c"/>
+  <rect id="edgeL" x="-20" y="1278" width="320" height="3" fill="#19f0ff" filter="url(#lineGlow)"/>
+  <rect id="edgeR" x="780" y="1278" width="320" height="3" fill="#ff2d95" filter="url(#lineGlow)"/>
+
+  <!-- ışık köprüsü (uçaklardan doğar) -->
+  <rect x="300" y="1277" width="480" height="7" fill="url(#bridgeGrad)" clip-path="url(#bridgeShow)" filter="url(#lineGlow)"/>
+
+  <!-- yansıma -->
+  <g clip-path="url(#reflClip)"><g mask="url(#reflMask)">
+    <g opacity="0.22" transform="translate(0,2560) scale(1,-1)"><use href="#figL"/><use href="#figR"/></g>
+  </g></g>
+
+  <g id="figs">
+    <g filter="url(#glowR)"><g id="figR"></g></g>
+    <g filter="url(#glowL)"><g id="figL"></g></g>
+  </g>
+
+  <g id="planes">
+    <g id="trailL"></g><g id="trailR"></g>
+    <g id="planeL" filter="url(#aglow)"></g>
+    <g id="planeR" filter="url(#aglow)"></g>
+  </g>
+
+  <!-- efektler: buluşma patlaması, düşen ışık damlası, el sıkışma kıvılcımı -->
+  <g id="fx" filter="url(#fxGlow)">
+    <circle id="ring1" r="0" fill="none" stroke="#fff" stroke-width="4" opacity="0"/>
+    <g id="rays1"></g>
+    <g id="beadTail"></g>
+    <circle id="bead" r="0" fill="url(#beadG)" opacity="0"/>
+    <circle id="ring2" r="0" fill="none" stroke="#fff" stroke-width="4" opacity="0"/>
+    <circle id="ring3" r="0" fill="none" stroke="#fff" stroke-width="3" opacity="0"/>
+    <g id="rays3"></g>
+  </g>
+</g>
+
+<rect width="1080" height="1920" fill="url(#vig)"/>
+<rect id="flash" width="1080" height="1920" fill="#fff" opacity="0"/>
+<rect id="fade" width="1080" height="1920" fill="#000" opacity="0"/>
+</svg>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const $ = id => document.getElementById(id);
+const D2R = Math.PI / 180, GROUND = 1280, S = 1.4;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => x * x * (3 - 2 * x);
+const easeOut = x => 1 - (1 - x) * (1 - x);
+window.DURATION = 13.4;
+
+let N = { L: "#19f0ff", R: "#ff2d95" };
+function mix(hex, k) {
+  const n = parseInt(hex.slice(1), 16);
+  const f = v => Math.round(v * k).toString(16).padStart(2, "0");
+  return "#" + f((n >> 16) & 255) + f((n >> 8) & 255) + f(n & 255);
+}
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+
+// ---------------- manken ----------------
+const LEN = { uL: 95 * S, lL: 95 * S, torso: 118 * S, neck: 16 * S, head: 32 * S, uA: 80 * S, lA: 74 * S };
+const NEAR = "#f6f6fa", FAR = "#a9a9b8";
+function makeFigure(gid) {
+  const g = $(gid), P = {};
+  const poly = (c, w) => el("polyline", { fill: "none", stroke: c, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+  P.armF = poly(FAR, 22 * S); P.legF = poly(FAR, 24 * S);
+  P.torso = el("line", { stroke: NEAR, "stroke-width": 38 * S, "stroke-linecap": "round" }, g);
+  P.leg = poly(NEAR, 24 * S);
+  P.head = el("circle", { r: LEN.head, fill: NEAR }, g);
+  P.arm = poly(NEAR, 22 * S);
+  return P;
+}
+const FIG = { L: makeFigure("figL"), R: makeFigure("figR") };
+
+// pose: [lean, tilt, a1U,a1L, a2U,a2L, l1U,l1L, l2U,l2L]  (derece; aşağıdan ölçülür)
+const READY  = [ 2,  0,   25,  95,   -8, 15,    6,  3,   -6,  -3];
+const WIND   = [-8, -6,  -75, -30,   50, 85,   10, -2,  -14, -10];
+const REL    = [14,  8,  120, 150,  -20,  0,   20,  8,  -18, -12];
+const FOLLOW = [10,  6,  160, 170,  -10, 10,   16,  8,  -12,  -6];
+const DROP   = [ 8, 10,   30,  20,   -6,  6,    8,  4,   -6,  -3];
+const SLUMP  = [16, 28,    8,  12,   -4,  6,    6,  3,   -4,  -2];
+const WATCH  = [-2, -6,   15,  20,  -10, 10,    4,  2,   -4,  -2];
+const WALK   = [ 4, -3,   12,  20,  -14, 14,    6,  3,   -6,  -3];
+const REACH  = [ 3, -2,   20, 100,   -8, 12,    6,  3,   -6,  -3];
+
+const KEYS_L = [[0,READY],[0.8,READY],[1.1,WIND],[1.3,REL],[1.7,FOLLOW],[2.6,DROP],[3.6,SLUMP],[5.6,SLUMP],[6.3,READY],
+  [6.9,WIND],[7.2,REL],[7.6,FOLLOW],[8.3,WATCH],[9.3,WATCH],[9.45,WALK],[10.9,WALK],[11.5,REACH],[13.4,REACH]];
+const KEYS_R = [[0,READY],[2.25,READY],[2.55,WIND],[2.75,REL],[3.15,FOLLOW],[4.05,DROP],[5.05,SLUMP],[5.6,SLUMP],[6.3,READY],
+  [6.9,WIND],[7.2,REL],[7.6,FOLLOW],[8.3,WATCH],[9.3,WATCH],[9.45,WALK],[10.9,WALK],[11.5,REACH],[13.4,REACH]];
+
+function poseAt(keys, t) {
+  if (t <= keys[0][0]) return keys[0][1].slice();
+  for (let i = 0; i < keys.length - 1; i++) {
+    const [t0, p0] = keys[i], [t1, p1] = keys[i + 1];
+    if (t <= t1) { const k = ease((t - t0) / (t1 - t0)); return p0.map((v, j) => v + (p1[j] - v) * k); }
+  }
+  return keys[keys.length - 1][1].slice();
+}
+
+// yürüyüş: 9.45 → 11.5 arası, toplam 6 adım (3 çevrim)
+const WALK_T0 = 9.45, WALK_DUR = 2.05, STEPS = 6;
+let XL0 = 190, XR0 = 890, XLf = 0, XRf = 0; // XLf/XRf aşağıda çözülür
+function walkState(t) {
+  const u = clamp((t - WALK_T0) / WALK_DUR), e = ease(u);
+  const dedt = 6 * u * (1 - u) / WALK_DUR; // 0..1.5
+  return { e, amp: 26 * clamp(dedt / 0.9), phi: e * STEPS * Math.PI };
+}
+function pose(who, t) {
+  const p = poseAt(who === "L" ? KEYS_L : KEYS_R, t);
+  p[0] += 0.7 * Math.sin(t * 2.3 + (who === "L" ? 0 : 1.7)); // nefes
+  const w = walkState(t);
+  if (t > WALK_T0 - 0.05 && t < 11.55) {
+    const s = Math.sin(w.phi), c = Math.cos(w.phi), A = w.amp;
+    p[6] = A * s;  p[7] = A * s - 0.8 * A * Math.max(0, c);
+    p[8] = -A * s; p[9] = -A * s - 0.8 * A * Math.max(0, -c);
+  }
+  if (t > 11.7 && t < 13.0) { // el sıkışma: iki elin birlikte hafif inip kalkması
+    const env = Math.sin(clamp((t - 11.7) / 1.3) * Math.PI), k = Math.sin((t - 11.7) * 2 * Math.PI * 2.3) * env;
+    p[2] += 7 * k; p[3] += 5 * k;
+  }
+  return p;
+}
+function xOf(who, t) {
+  const e = walkState(t).e;
+  return who === "L" ? XL0 + (XLf - XL0) * e : XR0 + (XRf - XR0) * e;
+}
+
+function limb(p0, a1, l1, a2, l2, dir) {
+  a1 *= D2R; a2 *= D2R;
+  const p1 = [p0[0] + Math.sin(a1) * l1 * dir, p0[1] + Math.cos(a1) * l1];
+  const p2 = [p1[0] + Math.sin(a2) * l2 * dir, p1[1] + Math.cos(a2) * l2];
+  return [p0, p1, p2];
+}
+const pts = a => a.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+function drawFigure(F, cx, dir, p) {
+  const [lean, tilt, a1U, a1L, a2U, a2L, l1U, l1L, l2U, l2L] = p;
+  const drop = (u, l) => Math.cos(u * D2R) * LEN.uL + Math.cos(l * D2R) * LEN.lL;
+  const hipY = GROUND - Math.max(drop(l1U, l1L), drop(l2U, l2L));
+  const hip = [cx, hipY], lr = lean * D2R;
+  const top = [hip[0] + Math.sin(lr) * LEN.torso * dir, hip[1] - Math.cos(lr) * LEN.torso];
+  const hr = (lean + tilt) * D2R;
+  const hc = [top[0] + Math.sin(hr) * (LEN.neck + LEN.head) * dir, top[1] - Math.cos(hr) * (LEN.neck + LEN.head)];
+  const sh = [top[0], top[1] + 8];
+  F.torso.setAttribute("x1", hip[0]); F.torso.setAttribute("y1", hip[1]);
+  F.torso.setAttribute("x2", top[0]); F.torso.setAttribute("y2", top[1]);
+  F.head.setAttribute("cx", hc[0]); F.head.setAttribute("cy", hc[1]);
+  F.leg.setAttribute("points", pts(limb(hip, l1U, LEN.uL, l1L, LEN.lL, dir)));
+  F.legF.setAttribute("points", pts(limb(hip, l2U, LEN.uL, l2L, LEN.lL, dir)));
+  const a1 = limb(sh, a1U, LEN.uA, a1L, LEN.lA, dir);
+  F.arm.setAttribute("points", pts(a1));
+  F.armF.setAttribute("points", pts(limb(sh, a2U, LEN.uA, a2L, LEN.lA, dir)));
+  return a1[2];
+}
+
+// el sıkışma noktası: iki elin uçları 12 px üst üste binsin -> XLf, XRf'yi çöz
+(() => {
+  const tmp = { torso: $("figL").appendChild(el("line", {})), leg: el("polyline", {}), legF: el("polyline", {}), arm: el("polyline", {}), armF: el("polyline", {}), head: el("circle", {}) };
+  const off = drawFigure(tmp, 0, 1, REACH)[0]; // sağa bakan figürde elin x ofseti
+  XLf = 529 - off; XRf = 551 + off;
+  for (const k of Object.values(tmp)) k.remove();
+})();
+
+// ---------------- uçaklar ----------------
+function buildPlanes() {
+  for (const k of ["L", "R"]) {
+    const g = $("plane" + k); g.innerHTML = "";
+    const w = el("g", {}, g);
+    el("polygon", { points: "51,0 -42,-20 -9,2", fill: N[k] }, w);
+    el("polygon", { points: "51,0 -9,2 -30,17", fill: mix(N[k], 0.55) }, w);
+    const t = $("trail" + k); t.innerHTML = "";
+    for (let i = 0; i < 16; i++) el("circle", { r: 0, fill: N[k], opacity: 0 }, t);
+  }
+}
+buildPlanes();
+
+const FL = { vx: 270, vy: -190, g: 300, k: 0.9 };
+function flight1(o, d, tau) {
+  const e = Math.exp(-FL.k * tau);
+  return [o[0] + d * FL.vx * (1 - e) / FL.k, o[1] + FL.vy * tau + 0.5 * FL.g * tau * tau, d * FL.vx * e, FL.vy + FL.g * tau];
+}
+const M = [540, 800], D2 = 0.95, ARC = 150;
+function flight2(o, d, tau) {
+  const u = clamp(tau / D2), dx = (M[0] - o[0]), dy = (M[1] - o[1]);
+  return [o[0] + dx * u, o[1] + dy * u - ARC * Math.sin(Math.PI * u), dx / D2, (dy - ARC * Math.PI * Math.cos(Math.PI * u)) / D2];
+}
+const REL1 = { L: 1.3, R: 2.75 }, REL2 = 7.2, MEET = REL2 + D2; // 8.15
+const hand = (who, t) => drawFigure(FIG[who], xOf(who, t), who === "L" ? 1 : -1, pose(who, t));
+const O1 = {}, O2 = {}, TD = {};
+for (const k of ["L", "R"]) {
+  const d = k === "L" ? 1 : -1;
+  let h = hand(k, REL1[k]); O1[k] = [h[0] + d * 14, h[1] - 6];
+  h = hand(k, REL2); O2[k] = [h[0] + d * 14, h[1] - 6];
+  TD[k] = 8; for (let tau = 0; tau < 8; tau += 0.01) if (flight1(O1[k], d, tau)[1] > 1780) { TD[k] = tau; break; }
+  TD[k] = Math.min(TD[k], 5.95 - REL1[k]); // eski uçak, yenisi belirmeden önce yok olur
+}
+
+function setPlane(k, x, y, ang, flip, op) {
+  $("plane" + k).setAttribute("opacity", op);
+  $("plane" + k).firstChild.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${ang.toFixed(1)}) scale(1,${flip})`);
+}
+function setTrail(k, fn, tau) {
+  const kids = $("trail" + k).children;
+  for (let i = 0; i < kids.length; i++) {
+    const ta = tau - (i + 1) * 0.05;
+    if (tau < 0 || ta < 0) { kids[i].setAttribute("opacity", 0); continue; }
+    const q = fn(ta), f = 1 - i / kids.length;
+    kids[i].setAttribute("cx", q[0].toFixed(1)); kids[i].setAttribute("cy", q[1].toFixed(1));
+    kids[i].setAttribute("r", (8 * f).toFixed(1)); kids[i].setAttribute("opacity", (0.55 * f).toFixed(2));
+  }
+}
+function planeFrame(k, t, handPos) {
+  const d = k === "L" ? 1 : -1, rel1 = REL1[k], die = rel1 + TD[k];
+  const heldAng = d > 0 ? -12 : 192, flip = d > 0 ? 1 : -1;
+  if (t < rel1) { setPlane(k, handPos[0] + d * 14, handPos[1] - 6, heldAng, flip, 1); setTrail(k, null, -1); return; }
+  if (t < die) {
+    const tau = t - rel1, q = flight1(O1[k], d, tau);
+    setPlane(k, q[0], q[1], Math.atan2(q[3], q[2]) / D2R, d > 0 ? 1 : -1, 1);
+    setTrail(k, ta => flight1(O1[k], d, ta), tau); return;
+  }
+  if (t < 6.0) { setPlane(k, 0, 0, 0, 1, 0); setTrail(k, null, -1); return; }
+  if (t < REL2) { setPlane(k, handPos[0] + d * 14, handPos[1] - 6, heldAng, flip, clamp((t - 6.0) / 0.3)); setTrail(k, null, -1); return; }
+  if (t < MEET) {
+    const tau = t - REL2, q = flight2(O2[k], d, tau);
+    setPlane(k, q[0], q[1], Math.atan2(q[3], q[2]) / D2R, d > 0 ? 1 : -1, 1);
+    setTrail(k, ta => flight2(O2[k], d, ta), tau); return;
+  }
+  setPlane(k, 0, 0, 0, 1, 0); setTrail(k, null, -1);
+}
+
+// ---------------- efektler ----------------
+const rays1 = $("rays1"), rays3 = $("rays3");
+for (let i = 0; i < 14; i++) el("line", { stroke: i % 2 ? N.R : N.L, "stroke-width": 5, "stroke-linecap": "round", opacity: 0 }, rays1);
+for (let i = 0; i < 10; i++) el("line", { stroke: "#fff", "stroke-width": 4, "stroke-linecap": "round", opacity: 0 }, rays3);
+const tailB = $("beadTail");
+for (let i = 0; i < 8; i++) el("circle", { r: 0, fill: i % 2 ? N.R : N.L, opacity: 0 }, tailB);
+function burst(g, c, t0, t, n, r0, r1, dur, rot) {
+  const u = (t - t0) / dur, kids = g.children;
+  for (let i = 0; i < kids.length; i++) {
+    if (u < 0 || u > 1) { kids[i].setAttribute("opacity", 0); continue; }
+    const a = i / kids.length * Math.PI * 2 + rot, e = easeOut(u);
+    const ra = r0 + (r1 - r0) * e, rb = ra + 38 * (1 - u) + 6;
+    kids[i].setAttribute("x1", (c[0] + Math.cos(a) * ra).toFixed(1)); kids[i].setAttribute("y1", (c[1] + Math.sin(a) * ra).toFixed(1));
+    kids[i].setAttribute("x2", (c[0] + Math.cos(a) * rb).toFixed(1)); kids[i].setAttribute("y2", (c[1] + Math.sin(a) * rb).toFixed(1));
+    kids[i].setAttribute("opacity", (1 - u).toFixed(2));
+  }
+}
+function ring(id, c, t0, t, dur, r0, r1) {
+  const u = (t - t0) / dur, r = $(id);
+  if (u < 0 || u > 1) { r.setAttribute("opacity", 0); return; }
+  r.setAttribute("cx", c[0]); r.setAttribute("cy", c[1]);
+  r.setAttribute("r", (r0 + (r1 - r0) * easeOut(u)).toFixed(1));
+  r.setAttribute("opacity", (1 - u).toFixed(2)); r.setAttribute("stroke-width", (1 + 6 * (1 - u)).toFixed(1));
+}
+const BEAD_T0 = MEET, BEAD_DUR = 1.0, LAND = BEAD_T0 + BEAD_DUR; // 9.15
+const BEAD_Y = t => M[1] + (GROUND - 5 - M[1]) * Math.pow(clamp((t - BEAD_T0) / BEAD_DUR), 2);
+const BR_T0 = 8.45, BR_DUR = LAND - BR_T0; // köprü, damla yere değdiği anda birleşir
+const TOUCH = 11.55;
+
+window.renderFrame = function (f) {
+  const t = f / 30;
+  // kamera: köprüden sonra el sıkışmaya yaklaş
+  const z = 1 + 0.2 * ease(clamp((t - 9.2) / 2.8));
+  $("cam").setAttribute("transform", `translate(540,1030) scale(${z.toFixed(4)}) translate(-540,-1030)`);
+
+  const hL = hand("L", t), hR = hand("R", t);
+  planeFrame("L", t, hL); planeFrame("R", t, hR);
+
+  // köprü
+  const bu = clamp((t - BR_T0) / BR_DUR), w = 240 * bu;
+  $("bsL").setAttribute("width", w.toFixed(1)); $("bsR").setAttribute("x", (780 - w).toFixed(1)); $("bsR").setAttribute("width", w.toFixed(1));
+  $("bcL").setAttribute("width", w.toFixed(1)); $("bcR").setAttribute("x", (780 - w).toFixed(1)); $("bcR").setAttribute("width", w.toFixed(1));
+
+  // buluşma patlaması + düşen ışık damlası
+  ring("ring1", M, MEET, t, 0.6, 20, 230); burst(rays1, M, MEET, t, 14, 70, 380, 0.6, 0.2);
+  const bead = $("bead");
+  if (t >= BEAD_T0 && t < LAND) {
+    const y = BEAD_Y(t); bead.setAttribute("cx", M[0]); bead.setAttribute("cy", y.toFixed(1)); bead.setAttribute("r", 30); bead.setAttribute("opacity", 1);
+    const kids = tailB.children;
+    for (let i = 0; i < kids.length; i++) {
+      const yy = BEAD_Y(t - (i + 1) * 0.045);
+      kids[i].setAttribute("cx", (M[0] + (i % 2 ? 6 : -6)).toFixed(1)); kids[i].setAttribute("cy", yy.toFixed(1));
+      kids[i].setAttribute("r", (9 * (1 - i / kids.length)).toFixed(1)); kids[i].setAttribute("opacity", (0.7 * (1 - i / kids.length)).toFixed(2));
+    }
+  } else { bead.setAttribute("opacity", 0); for (const k of tailB.children) k.setAttribute("opacity", 0); }
+  ring("ring2", [M[0], GROUND - 4], LAND, t, 0.55, 10, 130);
+
+  // el sıkışma kıvılcımı
+  const tp = [(hL[0] + hR[0]) / 2, (hL[1] + hR[1]) / 2];
+  ring("ring3", tp, TOUCH, t, 0.5, 8, 80); burst(rays3, tp, TOUCH, t, 10, 14, 90, 0.5, 0.1);
+
+  // parlama (buluşma) ve çıkış karartması (döngü bağı)
+  const fl = t >= MEET ? 0.14 * clamp(1 - (t - MEET) / 0.25) : 0;
+  $("flash").setAttribute("opacity", fl.toFixed(3));
+  $("fade").setAttribute("opacity", ease(clamp((t - 13.05) / 0.35)).toFixed(3));
+};
+
+// ilk kare + hazır
+window.renderFrame(0);
+window.ready = true;
+</script>
+</body>
+</html>
