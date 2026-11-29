@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:#140d08;overflow:hidden}svg{display:block}</style>
+</head>
+<body>
+<!-- Konsept 2 · "PERDE" stil testi: arkadan ışıklı sıcak perde + siyah eklemli gölge figürler.
+     Gözler, perçinler ve süs delikleri GERÇEK delik (maske): ışık içinden geçer. Tek renkli nesne: ışık geçiren deri uçak.
+     Sahne: "Kağıt uçak". Yazısız. Tamamen kodla. -->
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+  <radialGradient id="screen" cx="0.5" cy="0.46" r="0.78">
+    <stop offset="0" stop-color="#fff3d0"/>
+    <stop offset="0.5" stop-color="#f6cf86"/>
+    <stop offset="0.85" stop-color="#c98b3d"/>
+    <stop offset="1" stop-color="#7a4a1c"/>
+  </radialGradient>
+  <pattern id="weave" width="5" height="5" patternUnits="userSpaceOnUse">
+    <rect width="5" height="5" fill="none"/>
+    <path d="M0,0.5 H5 M0.5,0 V5" stroke="#7a4a1c" stroke-width="0.8" opacity="0.10"/>
+  </pattern>
+  <filter id="cloth" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="3" seed="4" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.27  0 0 0 0 0.08  0 0 0 0.20 0"/>
+  </filter>
+  <filter id="soft" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.1"/></filter>
+  <radialGradient id="lampHalo" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#ffb347" stop-opacity="0.75"/><stop offset="1" stop-color="#ff9d1a" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="leather" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <!-- delik maskesi: beyaz = siyah deri var, siyah daire = delik (ışık geçer) -->
+  <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920">
+    <rect width="1080" height="1920" fill="#fff"/>
+    <g id="holes" fill="#000"></g>
+  </mask>
+</defs>
+
+<!-- perde -->
+<rect width="1080" height="1920" fill="url(#screen)"/>
+<rect width="1080" height="1920" fill="url(#weave)"/>
+<rect width="1080" height="1920" filter="url(#cloth)"/>
+<rect id="flick" width="1080" height="1920" fill="#fff0c0" opacity="0.04"/>
+
+<g id="haloL"></g><g id="haloR"></g>
+<!-- siyah deri katmanı (delikli) -->
+<g mask="url(#cut)" filter="url(#soft)" fill="#0d0907" stroke="#0d0907">
+  <!-- iki çatı kenarı: süslü (dalgalı) yan kenar -->
+  <path d="M-20,1280 H300 C292,1312 308,1336 300,1368 C292,1400 308,1424 300,1456 C292,1488 308,1512 300,1544 C292,1576 308,1600 300,1632 C292,1664 308,1688 300,1720 L300,1960 H-20 Z" stroke="none"/>
+  <path d="M1100,1280 H780 C788,1312 772,1336 780,1368 C788,1400 772,1424 780,1456 C788,1488 772,1512 780,1544 C788,1576 772,1600 780,1632 C788,1664 772,1688 780,1720 L780,1960 H1100 Z" stroke="none"/>
+  <g id="figR" stroke="none"></g>
+  <g id="figL" stroke="none"></g>
+</g>
+<!-- gözbebekleri (deliğin içinde, maskesiz) -->
+<g id="pupils" fill="#0d0907"></g>
+
+<!-- ışık geçiren deri uçak: tek renkli nesne -->
+<g id="planes">
+  <g id="trailL"></g><g id="trailR"></g>
+  <g id="planeL" filter="url(#leather)"></g>
+  <g id="planeR" filter="url(#leather)"></g>
+</g>
+
+<!-- çerçeve: perde gergin bir kasada -->
+<path fill="#140d08" fill-rule="evenodd" d="M0,0 H1080 V1920 H0 Z M46,24 H1034 A26,26 0 0 1 1060,50 V1870 A26,26 0 0 1 1034,1896 H46 A26,26 0 0 1 20,1870 V50 A26,26 0 0 1 46,24 Z"/>
+<rect x="20" y="24" width="1040" height="1872" rx="26" fill="none" stroke="#000" stroke-opacity="0.35" stroke-width="10" filter="url(#soft)"/>
+</svg>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const $ = id => document.getElementById(id);
+const GROUND = 1280, D2R = Math.PI / 180, S = 1.35;
+window.DURATION = 5.4;
+
+// ---------- vurgu (ışık geçiren deri) ----------
+let ACC = "#ff8a1f", ACC2 = "#d4560a", EDGE = "#6b2a05";
+window.setAccent = function (a, b, e) { ACC = a; ACC2 = b; EDGE = e; buildPlanes(); };
+
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+
+// ---------- sabit süs delikleri (çatılar) ----------
+const holes = $("holes");
+for (const x0 of [60, 150, 240, 840, 930, 1020]) {
+  for (let r = 0; r < 4; r++) el("circle", { cx: x0 + (r % 2) * 0, cy: 1420 + r * 70, r: r % 2 ? 7 : 10 }, holes);
+}
+for (const x0 of [105, 195, 885, 975]) for (let r = 0; r < 3; r++) { const cy = 1455 + r * 70; el("path", { d: `M${x0},${cy-15} L${x0+11},${cy} L${x0},${cy+15} L${x0-11},${cy} Z` }, holes); }
+const dyn = el("g", {}, holes); // figür delikleri (her karede)
+
+// ---------- figür ----------
+const LEN = { uL: 92*S, lL: 92*S, torso: 100*S, neck: 8*S, head: 36*S, uA: 78*S, lA: 72*S };
+const W = { leg: 21*S, arm: 17*S, torso: 50*S, hand: 11*S, foot: [22*S, 9*S] };
+function makeFigure(gid, kind) {
+  const g = $(gid), P = { kind };
+  P.legF = el("polyline", { fill: "none", stroke: "#0d0907", "stroke-width": W.leg, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+  P.footF = el("ellipse", { rx: W.foot[0], ry: W.foot[1] }, g);
+  P.torso = el("line", { "stroke-width": W.torso, "stroke-linecap": "round" }, g);
+  P.leg = el("polyline", { fill: "none", stroke: "#0d0907", "stroke-width": W.leg, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+  P.foot = el("ellipse", { rx: W.foot[0], ry: W.foot[1] }, g);
+  P.armF = el("polyline", { fill: "none", stroke: "#0d0907", "stroke-width": W.arm, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+  P.handF = el("circle", { r: W.hand }, g);
+  P.head = el("g", {}, g);
+  const H = LEN.head;
+  el("circle", { r: H }, P.head);
+  el("circle", { cx: H * 0.98, cy: H * 0.2, r: 7.5 * S }, P.head); // burun
+  el("path", { d: `M${H*0.55},${H*0.55} q${H*0.28},${H*0.2} ${H*0.5},${-H*0.02}`, fill: "none", "stroke-width": 0 }, P.head);
+  if (kind === "cap") {
+    el("path", { d: `M${-H*1.04},${-H*0.4} A${H*1.04},${H*0.92} 0 0 1 ${H*1.0},${-H*0.4} Z` }, P.head);
+    el("ellipse", { cx: H * 1.0, cy: -H * 0.42, rx: H * 0.72, ry: H * 0.16 }, P.head);
+    el("circle", { cx: -H * 0.02, cy: -H * 1.36, r: H * 0.13 }, P.head);
+  } else {
+    el("circle", { cx: -H * 0.82, cy: -H * 0.8, r: H * 0.42 }, P.head);
+    el("circle", { cx: -H * 0.82, cy: -H * 1.28, r: H * 0.22 }, P.head);
+  }
+  P.arm = el("polyline", { fill: "none", stroke: "#0d0907", "stroke-width": W.arm, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+  P.hand = el("circle", { r: W.hand }, g);
+  P.torso.setAttribute("stroke", "#0d0907");
+  P.pupil = el("circle", { r: 5 * S }, $("pupils"));
+  return P;
+}
+const FIG = { L: makeFigure("figL", "cap"), R: makeFigure("figR", "bun") };
+
+// pose anahtarları: [lean, tilt, a1U,a1L, a2U,a2L, l1U,l1L, l2U,l2L]
+const KEYS = [
+  [0.0, [ 2,  0,   25,  95,   -8, 15,    6,  3,   -6,  -3]],
+  [0.8, [ 2,  0,   25,  95,   -8, 15,    6,  3,   -6,  -3]],
+  [1.1, [-8, -6,  -75, -30,   50, 85,   10, -2,  -14, -10]],
+  [1.3, [14,  8,  120, 150,  -20,  0,   20,  8,  -18, -12]],
+  [1.7, [10,  6,  160, 170,  -10, 10,   16,  8,  -12,  -6]],
+  [2.6, [ 8, 10,   30,  20,   -6,  6,    8,  4,   -6,  -3]],
+  [3.6, [16, 28,    8,  12,   -4,  6,    6,  3,   -4,  -2]],
+];
+const ease = x => x * x * (3 - 2 * x);
+function pose(t) {
+  if (t <= KEYS[0][0]) return KEYS[0][1].slice();
+  for (let i = 0; i < KEYS.length - 1; i++) {
+    const [t0, p0] = KEYS[i], [t1, p1] = KEYS[i + 1];
+    if (t <= t1) { const k = ease((t - t0) / (t1 - t0)); return p0.map((v, j) => v + (p1[j] - v) * k); }
+  }
+  return KEYS[KEYS.length - 1][1].slice();
+}
+function limb(p0, a1, l1, a2, l2, dir) {
+  a1 *= D2R; a2 *= D2R;
+  const p1 = [p0[0] + Math.sin(a1) * l1 * dir, p0[1] + Math.cos(a1) * l1];
+  const p2 = [p1[0] + Math.sin(a2) * l2 * dir, p1[1] + Math.cos(a2) * l2];
+  return [p0, p1, p2];
+}
+const pts = a => a.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+const hole = (x, y, r) => el("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r }, dyn);
+
+// gaze: bakılacak dünya noktası (null = aşağı)
+function drawFigure(F, cx, dir, p, look) {
+  const [lean, tilt, a1U, a1L, a2U, a2L, l1U, l1L, l2U, l2L] = p;
+  const drop = (u, l) => Math.cos(u * D2R) * LEN.uL + Math.cos(l * D2R) * LEN.lL;
+  const hipY = GROUND - W.foot[1] - Math.max(drop(l1U, l1L), drop(l2U, l2L));
+  const hip = [cx, hipY], lr = lean * D2R;
+  const top = [hip[0] + Math.sin(lr) * LEN.torso * dir, hip[1] - Math.cos(lr) * LEN.torso];
+  const hr = (lean + tilt), hc = [top[0] + Math.sin(hr * D2R) * (LEN.neck + LEN.head) * dir, top[1] - Math.cos(hr * D2R) * (LEN.neck + LEN.head)];
+  const sh = [top[0], top[1] + 10 * S];
+  F.torso.setAttribute("x1", hip[0]); F.torso.setAttribute("y1", hip[1]);
+  F.torso.setAttribute("x2", top[0]); F.torso.setAttribute("y2", top[1]);
+  F.head.setAttribute("transform", `translate(${hc[0].toFixed(1)},${hc[1].toFixed(1)}) rotate(${(hr * dir).toFixed(1)}) scale(${dir},1)`);
+  const lg = limb(hip, l1U, LEN.uL, l1L, LEN.lL, dir), lf = limb(hip, l2U, LEN.uL, l2L, LEN.lL, dir);
+  const ag = limb(sh, a1U, LEN.uA, a1L, LEN.lA, dir), af = limb(sh, a2U, LEN.uA, a2L, LEN.lA, dir);
+  F.leg.setAttribute("points", pts(lg)); F.legF.setAttribute("points", pts(lf));
+  F.arm.setAttribute("points", pts(ag)); F.armF.setAttribute("points", pts(af));
+  F.foot.setAttribute("cx", lg[2][0] + dir * 10 * S); F.foot.setAttribute("cy", lg[2][1]);
+  F.footF.setAttribute("cx", lf[2][0] + dir * 10 * S); F.footF.setAttribute("cy", lf[2][1]);
+  F.hand.setAttribute("cx", ag[2][0]); F.hand.setAttribute("cy", ag[2][1]);
+  F.handF.setAttribute("cx", af[2][0]); F.handF.setAttribute("cy", af[2][1]);
+
+  // ---- delikler: perçinler (eklemler) + göz ----
+  dyn.innerHTML = dyn.innerHTML; // (dyn yeniden doldurma çağıran tarafta)
+  return { hand: ag[2], joints: [[sh, 4.8*S], [ag[1], 4.2*S], [hip, 4.8*S], [lg[1], 4.2*S]], head: hc, headRot: hr, dir, top };
+}
+function eyeWorld(info) {
+  const H = LEN.head, th = info.headRot * info.dir * D2R, ex = H * 0.42, ey = -H * 0.12;
+  const lx = ex * info.dir, ly = ey; // ölçek
+  const wx = info.head[0] + lx * Math.cos(th) - ly * Math.sin(th);
+  const wy = info.head[1] + lx * Math.sin(th) + ly * Math.cos(th);
+  return [wx, wy];
+}
+
+// ---------- kağıt uçak: ışık geçiren deri ----------
+function buildPlanes() {
+  for (const id of ["planeL", "planeR"]) {
+    const g = $(id); g.innerHTML = "";
+    const w = el("g", {}, g);
+    el("polygon", { points: "52,0 -42,-20 -9,2", fill: ACC, stroke: EDGE, "stroke-width": 3, "stroke-linejoin": "round", opacity: 0.95 }, w);
+    el("polygon", { points: "52,0 -9,2 -30,17", fill: ACC2, stroke: EDGE, "stroke-width": 3, "stroke-linejoin": "round", opacity: 0.95 }, w);
+    el("circle", { cx: -2, cy: -4, r: 3, fill: "#fff2c8" }, w); // süs deliği
+  }
+  for (const id of ["haloL", "haloR"]) {
+    const g = $(id); g.innerHTML = ""; el("circle", { r: 90, fill: "url(#lampHalo)" }, g);
+  }
+  for (const id of ["trailL", "trailR"]) {
+    const g = $(id); g.innerHTML = "";
+    for (let i = 0; i < 16; i++) el("circle", { r: 0, fill: EDGE, opacity: 0 }, g);
+  }
+}
+buildPlanes();
+
+const FLIGHT = { vx: 270, vy: -190, g: 300, k: 0.9 };
+function flightPos(x0, y0, dir, tau) {
+  const k = FLIGHT.k, e = Math.exp(-k * tau);
+  return [x0 + dir * FLIGHT.vx * (1 - e) / k, y0 + FLIGHT.vy * tau + 0.5 * FLIGHT.g * tau * tau, dir * FLIGHT.vx * e, FLIGHT.vy + FLIGHT.g * tau];
+}
+function placePlane(id, hid, x, y, ang, flip) {
+  $(id).firstChild.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${ang.toFixed(1)}) scale(1,${flip})`);
+  $(hid).firstChild.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)})`);
+}
+function trail(gid, x0, y0, dir, tau) {
+  const kids = $(gid).children;
+  for (let i = 0; i < kids.length; i++) {
+    const ta = tau - (i + 1) * 0.05;
+    if (tau < 0 || ta < 0) { kids[i].setAttribute("opacity", 0); continue; }
+    const q = flightPos(x0, y0, dir, ta), k = 1 - i / kids.length;
+    kids[i].setAttribute("cx", q[0].toFixed(1)); kids[i].setAttribute("cy", q[1].toFixed(1));
+    kids[i].setAttribute("r", (6 * k).toFixed(1)); kids[i].setAttribute("opacity", (0.6 * k).toFixed(2));
+  }
+}
+
+const XL = 190, XR = 890, T_L = 1.3, T_R = 2.75;
+const drawBoth = (t) => {
+  dyn.innerHTML = "";
+  return null;
+};
+const infoL0 = (() => { dyn.innerHTML = ""; return drawFigure(FIG.L, XL, 1, pose(T_L)); })();
+const infoR0 = (() => { dyn.innerHTML = ""; return drawFigure(FIG.R, XR, -1, pose(T_R - 1.45)); })();
+const L0 = [infoL0.hand[0] + 14, infoL0.hand[1] - 6], R0 = [infoR0.hand[0] - 14, infoR0.hand[1] - 6];
+
+window.renderFrame = function (f) {
+  const t = f / 30;
+  dyn.innerHTML = "";
+  const iL = drawFigure(FIG.L, XL, 1, pose(t));
+  const iR = drawFigure(FIG.R, XR, -1, pose(Math.max(0, t - 1.45)));
+  // uçaklar
+  let pl = null, pr = null;
+  if (t < T_L) { placePlane("planeL", "haloL", iL.hand[0] + 14, iL.hand[1] - 6, -12, 1); trail("trailL", 0, 0, 1, -1); }
+  else { const tau = t - T_L, q = flightPos(L0[0], L0[1], 1, tau); pl = q; placePlane("planeL", "haloL", q[0], q[1], Math.atan2(q[3], q[2]) / D2R, 1); trail("trailL", L0[0], L0[1], 1, tau); }
+  if (t < T_R) { placePlane("planeR", "haloR", iR.hand[0] - 14, iR.hand[1] - 6, 192, -1); trail("trailR", 0, 0, -1, -1); }
+  else { const tau = t - T_R, q = flightPos(R0[0], R0[1], -1, tau); pr = q; placePlane("planeR", "haloR", q[0], q[1], Math.atan2(q[3], q[2]) / D2R, -1); trail("trailR", R0[0], R0[1], -1, tau); }
+  // delikler + gözbebekleri
+  for (const [info, F, plane, other] of [[iL, FIG.L, pl, pr], [iR, FIG.R, pr, pl]]) {
+    for (const [pt, r] of info.joints) hole(pt[0], pt[1], r);
+    const [ex, ey] = eyeWorld(info);
+    hole(ex, ey, 9.5 * S);
+    // bakış: uçuştaki uçağa; yoksa aşağı
+    let gx = 0, gy = 3.2 * S;
+    const tgt = plane || other;
+    if (tgt && tgt[1] < GROUND) {
+      const dx = tgt[0] - ex, dy = tgt[1] - ey, d = Math.hypot(dx, dy) || 1;
+      gx = dx / d * 3.6 * S; gy = dy / d * 3.6 * S;
+    }
+    F.pupil.setAttribute("cx", (ex + gx).toFixed(1)); F.pupil.setAttribute("cy", (ey + gy).toFixed(1));
+  }
+  // lamba titremesi
+  $("flick").setAttribute("opacity", (0.045 + 0.03 * Math.sin(t * 9.3) + 0.015 * Math.sin(t * 23.1)).toFixed(3));
+};
+window.renderFrame(0);
+window.ready = true;
+</script>
+</body>
+</html>
