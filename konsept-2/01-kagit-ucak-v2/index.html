@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:#05030B;overflow:hidden}svg{display:block}</style>
+</head>
+<body>
+<!-- Paper Plane v2 · 13.5 s · NO on-screen text · all code (SVG + JS).
+     Two characters with faces (A hurried / cyan, B careful / pink) fail alone, then decide together.
+     The two planes meet, unfold like paper into a bridge, the characters cross and high-five.
+     Query: ?final=third (default: a stranger waits on a third ledge) or ?final=loop (A winds up a new throw, match-cuts to frame 0). -->
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs id="defs">
+  <linearGradient id="voidG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="2800">
+    <stop offset="0" stop-color="#05030B"/><stop offset="0.46" stop-color="#0B0A16"/><stop offset="1" stop-color="#020106"/>
+  </linearGradient>
+  <linearGradient id="wallG" gradientUnits="userSpaceOnUse" x1="0" y1="1280" x2="0" y2="2600">
+    <stop offset="0" stop-color="#17161F"/><stop offset="1" stop-color="#040208"/>
+  </linearGradient>
+  <linearGradient id="reflFadeG" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </linearGradient>
+  <mask id="reflMask" maskUnits="userSpaceOnUse" x="-3000" y="1280" width="8000" height="320">
+    <rect x="-3000" y="1280" width="8000" height="320" fill="url(#reflFadeG)"/>
+  </mask>
+  <clipPath id="reflClip">
+    <rect x="-3000" y="1280" width="3340" height="600"/><rect x="740" y="1280" width="420" height="600"/><rect x="1400" y="1280" width="3000" height="600"/>
+    <rect id="bcRect" x="340" y="1280" width="0" height="600"/>
+  </clipPath>
+  <linearGradient id="bridgeGrad" gradientUnits="userSpaceOnUse" x1="340" y1="0" x2="740" y2="0">
+    <stop offset="0" stop-color="#10E8F8"/><stop offset="0.5" stop-color="#ffffff"/><stop offset="1" stop-color="#F82890"/>
+  </linearGradient>
+  <radialGradient id="vig" cx="0.5" cy="0.5" r="0.8">
+    <stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.6"/>
+  </radialGradient>
+  <filter id="lineGlow" x="-5%" y="-900%" width="110%" height="1900%">
+    <feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="planeGlow" x="-60%" y="-120%" width="220%" height="340%">
+    <feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="bridgeGlow" x="-5%" y="-300%" width="110%" height="700%">
+    <feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="fogBlur" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="46"/></filter>
+</defs>
+
+<rect width="1080" height="1920" fill="#05030B"/>
+<g id="cam">
+  <rect x="-3000" y="-2000" width="8000" height="7000" fill="url(#voidG)"/>
+  <g id="fog" filter="url(#fogBlur)" fill="#8B8FB8">
+    <rect x="-600" y="1560" width="2400" height="90" opacity="0.05"/>
+    <rect x="-600" y="1860" width="2400" height="140" opacity="0.05"/>
+    <rect x="-600" y="2200" width="2400" height="200" opacity="0.04"/>
+  </g>
+  <!-- ledges: left (to x=340), right (740-1160), third (from 1400) -->
+  <rect x="-3000" y="1280" width="3340" height="2400" fill="url(#wallG)"/>
+  <rect x="740" y="1280" width="420" height="2400" fill="url(#wallG)"/>
+  <rect x="1400" y="1280" width="3000" height="2400" fill="url(#wallG)"/>
+  <g fill="#20202C"><rect x="338" y="1281" width="2" height="900"/><rect x="740" y="1281" width="2" height="900"/><rect x="1158" y="1281" width="2" height="900"/><rect x="1400" y="1281" width="2" height="900"/></g>
+  <rect x="-3000" y="1278" width="3340" height="3" fill="#10E8F8" filter="url(#lineGlow)"/>
+  <rect x="740" y="1278" width="420" height="3" fill="#F82890" filter="url(#lineGlow)"/>
+  <rect id="edgeC" x="1400" y="1278" width="3000" height="3" fill="#FFC400" filter="url(#lineGlow)"/>
+
+  <g id="refl" clip-path="url(#reflClip)"><g mask="url(#reflMask)"><g opacity="0.22" transform="translate(0,2560) scale(1,-1)">
+    <use href="#charA"/><use href="#charB"/><use id="useC" href="#charC"/>
+  </g></g></g>
+
+  <g id="chars">
+    <g filter="url(#glowC)" id="wrapC"><g id="charC"></g></g>
+    <g filter="url(#glowB)"><g id="charB"></g></g>
+    <g filter="url(#glowA)"><g id="charA"></g></g>
+  </g>
+  <g id="creases" stroke="#9AA0B0" stroke-width="2" stroke-linecap="round"></g>
+  <g id="planes" filter="url(#planeGlow)"></g>
+  <g id="bridgeOver" filter="url(#bridgeGlow)"></g>
+</g>
+<rect width="1080" height="1920" fill="url(#vig)"/>
+<rect id="fade" width="1080" height="1920" fill="#000" opacity="0"/>
+</svg>
+
+<script src="../karakter/karakter.js"></script>
+<script>
+const K = KARAKTER, el = K.el, $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = x => x * x * (3 - 2 * x), easeOut = x => 1 - (1 - x) * (1 - x);
+const lerp = (a, b, k) => a + (b - a) * k, D2R = Math.PI / 180;
+const GROUND = 1280, M = [540, 770];
+const FINAL = new URLSearchParams(location.search).get("final") === "loop" ? "loop" : "third";
+window.DURATION = 13.5;
+K.addFilters($("defs"));
+if (FINAL === "loop") { $("wrapC").setAttribute("display", "none"); $("useC").setAttribute("display", "none"); $("edgeC").setAttribute("display", "none"); }
+
+const CH = { A: K.make($("charA"), "A"), B: K.make($("charB"), "B"), C: K.make($("charC"), "C") };
+const DIR = { A: 1, B: -1, C: -1 };
+const COL = { A: "#10E8F8", B: "#F82890", C: "#FFC400" };
+
+// ------------------------------------------------------------------ poses
+// [lean, tilt, a1U,a1L, a2U,a2L, l1U,l1L, l2U,l2L]  (a1 = near arm, a2 = far arm)
+const A_T0   = [18,  4, 128, 152, -26,  -4, 24,  8, -22, -14];
+const A_F1   = [14,  4, 160, 170, -14,   6, 18,  8, -14,  -8];
+const A_DROP = [12,  8,  40,  30,  -6,   8, 10,  5,  -8,  -4];
+const A_DEF  = [22, 30,   6,  10,  -4,   8,  8,  4,  -6,  -3];
+const A_HOLD = [22, 28,  26,  60,  -4,   8,  8,  4,  -6,  -3];
+const A_UP   = [10, -6,  26,  66,  -6,  10, 10,  5,  -8,  -4];
+const A_NOD  = [12, 12,  26,  66,  -6,  10, 10,  5,  -8,  -4];
+const A_WIND = [-6, -4, -80, -30,  40,  80, 14, -2, -16, -10];
+const A_FOL  = [12,  4, 150, 165, -12,   8, 16,  8, -12,  -6];
+const A_WATCH= [10, -6,  20,  34,  -8,  10, 10,  5,  -8,  -4];
+const A_AWE  = [ 4, -8, 100, 120,-100,-120,  8,  4,  -8,  -4];
+const A_RUN0 = [16, -2,  30,  90, -10,  50, 14,  6, -12,  -6];
+const A_FIN  = [ 8, -2,  16,  26,  -8,  10,  8,  4,  -6,  -3];
+const B_T0   = [ 0,  2,  88,  96,  18, 118, 12,  3,  -8,  -3];
+const B_RET  = [ 2,  4,  44,  52,  18, 118,  8,  3,  -6,  -3];
+const B_DROP = [ 4, 10,  12,  18,  14, 116,  6,  3,  -5,  -2];
+const B_HOLD = [ 0,  2,  22, 126,  14, 120,  6,  2,  -5,  -2];
+const B_WIND = [-4, -2, -20,  70,  -8,  70,  6,  2,  -5,  -2];
+const B_REL  = [ 4,  4, 105, 118,  70, 100, 10,  3,  -7,  -3];
+const B_FOL  = [ 5,  6, 122, 132,  80, 104, 10,  3,  -7,  -3];
+const B_SLUMP= [12, 24,  20,  50,  -4,   8,  6,  3,  -5,  -2];
+const B_POINT= [ 2, -4,  96, 100,  80,  98,  8,  3,  -6,  -3];
+const B_WIND2= [-4, -2, -28,  52,  -8,  60,  6,  2,  -5,  -2];
+const B_REL2 = [ 4,  4, 118, 138,  70, 100, 10,  3,  -7,  -3];
+const B_WATCH= [ 2, -2,  24,  30,  10,  25,  6,  3,  -5,  -2];
+const B_AWE  = [ 2, -6, 146, 156,-146,-156,  6,  3,  -6,  -3];
+const B_WALK0= [ 3, -2,  10,  16,  -6,  14,  6,  3,  -5,  -2];
+const B_FIN  = [ 1, -2,  14,  22,   8,  18,  6,  3,  -5,  -2];
+const C_IDLE = [ 2,  2,  60,  85,  20,  70,  8,  3,  -6,  -3];
+
+// ------------------------------------------------------------------ high five solver
+function solveHighFive() {
+  const A_HF = [6, -4, 112, 128, -20, -10, 8, 4, -6, -3];  // forward and slightly up: the arm clears the face (white on white would vanish)
+  const probe = (who, pose) => { const i = CH[who].draw({ x: 0, ground: GROUND, pose, expr: K.expr("joy"), dir: DIR[who] }); return i.hand; };
+  const hA = probe("A", A_HF);
+  let lo = 62, hi = 178;
+  const B = a => [2, -4, 62, a, 20, 40, 8, 3, -6, -3];   // elbow bent: upper arm forward-down, forearm solved to the same hand height
+  for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; probe("B", B(m))[1] > hA[1] ? lo = m : hi = m; }
+  const aB = (lo + hi) / 2, B_HF = B(aB), hB = probe("B", B_HF);
+  return { A_HF, B_HF, XAf: 531 - hA[0], XBf: 539 - hB[0], hy: hA[1] };
+}
+const HF = solveHighFive();
+
+// ------------------------------------------------------------------ timelines
+const KA = [[0, A_T0], [0.35, A_F1], [1.2, A_DROP], [2.0, A_DEF], [4.4, A_DEF], [4.8, A_HOLD], [5.95, A_HOLD],
+  [6.3, A_UP], [6.42, A_NOD], [6.56, A_UP], [6.78, A_WIND], [6.95, A_T0], [7.35, A_FOL], [7.85, A_WATCH], [8.9, A_WATCH],
+  [9.4, A_AWE], [9.85, A_RUN0], [11.45, A_RUN0], [11.82, HF.A_HF], [12.2, HF.A_HF], [12.6, A_FIN]];
+const KB = [[0, B_T0], [1.2, B_RET], [2.1, B_DROP], [2.75, B_DROP], [3.1, B_HOLD], [3.35, B_WIND], [3.55, B_REL], [3.9, B_FOL], [4.4, B_SLUMP], [5.2, B_SLUMP],
+  [5.65, B_POINT], [6.4, B_POINT], [6.78, B_WIND2], [6.95, B_REL2], [7.35, B_FOL], [7.85, B_WATCH], [8.9, B_WATCH],
+  [9.4, B_AWE], [9.72, B_AWE], [10.0, B_WALK0], [11.55, B_WALK0], [11.85, HF.B_HF], [12.25, HF.B_HF], [12.65, B_FIN]];
+if (FINAL === "loop") { KA.push([12.9, A_WIND], [13.3, A_T0], [13.5, A_F1]); }
+
+const EA = [[0, "eager"], [0.8, "eager"], [1.8, "disappointed"], [5.9, "disappointed"], [6.15, "surprised"], [6.45, "determined"], [7.85, "determined"],
+  [8.1, "surprised"], [9.0, "surprised"], [9.4, "joy"], [9.85, "eager"], [11.6, "eager"], [11.82, "joy"], [12.2, "joy"], [12.5, "determined"], [13.5, "determined"]];
+const EB = [[0, "worried"], [3.3, "worried"], [3.9, "disappointed"], [5.2, "disappointed"], [5.55, "determined"], [7.85, "determined"],
+  [8.1, "surprised"], [9.0, "surprised"], [9.4, "joy"], [10.05, "eager"], [11.7, "eager"], [11.85, "joy"], [12.25, "joy"], [12.55, "determined"], [13.5, "determined"]];
+
+function poseAt(keys, t) {
+  if (t <= keys[0][0]) return keys[0][1].slice();
+  for (let i = 0; i < keys.length - 1; i++) {
+    const [t0, p0] = keys[i], [t1, p1] = keys[i + 1];
+    if (t <= t1) { const k = ease((t - t0) / (t1 - t0)); return p0.map((v, j) => v + (p1[j] - v) * k); }
+  }
+  return keys[keys.length - 1][1].slice();
+}
+function exprAt(keys, t) {
+  if (t <= keys[0][0]) return K.expr(keys[0][1]);
+  for (let i = 0; i < keys.length - 1; i++) {
+    const [t0, n0] = keys[i], [t1, n1] = keys[i + 1];
+    if (t <= t1) return K.mixExpr(K.EXPR[n0], K.EXPR[n1], ease((t - t0) / (t1 - t0)));
+  }
+  return K.expr(keys[keys.length - 1][1]);
+}
+
+// movement: A runs, B walks carefully across the bridge
+const XA0 = 215, XB0 = 835;
+const RUN = { A: { t0: 9.85, dur: 1.65, steps: 6, amp: 36 }, B: { t0: 10.05, dur: 1.8, steps: 6, amp: 17 } };
+function gait(who, t) {
+  const r = RUN[who], u = clamp((t - r.t0) / r.dur), e = ease(u);
+  const dedt = 6 * u * (1 - u) / r.dur;
+  return { e, phi: e * r.steps * Math.PI, amp: r.amp * clamp(dedt / 0.9) };
+}
+function xOf(who, t) { const g = gait(who, t); return who === "A" ? lerp(XA0, HF.XAf, g.e) : lerp(XB0, HF.XBf, g.e); }
+
+function stateOf(who, t) {
+  const keys = who === "A" ? KA : KB;
+  const pose = poseAt(keys, t);
+  pose[0] += 0.7 * Math.sin(t * 2.3 + (who === "A" ? 0 : 1.7)); // breathing
+  const r = RUN[who];
+  if (t > r.t0 - 0.05 && t < r.t0 + r.dur + 0.05) {
+    const g = gait(who, t), s = Math.sin(g.phi), c = Math.cos(g.phi), A = g.amp, w = clamp(A / r.amp);
+    pose[6] = A * s; pose[7] = A * s - 0.8 * A * Math.max(0, c);
+    pose[8] = -A * s; pose[9] = -A * s - 0.8 * A * Math.max(0, -c);
+    const pump = who === "A" ? 1 : 0.35;
+    const a1U = (who === "A" ? 24 : 8) + 42 * pump * c, a2U = (who === "A" ? 24 : 8) - 42 * pump * c, bend = who === "A" ? 70 : 12;
+    pose[2] = lerp(pose[2], a1U, w); pose[3] = lerp(pose[3], a1U + bend, w);
+    pose[4] = lerp(pose[4], a2U, w); pose[5] = lerp(pose[5], a2U + bend, w);
+    if (who === "A") pose[0] = lerp(pose[0], 17, w);
+  }
+  let lift = 0;
+  if (t > 11.8 && t < 12.12) lift = 20 * Math.sin(Math.PI * (t - 11.8) / 0.32); // tiny hop on the high five
+  if (t > 9.4 && t < 9.85 && who === "A") lift = 14 * Math.sin(Math.PI * (t - 9.4) / 0.45);
+  return { x: xOf(who, t), pose, lift };
+}
+
+// ------------------------------------------------------------------ gaze
+function gazeVec(info, dir, target) {
+  const th = info.headRot * D2R * dir;
+  const vx = target[0] - info.head[0], vy = target[1] - info.head[1], d = Math.hypot(vx, vy) || 1;
+  const lx = (vx * dir * Math.cos(th) + vy * dir * Math.sin(th)) / d, ly = (-vx * Math.sin(th) + vy * Math.cos(th)) / d;
+  return [clamp(lx, -1, 1), clamp(ly, -1, 1)];
+}
+const win = (t, a, b, f = 0.15) => ease(clamp((t - a) / f)) * ease(clamp((b - t) / f));
+
+// ------------------------------------------------------------------ planes
+const planesG = $("planes"), overG = $("bridgeOver"), creaseG = $("creases");
+function mkPlane(color) {
+  const p = K.makePlane(planesG, color);
+  p.trail = el("g", {}, planesG);
+  for (let i = 0; i < 8; i++) el("circle", { r: 0, fill: color, opacity: 0 }, p.trail);
+  planesG.insertBefore(p.trail, p.g);
+  p.gU = el("polygon", { fill: "none", stroke: "url(#bridgeGrad)", "stroke-width": 3.5, "stroke-linejoin": "round", opacity: 0 }, overG);
+  p.gL = el("polygon", { fill: "none", stroke: "url(#bridgeGrad)", "stroke-width": 3.5, "stroke-linejoin": "round", opacity: 0 }, overG);
+  p.creases = []; return p;
+}
+const P = { A1: mkPlane(COL.A), B1: mkPlane(COL.B), A2: mkPlane(COL.A), B2: mkPlane(COL.B), A3: mkPlane(COL.A), C: mkPlane(COL.C) };
+const PLQ = K.PLANE;
+function setNormal(p, x, y, ang, flip, op, sc = 1) {
+  p.upper.setAttribute("points", K.ptsStr(PLQ.upper)); p.lower.setAttribute("points", K.ptsStr(PLQ.lower));
+  p.crease.setAttribute("opacity", 1);
+  p.g.setAttribute("opacity", op);
+  p.g.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${sc},${flip * sc})`);
+  p.gU.setAttribute("opacity", 0); p.gL.setAttribute("opacity", 0);
+}
+function setTrail(p, fn, tau, on) {
+  const kids = p.trail.children;
+  for (let i = 0; i < kids.length; i++) {
+    const ta = tau - (i + 1) * 0.028;
+    if (!on || ta < 0) { kids[i].setAttribute("opacity", 0); continue; }
+    const q = fn(ta), f = 1 - i / kids.length;
+    kids[i].setAttribute("cx", q.x.toFixed(1)); kids[i].setAttribute("cy", q.y.toFixed(1));
+    kids[i].setAttribute("r", (7 * f).toFixed(1)); kids[i].setAttribute("opacity", (0.5 * f).toFixed(2));
+  }
+}
+const hideP = p => { p.g.setAttribute("opacity", 0); p.gU.setAttribute("opacity", 0); p.gL.setAttribute("opacity", 0); setTrail(p, null, 0, false); };
+
+// first throw A (mid-throw at frame 0), B's timid throw, meeting flight
+let A1o, B1o, REL2 = {}, ARR = { A: [M[0] - 72, M[1]], B: [M[0] + 72, M[1]] };
+const T_B1 = 3.55, T_REL2 = 6.95, D3 = 0.85, T_TOUCH = T_REL2 + D3, T_UNF0 = 8.0, T_UNF1 = 9.6;
+const flA1 = tau => { const k = 2.2, e = Math.exp(-k * tau); return { x: A1o[0] + 150 * (1 - e), y: A1o[1] - 90 * tau + 190 * tau * tau, vx: 150 * k * e, vy: -90 + 380 * tau }; };
+const flB1 = tau => { const k = 2.4, e = Math.exp(-k * tau); return { x: B1o[0] - 90 * (1 - e), y: B1o[1] - 40 * tau + 210 * tau * tau, vx: -90 * k * e, vy: -40 + 420 * tau }; };
+function fl3(who, u) {
+  const P0 = REL2[who], P2 = ARR[who], C = [(P0[0] + P2[0]) / 2, Math.min(P0[1], P2[1]) - 170];
+  const uu = 1 - Math.pow(1 - u, 1.6), a = 1 - uu;
+  const x = a * a * P0[0] + 2 * a * uu * C[0] + uu * uu * P2[0], y = a * a * P0[1] + 2 * a * uu * C[1] + uu * uu * P2[1];
+  const dx = 2 * a * (C[0] - P0[0]) + 2 * uu * (P2[0] - C[0]), dy = 2 * a * (C[1] - P0[1]) + 2 * uu * (P2[1] - C[1]);
+  const fin = who === "A" ? 0 : 180;
+  let ang = Math.atan2(dy, dx) / D2R; if (who === "B" && ang < 0) ang += 360;
+  ang = lerp(ang, fin, ease(clamp((u - 0.7) / 0.3)));
+  return { x, y, ang };
+}
+const heldOff = who => [DIR[who] * 26, -6], heldAng = who => (DIR[who] > 0 ? -8 : 188);
+(() => { // release positions from the actual poses at those moments
+  const hand = (who, t) => { const s = stateOf(who, t); return CH[who].draw({ x: s.x, ground: GROUND, pose: s.pose, expr: K.expr("eager"), dir: DIR[who], lift: s.lift }).hand; };
+  let h = hand("A", 0); A1o = [h[0] + 26, h[1] - 6];
+  h = hand("B", T_B1); B1o = [h[0] - 26, h[1] - 6];
+  h = hand("A", T_REL2); REL2.A = [h[0] + 26, h[1] - 6];
+  h = hand("B", T_REL2); REL2.B = [h[0] - 26, h[1] - 6];
+})();
+
+// bridge strips (the planes unfold into paper strips: no light ring, no flash)
+const STRIP = { yt: 1281, ym: 1287, yb: 1293, xc: 540 };
+function unfold(p, who, t) {
+  const u = clamp((t - T_UNF0) / (T_UNF1 - T_UNF0)), e = ease(u), m = ease(clamp((u - 0.12) / 0.88));
+  const d = who === "A" ? 1 : -1, xf = who === "A" ? 340 : 740, oy = lerp(M[1], 1281, e);
+  const ox = ARR[who][0];
+  const wp = v => [ox + d * v[0], oy + v[1]];
+  const tu = [[STRIP.xc, STRIP.ym], [STRIP.xc, STRIP.yt], [xf, STRIP.yt], [xf, STRIP.ym]];
+  const tl = [[STRIP.xc, STRIP.ym], [xf, STRIP.ym], [xf, STRIP.yb], [STRIP.xc, STRIP.yb]];
+  const mixq = (q, tq) => q.map((v, i) => { const w = wp(v); return [lerp(w[0], tq[i][0], m), lerp(w[1], tq[i][1], m)]; });
+  const qu = mixq(PLQ.upper, tu), ql = mixq(PLQ.lower, tl);
+  p.upper.setAttribute("points", K.ptsStr(qu)); p.lower.setAttribute("points", K.ptsStr(ql));
+  p.g.setAttribute("transform", ""); p.g.setAttribute("opacity", 1);
+  p.crease.setAttribute("opacity", 1 - ease(clamp(u * 2)));
+  const mix = ease(clamp((u - 0.1) / 0.5));
+  p.gU.setAttribute("points", K.ptsStr(qu)); p.gL.setAttribute("points", K.ptsStr(ql));
+  p.gU.setAttribute("opacity", mix); p.gL.setAttribute("opacity", mix);
+  // paper fold lines appear as it flattens
+  while (p.creases.length < 4) p.creases.push(el("line", {}, creaseG));
+  p.creases.forEach((c, i) => {
+    const x = STRIP.xc + d * (i + 0.5) * Math.abs(xf - STRIP.xc) / 4;
+    c.setAttribute("x1", x.toFixed(1)); c.setAttribute("x2", x.toFixed(1));
+    c.setAttribute("y1", STRIP.yt); c.setAttribute("y2", STRIP.yb);
+    c.setAttribute("opacity", (0.55 * ease(clamp((u - 0.55) / 0.4))).toFixed(2));
+  });
+}
+
+// ------------------------------------------------------------------ camera
+const CAM = [
+  [0.00, 540, 1000, 1.00], [0.55, 540, 1000, 1.00], [1.95, 560, 1450, 1.05],
+  [1.99, 560, 1450, 1.05], [2.03, 235, 930, 1.95], [2.95, 235, 930, 2.15],            // cut: A close-up
+  [2.99, 540, 1000, 1.00], [4.25, 540, 1000, 1.00],                                  // cut: wide
+  [4.29, 540, 1180, 0.74], [5.25, 540, 1150, 0.70],                                  // cut: very wide, the deepest silence
+  [5.29, 690, 830, 2.00], [5.95, 690, 830, 2.12],                                    // cut: B face, the decision
+  [5.99, 235, 930, 2.10], [6.55, 235, 930, 2.20],                                    // cut: A reacts
+  [6.59, 540, 1000, 1.00], [7.55, 540, 1000, 1.00], [8.55, 540, 900, 1.30],          // wide, then push in on the meeting
+  [9.95, 540, 1060, 0.95], [11.4, 540, 1060, 0.95], [11.95, 540, 1020, 1.10],
+];
+if (FINAL === "third") CAM.push([12.0, 540, 1020, 1.00], [12.85, 1250, 1020, 0.95], [12.89, 540, 1020, 1.05], [13.5, 540, 1020, 1.15]);
+else CAM.push([12.0, 540, 1020, 1.05], [13.5, 540, 1000, 1.25]);
+function camAt(t) {
+  for (let i = 0; i < CAM.length - 1; i++) {
+    const a = CAM[i], b = CAM[i + 1];
+    if (t <= b[0]) { const k = ease(clamp((t - a[0]) / Math.max(1e-4, b[0] - a[0]))); return [lerp(a[1], b[1], k), lerp(a[2], b[2], k), lerp(a[3], b[3], k)]; }
+  }
+  const l = CAM[CAM.length - 1]; return [l[1], l[2], l[3]];
+}
+
+// ------------------------------------------------------------------ gaze targets
+function targets(t, inf, pos) {
+  const tg = { A: null, B: null };
+  if (t < 1.9) { tg.A = pos.A1; tg.B = pos.A1; }
+  if (t >= 3.3 && t < 4.3) tg.B = pos.B1;
+  if (t >= 5.45 && t < 6.9) tg.B = inf.A.head;
+  if (t >= 6.0 && t < 6.8) tg.A = inf.B.head;
+  if (t >= 7.0 && t < 8.2) { tg.A = pos.A2 || M; tg.B = pos.B2 || M; }
+  if (t >= 9.95 && t < 12.5) { tg.A = inf.B.head; tg.B = inf.A.head; }
+  if (t >= 12.3) { tg.A = inf.B.head; tg.B = inf.A.head; }
+  if (FINAL === "loop" && t >= 12.9) tg.A = [1250, 880];
+  return tg;
+}
+
+// ------------------------------------------------------------------ frame
+window.renderFrame = function (f) {
+  const t = f / 30;
+  const [cx, cy, z] = camAt(t);
+  $("cam").setAttribute("transform", `translate(540,960) scale(${z.toFixed(4)}) translate(${(-cx).toFixed(1)},${(-cy).toFixed(1)})`);
+  $("fog").setAttribute("transform", `translate(${(40 * Math.sin(t * 0.35)).toFixed(1)},0)`);
+
+  const sA = stateOf("A", t), sB = stateOf("B", t);
+  const exA = exprAt(EA, t), exB = exprAt(EB, t);
+  const draw = (who, s, ex) => CH[who].draw({ x: s.x, ground: GROUND, pose: s.pose, expr: ex, dir: DIR[who], lift: s.lift });
+  let iA = draw("A", sA, exA), iB = draw("B", sB, exB);
+  iA.headRot = sA.pose[0] + sA.pose[1]; iB.headRot = sB.pose[0] + sB.pose[1];
+  // C (the stranger) idles on the third ledge
+  const sC = { x: 1560, pose: C_IDLE.map((v, i) => (i === 0 ? v + 0.9 * Math.sin(t * 1.9) : v)), lift: 0 };
+  const iC = CH.C.draw({ x: sC.x, ground: GROUND, pose: sC.pose, expr: K.expr("worried"), dir: -1 });
+
+  // ---- planes
+  const pos = {};
+  // A1: already released at frame 0
+  { const tau = t, q = flA1(tau);
+    if (q.y < 2500) { setNormal(P.A1, q.x, q.y, Math.atan2(q.vy, q.vx) / D2R, 1, 1); setTrail(P.A1, flA1, tau, true); pos.A1 = [q.x, q.y]; } else hideP(P.A1); }
+  // B1: held, then the timid throw
+  if (t < T_B1) {
+    const w = ease(clamp((t - 2.75) / 0.4));
+    const h2 = [iB.hand2[0] - 18, iB.hand2[1] - 10], h1 = [iB.hand[0] - 26, iB.hand[1] - 6];
+    setNormal(P.B1, lerp(h2[0], h1[0], w), lerp(h2[1], h1[1], w), lerp(215, 190, w), -1, 1); setTrail(P.B1, null, 0, false); pos.B1 = h1;
+  } else {
+    const tau = t - T_B1, q = flB1(tau);
+    if (q.y < 2400) { setNormal(P.B1, q.x, q.y, (Math.atan2(q.vy, q.vx) / D2R + 360) % 360, -1, 1); setTrail(P.B1, flB1, tau, true); pos.B1 = [q.x, q.y]; } else hideP(P.B1);
+  }
+  // A2/B2: new planes by cut at 4.7, held, thrown together, meet, unfold into the bridge
+  for (const who of ["A", "B"]) {
+    const p = who === "A" ? P.A2 : P.B2, info = who === "A" ? iA : iB, d = DIR[who], flip = d > 0 ? 1 : -1;
+    if (t < 4.7) hideP(p);
+    else if (t < T_REL2) { setNormal(p, info.hand[0] + d * 26, info.hand[1] - 6, heldAng(who), flip, 1, 0.55 + 0.45 * easeOut(clamp((t - 4.7) / 0.12))); setTrail(p, null, 0, false); }
+    else if (t < T_TOUCH) { const u = (t - T_REL2) / D3, q = fl3(who, u); setNormal(p, q.x, q.y, q.ang, flip, 1); setTrail(p, tau => { const c = fl3(who, clamp((tau + 0) / D3)); return { x: c.x, y: c.y }; }, t - T_REL2, true); pos[who + "2"] = [q.x, q.y]; }
+    else if (t < T_UNF0) { const bob = 3 * Math.sin((t - T_TOUCH) * 18); setNormal(p, ARR[who][0], ARR[who][1] + bob, who === "A" ? 0 : 180, flip, 1); setTrail(p, null, 0, false); }
+    else { unfold(p, who, t); setTrail(p, null, 0, false); }
+  }
+  // A3: loop-final plane (A winds up a new throw)
+  if (FINAL === "loop" && t >= 12.35) {
+    if (t < 13.3) setNormal(P.A3, iA.hand[0] + 26, iA.hand[1] - 6, -8, 1, 1, 0.55 + 0.45 * easeOut(clamp((t - 12.35) / 0.12)));
+    else { const tau = t - 13.3, k = 2.2, e = Math.exp(-k * tau); setNormal(P.A3, iA.hand[0] + 26 + 330 * (1 - e) / k, iA.hand[1] - 6 - 60 * tau, -10, 1, 1); }
+    setTrail(P.A3, null, 0, false);
+  } else hideP(P.A3);
+  // C's yellow plane
+  if (FINAL === "third") setNormal(P.C, iC.hand[0] - 26, iC.hand[1] - 6, 188, -1, 1, 0.9); else hideP(P.C);
+  $("bcRect").setAttribute("width", t >= T_UNF1 ? 400 : 0);
+
+  // ---- gaze: second pass with the faces looking at their targets
+  const inf = { A: iA, B: iB }, tg = targets(t, inf, pos);
+  for (const who of ["A", "B"]) {
+    const ex = who === "A" ? exA : exB, info = who === "A" ? iA : iB, s = who === "A" ? sA : sB;
+    let w = 0, tgt = tg[who];
+    if (tgt) w = who === "A" ? 1 : 1;
+    if (tgt) {
+      const [gx, gy] = gazeVec(info, DIR[who], tgt);
+      const k = 0.85 * (t < 0.15 ? 1 : 1);
+      ex.gx = lerp(ex.gx, gx, k); ex.gy = lerp(ex.gy, gy, k);
+    }
+    draw(who, s, ex);
+  }
+  $("fade").setAttribute("opacity", 0);
+};
+
+window.renderFrame(0);
+window.ready = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<style>html,body{margin:0;background:#05030B}svg{display:block}</style>
+</head>
+<body>
+<!-- Character template sheet (preview only: labels never go into a video). -->
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1980" height="1900" viewBox="0 0 1980 1900">
+  <defs></defs>
+  <rect width="1980" height="1900" fill="#05030B"/>
+  <g id="stage"></g>
+  <g id="labels" font-family="'Fira Sans', sans-serif" fill="#E8EAEE"></g>
+</svg>
+<script src="karakter.js"></script>
+<script>
+const K = KARAKTER, el = K.el;
+K.addFilters(document.querySelector("defs"));
+const stage = document.getElementById("stage"), labels = document.getElementById("labels");
+const T = (x, y, s, fill, size, weight, anchor) => { const t = el("text", { x, y, fill, "font-size": size, "font-weight": weight || 600, "text-anchor": anchor || "start" }, labels); t.textContent = s; return t; };
+
+T(40, 70, "Paper Plane · character kit v2", "#fff", 46, 700);
+T(40, 112, "No mouth: emotion lives in brows, eyes (size, gaze, closed arcs) and posture. A faces right, B faces left. Labels are preview-only.", "#8A8D96", 24, 600);
+
+// pose = [lean, tilt, a1U,a1L, a2U,a2L, l1U,l1L, l2U,l2L]
+const POSES = {
+  A: {
+    eager:        { pose: [12, 2, 75, 100, -14, 10, 14, 4, -10, -4], plane: "hold", ang: -8 },
+    worried:      { pose: [8, 6, 22, 128, 14, 118, 8, 3, -6, -3], plane: "chest", ang: -35 },
+    disappointed: { pose: [22, 32, 6, 10, -4, 8, 8, 4, -6, -3], plane: null },
+    determined:   { pose: [12, 10, 82, 96, -12, 8, 14, 4, -10, -4], plane: "hold", ang: -4 },
+    joy:          { pose: [3, -4, 148, 158, -148, -158, 6, 3, -6, -3], plane: null, lift: 26 },
+  },
+  B: {
+    eager:        { pose: [1, 0, 45, 78, 30, 70, 8, 3, -6, -3], plane: "hold", ang: 192 },
+    worried:      { pose: [0, 2, 20, 125, 12, 120, 6, 2, -5, -2], plane: "chest", ang: 215 },
+    disappointed: { pose: [12, 26, 8, 12, -4, 8, 6, 3, -5, -2], plane: null },
+    determined:   { pose: [2, 4, 80, 96, 70, 92, 8, 3, -6, -3], plane: "hold", ang: 184 },
+    joy:          { pose: [-1, -6, 146, 156, -146, -156, 6, 3, -6, -3], plane: null, lift: 24 },
+  },
+};
+const NAMES = [["eager", "1. Eager"], ["worried", "2. Worried"], ["disappointed", "3. Disappointed"], ["determined", "4. Determined"], ["joy", "5. Joy"]];
+const ROWS = [["A", 880, "A · Hurried (left)", "#10E8F8"], ["B", 1730, "B · Careful (right)", "#F82890"]];
+const CX = [230, 610, 990, 1370, 1750];
+
+ROWS.forEach(([key, ground, title, color]) => {
+  T(40, ground - 700, title, color, 34, 700);
+  NAMES.forEach(([ex, label], i) => {
+    const cell = POSES[key][ex], cx = CX[i];
+    el("rect", { x: cx - 170, y: ground, width: 340, height: 3, fill: color }, stage);
+    const wrap = el("g", { filter: `url(#glow${key})` }, stage);
+    const ch = K.make(wrap, key);
+    const d = K.DEFS[key].dir;
+    const info = ch.draw({ x: cx, ground, pose: cell.pose, expr: K.expr(ex), lift: cell.lift || 0 });
+    if (cell.plane) {
+      const pl = K.makePlane(stage, color);
+      const h = cell.plane === "chest" ? [(info.hand[0] + info.hand2[0]) / 2, (info.hand[1] + info.hand2[1]) / 2] : info.hand;
+      const flip = d > 0 ? 1 : -1;
+      pl.g.setAttribute("transform", `translate(${(h[0] + d * 26).toFixed(1)},${(h[1] - 6).toFixed(1)}) rotate(${cell.ang}) scale(1,${flip})`);
+    }
+    el("rect", { x: cx - 170, y: ground + 6, width: 340, height: 58, fill: "#0E0D14" }, stage);
+    T(cx, ground + 46, label, "#DDE0E6", 30, 600, "middle");
+  });
+});
+window.ready = true;
+</script>
+</body>
+</html>
