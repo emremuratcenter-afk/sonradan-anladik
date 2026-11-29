@@ -117,7 +117,7 @@
 </g>
 
 <rect width="1080" height="1920" fill="url(#vig)"/>
-<g id="txt" font-family="'Fira Sans', sans-serif" font-weight="600" font-size="68" letter-spacing="9" text-anchor="middle" filter="url(#txtGlow)"></g>
+<g id="txt" font-family="'Fira Sans', sans-serif" font-weight="600" font-size="60" letter-spacing="8" text-anchor="middle" filter="url(#txtGlow)"></g>
 <rect id="flash" width="1080" height="1920" fill="#fff" opacity="0"/>
 <rect id="fade" width="1080" height="1920" fill="#000" opacity="0"/>
 </svg>
@@ -134,21 +134,21 @@ const DIL = new URLSearchParams(location.search).get("dil") === "tr" ? "tr" : "e
 // Kartlar: başarısızlık kartları sönük beyaz, çözülme kartlarında neon degrade vurgu (renk de hikâyeyi anlatır)
 const CARDS = {
   en: [
-    { t0: 0.2,  t1: 2.9,  lines: ["ALONE,", "IT FALLS SHORT."], dim: true },
-    { t0: 3.5,  t1: 5.65, lines: ["AGAIN.", "AND AGAIN."], dim: true },
+    { t0: 0.2,  t1: 2.9,  lines: ["TWO ROOFTOPS.", "ONE PAPER PLANE."], dim: true },
+    { t0: 3.5,  t1: 5.65, lines: ["ALONE,", "IT FALLS SHORT."], dim: true },
     { t0: 6.15, t1: 8.0,  lines: ["NOW.", "*TOGETHER.*"] },
     { t0: 9.3,  t1: 11.35, lines: ["IT WAS A *BRIDGE*", "ALL ALONG."] },
     { t0: 11.65, t1: 13.0, lines: ["WHO WOULD YOU", "*THROW YOURS TO?*"] },
   ],
   tr: [
-    { t0: 0.2,  t1: 2.9,  lines: ["TEK BAŞINA", "KISA DÜŞER."], dim: true },
-    { t0: 3.5,  t1: 5.65, lines: ["YİNE.", "VE YİNE."], dim: true },
+    { t0: 0.2,  t1: 2.9,  lines: ["İKİ ÇATI.", "BİR KAĞIT UÇAK."], dim: true },
+    { t0: 3.5,  t1: 5.65, lines: ["TEK BAŞINA", "KISA DÜŞER."], dim: true },
     { t0: 6.15, t1: 8.0,  lines: ["ŞİMDİ.", "*BİRLİKTE.*"] },
     { t0: 9.3,  t1: 11.35, lines: ["UÇAK DEĞİL,", "*KÖPRÜYMÜŞ.*"] },
     { t0: 11.65, t1: 13.0, lines: ["SEN KİMİN İÇİN", "*ATARDIN?*"] },
   ],
 }[DIL];
-const TXT_Y = 440, TXT_LH = 92;
+const TXT_X = 500, TXT_Y = 450, TXT_LH = 84; // sağdaki 230 px Reels düğme şeridi için boş: metin x<=850
 
 let N = { L: "#19f0ff", R: "#ff2d95" };
 function mix(hex, k) {
@@ -403,7 +403,7 @@ window.renderFrame = function (f) {
 // ---------------- yazı katmanı ----------------
 const TXT = $("txt");
 const textNodes = CARDS.map(c => c.lines.map((line, i) => {
-  const e = el("text", { x: 540, y: TXT_Y + i * TXT_LH, fill: c.dim ? "#cfcfda" : "#f6f6fa", opacity: 0 }, TXT);
+  const e = el("text", { x: TXT_X, y: TXT_Y + i * TXT_LH, fill: c.dim ? "#cfcfda" : "#f6f6fa", opacity: 0 }, TXT);
   line.split("*").forEach((seg, j) => { if (seg) { const ts = el("tspan", j % 2 ? { fill: "url(#textGrad)" } : {}, e); ts.textContent = seg; } });
   return e;
 }));
@@ -420,7 +420,7 @@ const _rf = window.renderFrame;
 window.renderFrame = function (f) { _rf(f); textFrame(f / 30); };
 
 // ilk kare + hazır (font yüklenince)
-Promise.all([document.fonts.load('600 68px "Fira Sans"'), document.fonts.ready]).then(() => {
+Promise.all([document.fonts.load('600 60px "Fira Sans"'), document.fonts.ready]).then(() => {
   window.renderFrame(0);
   window.ready = true;
 });

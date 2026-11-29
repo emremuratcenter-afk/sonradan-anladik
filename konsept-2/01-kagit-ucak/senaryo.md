@@ -25,13 +25,13 @@ Siyah dünya, parlayan beyaz manken, zemin yansıması, **sahibine özel az neon
 | 13,05-13,4 | Karartma | Döngü |
 
 ## Yazı katmanı (anlaşılırlık + etkileşim)
-Videonun kendisi sözsüz anlaşılır; yazı hikâyeyi pekiştirir ve yorumu tetikler. Kısa kartlar, Fira Sans SemiBold, harf aralıklı büyük harf, güvenli bölgede (y≈440-530; Reels arayüzünden uzak).
+Videonun kendisi sözsüz anlaşılır; yazı hikâyeyi pekiştirir ve yorumu tetikler. Kısa kartlar, Fira Sans SemiBold, harf aralıklı büyük harf, güvenli bölgede: y≈394-550 (izin verilen 230-1440) ve **sağ 230 px boş** (en sağ yazı kenarı 816 px; Reels düğme şeridi için). Kanca kartı `ig-reel` hook puanlayıcısıyla seçildi (27,6 → 50,6).
 **Renk de anlatır:** başarısızlık kartları sönük beyaz, çözülme kartlarında camgöbeği → pembe degrade vurgu.
 
 | Süre | EN | TR |
 |---|---|---|
-| 0,2-2,9 | ALONE, / IT FALLS SHORT. | TEK BAŞINA / KISA DÜŞER. |
-| 3,5-5,65 | AGAIN. / AND AGAIN. | YİNE. / VE YİNE. |
+| 0,2-2,9 | TWO ROOFTOPS. / ONE PAPER PLANE. | İKİ ÇATI. / BİR KAĞIT UÇAK. |
+| 3,5-5,65 | ALONE, / IT FALLS SHORT. | TEK BAŞINA / KISA DÜŞER. |
 | 6,15-8,0 | NOW. / **TOGETHER.** | ŞİMDİ. / **BİRLİKTE.** |
 | 9,3-11,35 | IT WAS A **BRIDGE** / ALL ALONG. | UÇAK DEĞİL, / **KÖPRÜYMÜŞ.** |
 | 11,65-13,0 | WHO WOULD YOU / **THROW YOURS TO?** | SEN KİMİN İÇİN / **ATARDIN?** |
