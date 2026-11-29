@@ -2,7 +2,7 @@
 
 ## Kapak
 - Kare: **0,0-0,5 sn** (iki neon figür, iki uçak, bir boşluk). Meraklandırır, finali ele vermez.
-- Kapağa yazı koyma (seri sözsüz kalsın).
+- Kapak karesinde zaten ilk yazı kartı ("ALONE, IT FALLS SHORT.") görünür; ayrıca yazı ekleme.
 
 ## Açıklama (EN, ana)
 One plane falls short. Two planes find each other. ✈️🤝
@@ -19,6 +19,8 @@ Sen kimin için atardın? 👇
 Tag the one you'd throw a plane to. 👇  /  Uçak atacağın kişiyi etiketle. 👇
 
 ## Yayın notları
+- İki dil sürümü var: `_en` (global) ve `_tr` (Türkiye). Hangisini önce paylaşacağına sen karar ver; aynı gün ikisini paylaşma, birbirini boğar.
+- Videodaki son kart soruyu ("Who would you throw yours to?") ekrana koyuyor; açıklamadaki soru ile aynı, yorumu iki yerden tetikler.
 - Süre 13,4 sn, döngülü bitiyor; izleyici ikinci kez izlerse sonu "anlayarak" izler.
 - Ses bize ait ve telifsiz. İstersen yüklerken Instagram'ın trend sesini düşük seviyede (%10-15) üstüne ekleyebilirsin; orijinal müzik yine duyulur.
 - Seri adı henüz yok. Öneriler: **"Aynı Anda"**, **"Karşı Kıyı"**, **"Sessiz Köprüler"**. Hangisini seversen profildeki serisi/koleksiyon adı olarak kullanırız.

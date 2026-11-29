@@ -1,6 +1,6 @@
 # Konsept 2 · Bölüm 01 · "Kağıt Uçak"
 
-**Süre:** 13,4 sn · **Format:** 1080×1920, 30 fps · **Yazı/konuşma:** yok (tamamen sözsüz) · **Döngü:** sonda 0,35 sn karartma, başa sert kesme
+**Süre:** 13,4 sn · **Format:** 1080×1920, 30 fps · **Yazı:** 5 kısa kart (EN ana, TR alternatif) · **Konuşma:** yok · **Döngü:** sonda 0,35 sn karartma, başa sert kesme
 
 ## Fikir (tek cümle)
 İki çocuk iki çatıdan tek başına uçak atar ve ikisi de kısa düşer; aynı anda atınca uçaklar boşlukta buluşur, ışıktan bir köprüye dönüşür ve ikisi el sıkışır.
@@ -24,6 +24,20 @@ Siyah dünya, parlayan beyaz manken, zemin yansıması, **sahibine özel az neon
 | 11,55 | El sıkışma, kıvılcım | Çözülme |
 | 13,05-13,4 | Karartma | Döngü |
 
+## Yazı katmanı (anlaşılırlık + etkileşim)
+Videonun kendisi sözsüz anlaşılır; yazı hikâyeyi pekiştirir ve yorumu tetikler. Kısa kartlar, Fira Sans SemiBold, harf aralıklı büyük harf, güvenli bölgede (y≈440-530; Reels arayüzünden uzak).
+**Renk de anlatır:** başarısızlık kartları sönük beyaz, çözülme kartlarında camgöbeği → pembe degrade vurgu.
+
+| Süre | EN | TR |
+|---|---|---|
+| 0,2-2,9 | ALONE, / IT FALLS SHORT. | TEK BAŞINA / KISA DÜŞER. |
+| 3,5-5,65 | AGAIN. / AND AGAIN. | YİNE. / VE YİNE. |
+| 6,15-8,0 | NOW. / **TOGETHER.** | ŞİMDİ. / **BİRLİKTE.** |
+| 9,3-11,35 | IT WAS A **BRIDGE** / ALL ALONG. | UÇAK DEĞİL, / **KÖPRÜYMÜŞ.** |
+| 11,65-13,0 | WHO WOULD YOU / **THROW YOURS TO?** | SEN KİMİN İÇİN / **ATARDIN?** |
+
+Buluşma patlaması (8,0-9,3) bilerek yazısız: görüntü nefes alsın. Son kart yorum sorusudur (CTA).
+
 ## Ses (müzik + efekt, tamamen sentez, telifsiz)
 - **Müzik:** La minör (hüzün) → 8,15'te akor değişimi ile Do majör (çözülme). Müzik kutusu tınısında seyrek melodi, pedler, çan akoru.
 - **Efektler:** atış hışırtısı (sağ/sol panlı), uçak süzülme tınısı, düşerken azalan nota, yeni uçak "umut" ping'leri (camgöbeği/pembe için iki farklı nota), buluşmaya doğru gerilim yükselişi, buluşma darbesi, köprü birleşme sesi, adımlar (her adımda yükselen arpej), el sıkışma çanı.
@@ -38,6 +52,7 @@ Siyah dünya, parlayan beyaz manken, zemin yansıması, **sahibine özel az neon
 ## Yeniden üretim
 ```
 python konsept-2/01-kagit-ucak/muzik_uret.py
-python araclar/render.py video konsept-2/01-kagit-ucak/index.html --ses konsept-2/01-kagit-ucak/ses.wav
+python araclar/render.py video konsept-2/01-kagit-ucak/index.html --ses konsept-2/01-kagit-ucak/ses.wav --sorgu dil=en --ad 01-kagit-ucak_en
+python araclar/render.py video konsept-2/01-kagit-ucak/index.html --ses konsept-2/01-kagit-ucak/ses.wav --sorgu dil=tr --ad 01-kagit-ucak_tr
 ```
-Çıktı: `cikti/01-kagit-ucak.mp4`
+Çıktılar: `cikti/01-kagit-ucak_en.mp4`, `cikti/01-kagit-ucak_tr.mp4`

@@ -6,6 +6,7 @@ HTML sahnesi `window.renderFrame(f)` fonksiyonunu ve `window.ready = true` bayra
 Kullanim (proje kokunden):
   python araclar/render.py kare  <html> <kare_no> [<kare_no> ...]          -> kontrol/<ad>_<kare>.png
   python araclar/render.py video <html> [--isci 2] [--ses ses.wav] [--sure 48.6]  -> cikti/<ad>.mp4
+  Dil surumu: ... --sorgu dil=tr --ad <ad>_tr   (sayfa location.search ile okur)
 
 Chrome: varsayilan olarak Playwright'in Chromium'u kullanilir (once: `python -m playwright install chromium`).
 Kendi Chrome'unu kullanmak icin CHROME_PATH ortam degiskenini ayarla.
@@ -61,11 +62,17 @@ def main():
     ap.add_argument("--ses", default=None)
     ap.add_argument("--sure", type=float, default=None)
     ap.add_argument("--port", type=int, default=8800)
+    ap.add_argument("--sorgu", default="", help="sayfaya sorgu dizesi, ornek: dil=tr")
+    ap.add_argument("--ad", default=None, help="cikti dosya adi (uzantisiz); dil surumleri icin")
     o = ap.parse_args()
 
     html = pathlib.Path(o.html).resolve()
     rel = html.relative_to(ROOT).as_posix()
     name = html.parent.name if html.name == "index.html" else html.stem
+    if o.ad:
+        name = o.ad
+    if o.sorgu:
+        rel += "?" + o.sorgu
 
     if o.mod == "kare":
         out = ROOT / "kontrol"; out.mkdir(exist_ok=True)
