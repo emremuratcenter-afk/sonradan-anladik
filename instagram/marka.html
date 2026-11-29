@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Sonradan Anladık · marka</title>
+<style>html, body { margin: 0; background: #000; } canvas { display: block; }</style>
+</head>
+<body>
+<!-- Sonradan Anladık Instagram marka setleri: profil logosu, öne çıkan kapakları, Reels kapakları. Hepsi kodla (Canvas2D).
+     Kullanım: instagram/uret.py her parçayı #parça=ad ile açıp tuvali PNG olarak kaydeder. -->
+<canvas id="c"></canvas>
+<script src="../assets/lib/cel.js"></script>
+<script>
+const cv = document.getElementById('c'); let ctx = cv.getContext('2d');
+const SARI = '#FFC53A', KREM = '#FFE2B0', LACI = ['#1A2142', '#0B0E1C'];
+const yap = (w, h) => { cv.width = w; cv.height = h; ctx = cv.getContext('2d'); };
+function zemin(w, h, renk = LACI) {
+  const g = ctx.createRadialGradient(w / 2, h * .42, 40, w / 2, h / 2, Math.max(w, h) * .75); g.addColorStop(0, renk[0]); g.addColorStop(1, renk[1]);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+}
+function gren(w, h, a = .06) {
+  const id = ctx.getImageData(0, 0, w, h), r = rng(9);
+  for (let i = 0; i < id.data.length; i += 4) { const v = (r() - .5) * 255 * a; id.data[i] += v; id.data[i + 1] += v; id.data[i + 2] += v; }
+  ctx.putImageData(id, 0, 0);
+}
+function parilti(x, y, r, a, renk = '255,200,110') {
+  ctx.save(); ctx.globalCompositeOperation = 'screen'; const g = ctx.createRadialGradient(x, y, 4, x, y, r);
+  g.addColorStop(0, `rgba(${renk},${a})`); g.addColorStop(1, `rgba(${renk},0)`); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, 2 * r, 2 * r); ctx.restore();
+}
+// Aralık kapı: kemerli kasa, içeri açılmış kanat, aralıktan sızan sıcak ışık ve yere düşen ışık yolu. (cx, alt) kapının taban ortası, k ölçek.
+function kapi(cx, alt, k, aralik = .38) {
+  ctx.save(); ctx.translate(cx, alt); ctx.scale(k, k);
+  const w = 300, h = 560;
+  // yere düşen ışık yolu
+  const yol = P(`M ${-w / 2 + 20} 0 L ${-w / 2 + 20 + w * aralik} 0 L ${w * 1.05} 300 L ${-w * .7} 300 Z`);
+  const gy = ctx.createLinearGradient(0, 0, 0, 300); gy.addColorStop(0, 'rgba(255,214,130,.85)'); gy.addColorStop(1, 'rgba(255,190,90,0)');
+  ctx.fillStyle = gy; ctx.fill(yol);
+  // kasa içi (ışık)
+  const ic = P(`M ${-w / 2} 0 L ${-w / 2} ${-h + w / 2} A ${w / 2} ${w / 2} 0 0 1 ${w / 2} ${-h + w / 2} L ${w / 2} 0 Z`);
+  const gi = ctx.createLinearGradient(-w / 2, 0, w / 2, 0); gi.addColorStop(0, '#FFF3D0'); gi.addColorStop(1, '#FFB648'); ctx.fillStyle = gi; ctx.fill(ic);
+  // içeri açılmış kanat (koyu, perspektifle daralmış)
+  const kw = w * (1 - aralik);
+  ctx.save(); ctx.clip(ic);
+  cel(P(`M ${w / 2} 4 L ${w / 2 - kw} -20 L ${w / 2 - kw} ${-h + 40} L ${w / 2} ${-h - 60} Z`), [{ c: ['#2A1C16', '#170E0A', '#5A3A28'] }], { L: [-1, 0], s: 8, h: 4, line: '#0A0604', lw: 4 });
+  stroke(`M ${w / 2 - kw + 16} -40 L ${w / 2 - 18} -36 M ${w / 2 - kw + 16} ${-h / 2} L ${w / 2 - 18} ${-h / 2 - 6}`, 'rgba(0,0,0,.45)', 4);
+  fill(circ(w / 2 - kw + 24, -h * .42, 8), SARI);
+  ctx.restore();
+  // kasa
+  ctx.lineWidth = 26; ctx.strokeStyle = '#3A261A'; ctx.lineJoin = 'round'; ctx.stroke(ic);
+  ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,214,150,.6)'; ctx.stroke(ic);
+  ctx.restore();
+  parilti(cx - k * 40, alt - k * 260, k * 520, .55);
+}
+function kandilIkon(cx, cy, k, renk = SARI) {
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(k, k); ctx.strokeStyle = renk; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.stroke(P('M -120 40 C -120 -10 60 -10 100 30 C 130 50 80 80 0 80 C -80 80 -120 70 -120 40 Z')); ctx.stroke(P('M 96 26 L 150 -6'));
+  ctx.stroke(P('M -60 80 L -40 120 L 40 120 L 60 80'));
+  ctx.fillStyle = renk; ctx.fill(P('M 150 -16 C 130 -60 150 -100 170 -130 C 190 -100 210 -60 190 -16 C 184 -2 156 -2 150 -16 Z'));
+  ctx.restore(); parilti(cx + 170 * k, cy - 60 * k, 200 * k, .5);
+}
+function kitapIkon(cx, cy, k, renk = SARI) {
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(k, k); ctx.strokeStyle = renk; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.stroke(P('M 0 -80 C -60 -120 -140 -110 -180 -90 L -180 110 C -140 90 -60 80 0 120 C 60 80 140 90 180 110 L 180 -90 C 140 -110 60 -120 0 -80 Z')); ctx.stroke(P('M 0 -80 L 0 120'));
+  for (const y of [-50, -10, 30]) { ctx.lineWidth = 7; ctx.stroke(P(`M -140 ${y} C -100 ${y - 14} -50 ${y - 14} -26 ${y}`)); ctx.stroke(P(`M 26 ${y} C 50 ${y - 14} 100 ${y - 14} 140 ${y}`)); }
+  ctx.restore();
+}
+function oynatIkon(cx, cy, k, renk = SARI) {
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(k, k); ctx.strokeStyle = renk; ctx.lineWidth = 12; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.roundRect(-170, -130, 340, 260, 40); ctx.stroke(); ctx.fillStyle = renk; ctx.fill(P('M -40 -60 L 70 0 L -40 60 Z'));
+  ctx.restore();
+}
+function mikrofonIkon(cx, cy, k, renk = SARI) {
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(k, k); ctx.strokeStyle = renk; ctx.lineWidth = 12; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.roundRect(-50, -150, 100, 200, 50); ctx.stroke(); ctx.stroke(P('M -100 -10 C -100 90 100 90 100 -10')); ctx.stroke(P('M 0 80 L 0 140 M -60 140 L 60 140'));
+  ctx.restore();
+}
+function kapiIkon(cx, cy, k) { kapi(cx, cy + 180 * k, k * .62, .42); }
+function imzaYazi(cx, cy, px, cizgi = true) {
+  ctx.save(); ctx.font = `italic 400 ${px}px Newsreader`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = KREM; ctx.fillText('Sonradan Anladık', cx, cy);
+  if (cizgi) { ctx.fillStyle = SARI; ctx.fillRect(cx - px * 1.1, cy + px * .78, px * 2.2, Math.max(2, px * .035)); } ctx.restore();
+}
+function baslik(metin, cx, cy, px, sari = []) {
+  ctx.save(); ctx.font = `italic 900 ${px}px Montserrat`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  const satirlar = metin.split('\n');
+  satirlar.forEach((s, i) => { const y = cy + (i - (satirlar.length - 1) / 2) * px * 1.08;
+    ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowOffsetY = 10; ctx.shadowBlur = 18; ctx.strokeStyle = '#0B0604'; ctx.lineWidth = px * .18; ctx.strokeText(s, cx, y);
+    ctx.shadowColor = 'transparent'; ctx.fillStyle = sari.includes(i) ? SARI : '#FFFFFF'; ctx.fillText(s, cx, y); });
+  ctx.restore();
+}
+
+const PARCALAR = {
+  // Profil logosu A: aralık kapı (önerilen)
+  logoA: () => { yap(1080, 1080); zemin(1080, 1080); kapi(540, 820, 1.05); gren(1080, 1080); },
+  // Profil logosu B: kandil (sonradan aydınlanmak)
+  logoB: () => { yap(1080, 1080); zemin(1080, 1080, ['#2A1A12', '#0E0806']); kandilIkon(430, 600, 1.7); gren(1080, 1080); },
+  // Profil logosu C: yazı imzası
+  logoC: () => { yap(1080, 1080); zemin(1080, 1080);
+    ctx.save(); ctx.font = 'italic 400 200px Newsreader'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = KREM; ctx.fillText('Sonradan', 540, 440); ctx.fillText('Anladık', 540, 640);
+    ctx.fillStyle = SARI; ctx.fillRect(400, 770, 280, 8); ctx.restore(); gren(1080, 1080); },
+  // Öne çıkan kapakları (1080x1920, ortadaki daire görünür)
+  oneKissa: () => { yap(1080, 1920); zemin(1080, 1920); kitapIkon(540, 960, 1.35); gren(1080, 1920); },
+  oneGercek: () => { yap(1080, 1920); zemin(1080, 1920); kapiIkon(540, 900, 1.2); gren(1080, 1920); },
+  oneYeni: () => { yap(1080, 1920); zemin(1080, 1920); oynatIkon(540, 960, 1.3); gren(1080, 1920); },
+  oneSes: () => { yap(1080, 1920); zemin(1080, 1920); mikrofonIkon(540, 980, 1.4); gren(1080, 1920); },
+  oneHakkinda: () => { yap(1080, 1920); zemin(1080, 1920, ['#2A1A12', '#0E0806']); kandilIkon(510, 1000, 1.25); gren(1080, 1920); },
+};
+// Reels kapağı: arka plan videodan bir kare (bg=dosya), başlık profil ızgarasının 3:4 güvenli alanında.
+async function kapak(bg, metin, sari, ust) {
+  yap(1080, 1920);
+  const im = new Image(); im.src = bg; await im.decode(); ctx.drawImage(im, 0, 0, 1080, 1920);
+  const g = ctx.createLinearGradient(0, 1100, 0, 1920); g.addColorStop(0, 'rgba(8,4,6,0)'); g.addColorStop(.45, 'rgba(8,4,6,.62)'); g.addColorStop(1, 'rgba(8,4,6,.75)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1920);
+  if (ust) { ctx.save(); ctx.font = '700 40px FiraSans'; ctx.textAlign = 'center'; ctx.fillStyle = KREM; ctx.globalAlpha = .9; ctx.fillText(ust, 540, 1300); ctx.restore(); }
+  baslik(metin, 540, 1440, 116, sari);
+  imzaYazi(540, 1610, 44);
+}
+const fontlar = [new FontFace('Montserrat', 'url(../assets/fonts/Montserrat-BlackItalic.ttf)', { style: 'italic', weight: '900' }),
+  new FontFace('Newsreader', 'url(../assets/fonts/Newsreader-Italic.ttf)', { style: 'italic', weight: '400' }),
+  new FontFace('FiraSans', 'url(../assets/fonts/FiraSans-Bold.ttf)', { weight: '700' })];
+window.ciz = async (ad, ...a) => { if (ad === 'kapak') await kapak(...a); else PARCALAR[ad](); return [cv.width, cv.height]; };
+Promise.all(fontlar.map(f => f.load().then(x => document.fonts.add(x)))).then(() => { window.ready = true; });
+</script>
+</body>
+</html>

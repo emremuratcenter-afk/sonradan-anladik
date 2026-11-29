@@ -50,6 +50,8 @@ function imza(tl, bas, kaynak) {
 
 // sahneler: [{ a, b, f(tl), y (altyazı yüksekliği), ton, sepyaF(tl), beyazGiris (sn), beyazCikis (sn) }]
 // satirlar: [[başlangıç, bitiş, 'cümle', ['SARI', ...], (kelime başlangıçları)], ...]   boya(): plakaları bir kez boyar.   kaynak: imza altındaki kaynak (ör. ayet).
+// ?altyazisiz: kapak/afiş için temiz kare (altyazı ve imza çizilmez).
+const ALTYAZISIZ = location.search.includes('altyazisiz');
 function bolumKur({ sure, sahneler, satirlar, boya, kaynak }) {
   const ALTYAZI = satirlar.flatMap(([a, b, m, s, k]) => satir(m, a, b, s || [], k));
   const ciz = t => {
@@ -60,6 +62,7 @@ function bolumKur({ sure, sahneler, satirlar, boya, kaynak }) {
     son(t, { ton: S.ton, sepya: S.sepyaF ? S.sepyaF(tl) : 0 });
     const beyaz = Math.max(S.beyazGiris ? 1 - ss(0, S.beyazGiris, tl) : 0, S.beyazCikis ? ss(d - S.beyazCikis, d, tl) : 0);
     if (beyaz > 0) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = `rgba(255,240,215,${beyaz})`; ctx.fillRect(0, 0, W, H); }
+    if (ALTYAZISIZ) return;
     altyazi(t, ALTYAZI.filter(g => g[1] >= S.a - .01 && g[1] < S.b), S.y);
     if (S === sahneler[sahneler.length - 1]) imza(tl, d - 1.7, kaynak);
   };
