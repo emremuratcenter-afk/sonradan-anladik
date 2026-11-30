@@ -35,6 +35,10 @@
          len: { uL: 82, lL: 82, torso: 100, neck: 10, hx: 50, hy: 50, uA: 66, lA: 62 }, w: { leg: 21, arm: 18, torso: 36, hand: 11 } },
     B: { key: "B", name: "Careful", color: "#F82890", dir: -1, S: 1.38, shoulderRaise: 7,
          len: { uL: 100, lL: 100, torso: 124, neck: 14, hx: 40, hy: 48, uA: 84, lA: 78 }, w: { leg: 21, arm: 17, torso: 34, hand: 10.5 } },
+    M: { key: "M", name: "Man", color: "#FF9A3C", dir: -1, S: 1.30, shoulderRaise: 0,
+         len: { uL: 86, lL: 86, torso: 110, neck: 12, hx: 44, hy: 47, uA: 72, lA: 68 }, w: { leg: 24, arm: 21, torso: 50, hand: 12 } },
+    W: { key: "W", name: "Woman", color: "#FF9A3C", dir: -1, S: 1.30, shoulderRaise: 2,
+         len: { uL: 92, lL: 92, torso: 114, neck: 14, hx: 37, hy: 47, uA: 78, lA: 72 }, w: { leg: 19, arm: 16, torso: 32, hand: 10 } },
     C: { key: "C", name: "Stranger", color: "#FFC400", dir: -1, S: 1.0, shoulderRaise: 4,
          len: { uL: 94, lL: 94, torso: 112, neck: 12, hx: 44, hy: 46, uA: 76, lA: 70 }, w: { leg: 21, arm: 17, torso: 35, hand: 10.5 } },
   };
@@ -63,6 +67,10 @@
       return `M${q(-0.98, 0.12)} C${q(-1.06, -0.62)} ${q(-0.62, -1.12)} ${q(0.02, -1.08)} L${q(0.22, -1.34)} L${q(0.32, -1.04)} L${q(0.60, -1.22)} L${q(0.57, -0.95)} L${q(0.90, -0.98)} L${q(0.72, -0.76)} Q${q(0.45, -0.84)} ${q(0.22, -0.88)} L${q(0.08, -0.74)} L${q(-0.02, -0.90)} Q${q(-0.42, -0.84)} ${q(-0.64, -0.36)} Q${q(-0.76, -0.04)} ${q(-0.80, 0.22)} Z`;
     if (key === "B") // neat side part (+ bun drawn behind the head)
       return `M${q(-1.0, 0.32)} C${q(-1.1, -0.52)} ${q(-0.6, -1.1)} ${q(0.1, -1.04)} C${q(0.72, -1.0)} ${q(1.02, -0.62)} ${q(1.0, -0.40)} Q${q(0.62, -0.74)} ${q(0.12, -0.88)} Q${q(-0.32, -0.78)} ${q(-0.56, -0.34)} Q${q(-0.64, 0.0)} ${q(-0.72, 0.36)} Z`;
+    if (key === "M") // short, neat
+      return `M${q(-0.98, 0.05)} C${q(-1.04, -0.72)} ${q(-0.55, -1.10)} ${q(0.10, -1.06)} C${q(0.62, -1.02)} ${q(0.96, -0.72)} ${q(0.96, -0.40)} Q${q(0.62, -0.64)} ${q(0.20, -0.70)} Q${q(-0.30, -0.64)} ${q(-0.62, -0.28)} Q${q(-0.80, -0.04)} ${q(-0.84, 0.18)} Z`;
+    if (key === "W") // pulled back to a low bun (bun drawn behind the head)
+      return `M${q(-1.0, 0.45)} C${q(-1.08, -0.52)} ${q(-0.62, -1.10)} ${q(0.08, -1.05)} C${q(0.68, -1.0)} ${q(1.0, -0.66)} ${q(0.98, -0.42)} Q${q(0.55, -0.80)} ${q(0.05, -0.86)} Q${q(-0.40, -0.80)} ${q(-0.66, -0.30)} Q${q(-0.78, 0.10)} ${q(-0.80, 0.50)} Z`;
     return `M${q(-1.04, -0.22)} C${q(-1.04, -1.25)} ${q(1.04, -1.25)} ${q(1.04, -0.22)} Q${q(0, -0.40)} ${q(-1.04, -0.22)} Z`; // C: beanie
   }
   function poly(parent, color, w) {
@@ -73,29 +81,35 @@
     const D = DEFS[key], S = D.S * ((opts && opts.scale) || 1), L = D.len;
     const g = el("g", opts && opts.id ? { id: opts.id } : {}, parent);
     const P = {};
-    P.armF = poly(g, FAR, D.w.arm * S); P.handF = el("circle", { r: D.w.hand * S, fill: FAR }, g);
-    P.legF = poly(g, FAR, D.w.leg * S);
-    P.torso = el("line", { stroke: BODY, "stroke-width": D.w.torso * S, "stroke-linecap": "round" }, g);
-    P.leg = poly(g, BODY, D.w.leg * S);
+    const LINE = !!(opts && opts.line), LW = "#F4F5F7";
+    const pair = (a, b) => ({ setAttribute(k, v) { a.setAttribute(k, v); b.setAttribute(k, v); } });
+    const poly2 = (c, w) => LINE ? pair(poly(g, LW, w), poly(g, c === FAR ? "#0B0913" : BG, Math.max(2, w - 7))) : poly(g, c, w);
+    const hand2 = (c, r) => LINE ? pair(el("circle", { r, fill: LW }, g), el("circle", { r: Math.max(1, r - 3.5), fill: c === FAR ? "#0B0913" : BG }, g)) : el("circle", { r, fill: c }, g);
+    P.armF = poly2(FAR, D.w.arm * S); P.handF = hand2(FAR, D.w.hand * S);
+    P.legF = poly2(FAR, D.w.leg * S);
+    P.torso = LINE ? pair(el("line", { stroke: LW, "stroke-width": D.w.torso * S, "stroke-linecap": "round" }, g), el("line", { stroke: BG, "stroke-width": D.w.torso * S - 7, "stroke-linecap": "round" }, g))
+                   : el("line", { stroke: BODY, "stroke-width": D.w.torso * S, "stroke-linecap": "round" }, g);
+    P.leg = poly2(BODY, D.w.leg * S);
     P.head = el("g", {}, g);
     const hx = L.hx * S, hy = L.hy * S, u0 = Math.min(hx, hy), uid = "k" + (++UID);
-    const INK = "#1C1828";
-    if (key === "B") el("circle", { cx: -0.98 * hx, cy: -0.50 * hy, r: 0.30 * hx, fill: INK, stroke: D.color, "stroke-width": 2.2, "stroke-opacity": 0.85 }, P.head); // bun, behind the head
-    el("ellipse", { rx: hx, ry: hy, fill: "url(#headShade)" }, P.head);
+    const INK = LINE ? LW : "#1C1828", HAIRF = LINE ? BG : INK, HAIRS = LINE ? LW : D.color;
+    if (key === "B") el("circle", { cx: -0.98 * hx, cy: -0.50 * hy, r: 0.30 * hx, fill: HAIRF, stroke: HAIRS, "stroke-width": 2.2, "stroke-opacity": 0.85 }, P.head); // bun, behind the head
+    if (key === "W") el("circle", { cx: -0.95 * hx, cy: 0.36 * hy, r: 0.34 * hx, fill: HAIRF, stroke: HAIRS, "stroke-width": LINE ? 3.5 : 2.2 }, P.head); // low bun at the nape
+    el("ellipse", LINE ? { rx: hx, ry: hy, fill: BG, stroke: LW, "stroke-width": 4 } : { rx: hx, ry: hy, fill: "url(#headShade)" }, P.head);
     P.blush = [0, 1].map(() => el("ellipse", { fill: "#FF7AA8", opacity: 0 }, P.head));
     P.nose = el("path", { opacity: 0, fill: "none", stroke: "#B2B6C2", "stroke-width": 0.07 * u0, "stroke-linecap": "round" }, P.head);
     const mcp = el("clipPath", { id: uid + "m" }, P.head); P.mclip = el("path", {}, mcp);
-    P.mouth = el("path", { fill: INK, stroke: INK, "stroke-width": 0.075 * u0, "stroke-linejoin": "round", "stroke-linecap": "round" }, P.head);
-    P.tongue = el("ellipse", { fill: "#FF6F91", "clip-path": `url(#${uid}m)` }, P.head);
+    P.mouth = el("path", { fill: LINE ? BG : INK, stroke: INK, "stroke-width": 0.075 * u0, "stroke-linejoin": "round", "stroke-linecap": "round" }, P.head);
+    P.tongue = el("ellipse", { fill: "#FF6F91", display: LINE ? "none" : "inline", "clip-path": `url(#${uid}m)` }, P.head);
     P.eyes = [0, 1].map(i => {
       const eg = el("g", {}, P.head), cp = el("clipPath", { id: uid + "e" + i }, P.head), cpe = el("ellipse", {}, cp);
-      const iris = el("ellipse", { fill: INK }, eg), h1 = el("circle", { fill: "#fff" }, eg), h2 = el("circle", { fill: "#fff" }, eg);
-      const lid = el("polygon", { fill: "#F1F2F5", "clip-path": `url(#${uid}e${i})` }, eg);
+      const iris = el("ellipse", { fill: INK }, eg), h1 = el("circle", { fill: LINE ? BG : "#fff" }, eg), h2 = el("circle", { fill: LINE ? BG : "#fff", display: LINE ? "none" : "inline" }, eg);
+      const lid = el("polygon", { fill: LINE ? BG : "#F1F2F5", "clip-path": `url(#${uid}e${i})` }, eg);
       const lash = el("path", { fill: "none", stroke: INK, "stroke-width": 0.075 * u0, "stroke-linecap": "round", "clip-path": `url(#${uid}e${i})` }, eg);
       const arc = el("path", { fill: "none", stroke: INK, "stroke-width": 0.09 * u0, "stroke-linecap": "round" }, eg);
       return { cpe, iris, h1, h2, lid, lash, arc };
     });
-    P.hair = el("path", { d: hairPath(key, hx, hy), fill: INK, stroke: D.color, "stroke-width": 2.2, "stroke-opacity": 0.85, "stroke-linejoin": "round" }, P.head);
+    P.hair = el("path", { d: hairPath(key, hx, hy), fill: HAIRF, stroke: HAIRS, "stroke-width": LINE ? 3.5 : 2.2, "stroke-opacity": LINE ? 1 : 0.85, "stroke-linejoin": "round" }, P.head);
     P.brow = [0, 1].map(() => el("path", { fill: "none", stroke: INK, "stroke-width": 0.11 * u0, "stroke-linecap": "round" }, P.head));
 
     function setFace(e) {
@@ -138,7 +152,7 @@
       P.tongue.setAttribute("opacity", clamp((e.mo - 0.15) * 3).toFixed(2));
       P.nose.setAttribute("d", `M${(0.74 * hx).toFixed(2)},${(0.10 * hy).toFixed(2)} q${(0.09 * hx).toFixed(2)},${(0.10 * hy).toFixed(2)} ${(-0.02 * hx).toFixed(2)},${(0.16 * hy).toFixed(2)}`);
     }
-    P.arm = poly(g, BODY, D.w.arm * S); P.hand = el("circle", { r: D.w.hand * S, fill: BODY }, g);
+    P.arm = poly2(BODY, D.w.arm * S); P.hand = hand2(BODY, D.w.hand * S);
 
     const pts = a => a.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
     const limb = (p0, a1, l1, a2, l2, dir) => {
@@ -157,7 +171,7 @@
       const top = [hip[0] + Math.sin(lr) * L.torso * S * dir, hip[1] - Math.cos(lr) * L.torso * S];
       const hr = lean + tilt;
       const hc = [top[0] + Math.sin(hr * D2R) * (L.neck * S + L.hy * S * 0.92) * dir, top[1] - Math.cos(hr * D2R) * (L.neck * S + L.hy * S * 0.92)];
-      const sh = [top[0], top[1] + 10 * S - D.shoulderRaise * S];
+      const sh = [top[0], top[1] + 10 * S - (st.shoulderRaise != null ? st.shoulderRaise : D.shoulderRaise) * S]; // shoulderRaise: tension
       P.torso.setAttribute("x1", hip[0].toFixed(1)); P.torso.setAttribute("y1", hip[1].toFixed(1));
       P.torso.setAttribute("x2", top[0].toFixed(1)); P.torso.setAttribute("y2", top[1].toFixed(1));
       P.head.setAttribute("transform", `translate(${hc[0].toFixed(1)},${hc[1].toFixed(1)}) rotate(${(hr * dir).toFixed(1)}) scale(${dir},1)`);

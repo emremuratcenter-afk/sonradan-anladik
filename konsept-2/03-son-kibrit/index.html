@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:#05030B;overflow:hidden}svg{display:block}</style>
+</head>
+<body>
+<!-- Bölüm 03 "Son Kibrit" · 12 sn · sözsüz · siyah fon, beyaz çizgi, sıcak turuncu alev. Tamamen kodla (SVG + JS). -->
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs id="defs">
+  <radialGradient id="lightG" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#FFB35C" stop-opacity="0.55"/><stop offset="0.45" stop-color="#FF8A2B" stop-opacity="0.18"/><stop offset="1" stop-color="#FF8A2B" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="flameG" cx="0.5" cy="0.75" r="0.7">
+    <stop offset="0" stop-color="#FFF4C8"/><stop offset="0.45" stop-color="#FFC046"/><stop offset="1" stop-color="#FF6A14"/>
+  </radialGradient>
+  <radialGradient id="vig" cx="0.5" cy="0.5" r="0.8">
+    <stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.7"/>
+  </radialGradient>
+  <filter id="fglow" x="-200%" y="-200%" width="500%" height="500%">
+    <feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
+<rect width="1080" height="1920" fill="#05030B"/>
+<g id="cam">
+  <!-- ground: one white line, a few chalky tufts -->
+  <line x1="-2000" y1="1400" x2="3000" y2="1400" stroke="#F4F5F7" stroke-width="4"/>
+  <g stroke="#F4F5F7" stroke-width="3" stroke-linecap="round" opacity="0.7">
+    <path d="M120,1400 l8,-18 M132,1400 l2,-24 M144,1400 l-6,-16"/><path d="M880,1400 l6,-20 M892,1400 l-2,-26 M904,1400 l-8,-14"/>
+    <path d="M-220,1400 l6,-16 M-208,1400 l-4,-22"/><path d="M1180,1400 l6,-18 M1192,1400 l-2,-24"/>
+  </g>
+  <g id="wind" stroke="#F4F5F7" stroke-linecap="round" fill="none"></g>
+  <g id="womanLayer">
+    <g id="charW"></g>
+    <path id="coat" fill="#05030B" stroke="#F4F5F7" stroke-width="4" stroke-linejoin="round"/>
+    <path id="flap" fill="#05030B" stroke="#F4F5F7" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+  <!-- lantern on a rock -->
+  <g id="lantern">
+    <path id="rock" fill="#05030B" stroke="#F4F5F7" stroke-width="4" stroke-linejoin="round"/>
+    <g id="lamp" fill="#05030B" stroke="#F4F5F7" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="-36" y="-16" width="72" height="16" rx="3"/>
+      <rect x="-28" y="-108" width="56" height="92" rx="8" fill="none"/>
+      <line x1="0" y1="-108" x2="0" y2="-16" stroke-width="2.5" opacity="0.5"/>
+      <rect x="-10" y="-30" width="20" height="14" rx="2"/>
+      <line x1="0" y1="-30" x2="0" y2="-40" stroke-width="3"/>
+      <path d="M-30,-108 L-18,-128 L18,-128 L30,-108 Z"/>
+      <path d="M-14,-128 Q0,-168 14,-128" fill="none"/>
+      <g id="door"><rect x="0" y="-104" width="26" height="84" rx="4" fill="none" stroke-width="3"/></g>
+    </g>
+    <path id="lampFlame" fill="url(#flameG)" filter="url(#fglow)"/>
+  </g>
+  <g id="manLayer"><g id="charM"></g></g>
+  <!-- matchbox -->
+  <g id="box" stroke="#F4F5F7" stroke-width="3.5" stroke-linejoin="round" fill="#05030B">
+    <rect id="drawer" x="-34" y="-17" width="68" height="34" rx="2"/>
+    <line id="lastMatch" x1="-28" y1="0" x2="6" y2="0" stroke="#F4F5F7" stroke-width="4" stroke-linecap="round"/>
+    <circle id="lastHead" cx="10" cy="0" r="6" fill="#FF6A14" stroke="none"/>
+    <rect id="sleeve" x="-40" y="-22" width="80" height="44" rx="3"/>
+    <rect x="-40" y="-22" width="80" height="10" fill="#F4F5F7" opacity="0.35" stroke="none"/>
+  </g>
+  <!-- the match -->
+  <g id="match">
+    <line id="stick" stroke="#F4F5F7" stroke-width="4" stroke-linecap="round"/>
+    <circle id="mhead" r="5" fill="#FF6A14"/>
+    <path id="mflame" fill="url(#flameG)" filter="url(#fglow)"/>
+    <path id="smoke" fill="none" stroke="#9A9DA8" stroke-width="3" stroke-linecap="round"/>
+    <g id="spark" stroke="#FFD27A" stroke-width="3" stroke-linecap="round"></g>
+  </g>
+  <circle id="light1" r="260" fill="url(#lightG)"/>
+  <circle id="light2" r="620" fill="url(#lightG)"/>
+</g>
+<rect width="1080" height="1920" fill="url(#vig)"/>
+</svg>
+
+<script src="../karakter/karakter.js"></script>
+<script>
+const K = KARAKTER, el = K.el, $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = x => x * x * (3 - 2 * x), easeOut = x => 1 - (1 - x) * (1 - x);
+const lerp = (a, b, k) => a + (b - a) * k, D2R = Math.PI / 180, G = 1400;
+window.DURATION = 12;
+K.addFilters($("defs"));
+Object.assign(K.EXPR, {
+  hurried: { browY: -0.52, innerRaise: 0.30, curve: 0.05, wave: 0, browLen: 0.62, eyeR: 0.19, closed: 0, gx: 0.6, gy: 0.6, lid: 0.04, lidTilt: 0, mw: 0.14, mo: 0.14, mc: -0.25, mwave: 0, blush: 0 },
+  exhale:  { browY: -0.46, innerRaise: 0.55, curve: 0, wave: 0, browLen: 0.62, eyeR: 0.17, closed: 0, gx: 0.3, gy: 0.5, lid: 1.0, lidTilt: -0.2, mw: 0.09, mo: 0.32, mc: 0, mwave: 0, blush: 0 },
+  look:    { browY: -0.60, innerRaise: 0.15, curve: 0.2, wave: 0, browLen: 0.62, eyeR: 0.20, closed: 0, gx: -1, gy: -0.3, lid: 0, lidTilt: 0, mw: 0.10, mo: 0.06, mc: 0, mwave: 0, blush: 0 },
+  resolve: { browY: -0.46, innerRaise: -0.25, curve: 0, wave: 0, browLen: 0.64, eyeR: 0.17, closed: 0, gx: 0.7, gy: 0.6, lid: 0.2, lidTilt: 0.3, mw: 0.14, mo: 0, mc: 0.1, mwave: 0, blush: 0 },
+  smile:   { browY: -0.52, innerRaise: 0.10, curve: 0.25, wave: 0, browLen: 0.62, eyeR: 0.17, closed: 0, gx: -1, gy: -0.3, lid: 0.30, lidTilt: -0.3, mw: 0.26, mo: 0.08, mc: 0.9, mwave: 0, blush: 0.5 },
+  gentle:  { browY: -0.50, innerRaise: 0.20, curve: 0.2, wave: 0, browLen: 0.62, eyeR: 0.16, closed: 0, gx: 0.8, gy: 0.6, lid: 0.25, lidTilt: -0.2, mw: 0.18, mo: 0, mc: 0.5, mwave: 0, blush: 0.25 },
+});
+const M = K.make($("charM"), "M", { line: true }), W = K.make($("charW"), "W", { line: true });
+
+// ------------------------------------------------ poses (both face left: forward = toward the lantern)
+// [lean, tilt, a1U,a1L, a2U,a2L, l1U,l1L, l2U,l2L]
+const M_REACH = [30, 14,  45,  35,  50,  95,  80, 25,   4, -88];
+const M_STRIKE= [22, 18,  30, 118,  42, 122,  80, 25,   4, -88];
+const M_SLUMP = [26, 32,  26,  78,  22,  72,   2,-88,  -2, -90];
+const M_LOOKB = [10, -4,  26,  78,  22,  72,   2,-88,  -2, -90];
+const M_TAKE  = [16,  8,  30,  95,  26,  78,   2,-88,  -2, -90];
+const M_RELAX = [ 8, -2,  20,  40,  14,  30,  80, 25,   4, -88];
+const M_STAND = [ 6, -2,  62,  95, -70, -60,   8,  4,  -6,  -3];
+const W_TOUCH = [30, 10,  66,  78, 30,  60, 105, 15,  95,   5];
+const W_COAT  = [16,  6, 132, 150, 66,  80, 105, 15,  95,   5];
+const W_NOD   = [18, 18, 132, 150, 66,  80, 105, 15,  95,   5];
+const W_STAND = [ 4,  2,  80,  92, 10,  20,   8,  4,  -6,  -3];
+
+const KM = [[0, M_REACH], [1.15, M_REACH], [1.4, M_STRIKE], [2.45, M_STRIKE], [2.9, M_SLUMP], [3.85, M_SLUMP], [4.25, M_LOOKB], [5.9, M_LOOKB], [6.2, M_TAKE], [6.45, M_STRIKE],
+  [6.9, M_STRIKE], [7.9, M_REACH], [8.45, M_REACH], [8.9, M_RELAX], [9.6, M_RELAX], [10.2, M_STAND], [12, M_STAND]];
+const KW = [[0, W_TOUCH], [4.6, W_TOUCH], [5.3, W_COAT], [5.75, W_COAT], [5.92, W_NOD], [6.1, W_COAT], [9.6, W_COAT], [10.3, W_STAND], [12, W_STAND]];
+const EM = [[0, "hurried"], [0.85, "hurried"], [1.0, "exhale"], [1.2, "hurried"], [2.4, "hurried"], [2.8, "disappointed"], [3.85, "disappointed"], [4.15, "look"], [5.9, "look"], [6.2, "resolve"], [8.4, "resolve"], [8.9, "smile"], [12, "smile"]];
+const EW = [[0, "gentle"], [12, "gentle"]];
+function keyed(keys, t) {
+  if (t <= keys[0][0]) return keys[0][1].slice();
+  for (let i = 0; i < keys.length - 1; i++) { const [t0, p0] = keys[i], [t1, p1] = keys[i + 1]; if (t <= t1) { const k = ease((t - t0) / (t1 - t0)); return p0.map((v, j) => v + (p1[j] - v) * k); } }
+  return keys[keys.length - 1][1].slice();
+}
+function exprAt(keys, t) {
+  for (let i = 0; i < keys.length - 1; i++) { const [t0, n0] = keys[i], [t1, n1] = keys[i + 1]; if (t <= t1) return K.mixExpr(K.EXPR[n0], K.EXPR[n1], ease(clamp((t - t0) / (t1 - t0)))); }
+  return K.expr(keys[keys.length - 1][1]);
+}
+const HIP = { reach: G - 118, kneel: G - 112, squat: G - 150 };
+function stateM(t) {
+  const p = keyed(KM, t);
+  let hipY = t < 2.6 ? HIP.reach : t < 2.9 ? lerp(HIP.reach, HIP.kneel, ease((t - 2.6) / 0.3)) : t < 6.45 ? HIP.kneel : t < 6.9 ? lerp(HIP.kneel, HIP.reach, ease((t - 6.45) / 0.45)) : HIP.reach;
+  if (t >= 9.6) hipY = t < 10.2 ? lerp(HIP.reach, G - 228, ease((t - 9.6) / 0.6)) : null;
+  // tension: shoulders up while failing, released after the lantern lights
+  const sr = t < 8.4 ? 13 : lerp(13, 0, ease(clamp((t - 8.4) / 0.6)));
+  if (t < 2.4 && t > 1.2) p[2] += 4 * Math.sin(t * 40) * clamp((t - 1.2) * 4); // hurried hands
+  const ex = exprAt(EM, t);
+  if (t > 3.9 && t < 4.3) { ex.gx = -1; ex.gy = 0.4; }          // looks at the hand on his shoulder
+  if (t > 9.8) { ex.gx = -1; ex.gy = -0.2; }
+  let x = 560;
+  if (t > 7.6 && t < 9.2) x = 560 - 60 * ease(clamp((t - 7.6) / 0.75)) * (1 - ease(clamp((t - 8.7) / 0.5)));   // slowly in to the wick
+  if (t > 10.8) x = lerp(560, 500, ease(clamp((t - 10.8) / 1.0)));
+  return { x, pose: p, hipY, shoulderRaise: sr, ex, dir: -1 };
+}
+function stateW(t) {
+  const p = keyed(KW, t), ex = exprAt(EW, t);
+  if (t > 3.8 && t < 5.2) { ex.gx = 0.9; ex.gy = 0.7; }
+  let hipY = t < 9.6 ? HIP.squat : t < 10.3 ? lerp(HIP.squat, G - 240, ease((t - 9.6) / 0.7)) : null;
+  let x = 800;
+  if (t > 10.3) x = lerp(800, 690, ease(clamp((t - 10.3) / 1.5)));
+  return { x, pose: p, hipY, ex, dir: -1 };
+}
+const drawM = s => M.draw({ x: s.x, ground: G, pose: s.pose, expr: s.ex, dir: -1, hipY: s.hipY, shoulderRaise: s.shoulderRaise });
+const drawW = s => W.draw({ x: s.x, ground: G, pose: s.pose, expr: s.ex, dir: -1, hipY: s.hipY });
+
+// ------------------------------------------------ match & flame
+function flamePath(x, y, h, lean, w) {
+  const tx = x + lean * h, ty = y - h;
+  return `M${(x - w).toFixed(1)},${y.toFixed(1)} Q${(x - w * 0.95 + lean * h * 0.4).toFixed(1)},${(y - h * 0.55).toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)} Q${(x + w * 0.95 + lean * h * 0.4).toFixed(1)},${(y - h * 0.55).toFixed(1)} ${(x + w).toFixed(1)},${y.toFixed(1)} Q${x.toFixed(1)},${(y + w * 0.9).toFixed(1)} ${(x - w).toFixed(1)},${y.toFixed(1)} Z`;
+}
+// match states: [start, strike, out]  (match 1 is already burning at frame 0)
+const MATCHES = [{ s: -1, out: 0.92, gust: 0.45 }, { s: 1.45, out: 2.35, gust: 1.9 }, { s: 6.55, out: 99, gust: 99 }];
+function matchState(t) {
+  for (const m of MATCHES) {
+    if (t < m.s) continue;
+    if (t >= m.out + 0.7) continue;
+    const lit = t < m.out, since = t - m.s, g = clamp((t - m.gust) / (m.out - m.gust));
+    const grow = clamp(since / 0.18);
+    const calm = m.s > 6 ? 1 : 0;
+    const lean = calm ? 0.06 * Math.sin(t * 9) : -(0.25 + 1.1 * ease(g)) + 0.08 * Math.sin(t * 23);
+    const size = lit ? grow * (1 - 0.85 * ease(g)) * (1 + 0.08 * Math.sin(t * 31)) : 0;
+    return { lit, size, lean, since, smoke: lit ? 0 : clamp((t - m.out) / 0.7), m };
+  }
+  return null;
+}
+for (let i = 0; i < 8; i++) el("line", { opacity: 0 }, $("spark"));
+const WIND = []; for (let i = 0; i < 16; i++) WIND.push(el("path", { "stroke-width": 2.5, opacity: 0 }, $("wind")));
+function windStrength(t) { return t < 2.5 ? 0.6 + 0.4 * Math.max(0, Math.sin(t * 2.2)) : t < 3.8 ? 0.35 : 0.55; }
+
+(() => {
+  const tgt = drawM(stateM(4.1)).shoulder; let best = [1e9, 66, 78];
+  for (let a = 20; a <= 140; a += 2) for (let b = 20; b <= 160; b += 2) {
+    W_TOUCH[2] = a; W_TOUCH[3] = b; const h = drawW(stateW(4.1)).hand, dd = Math.hypot(h[0] - tgt[0] + 6, h[1] - tgt[1] + 4);
+    if (dd < best[0]) best = [dd, a, b];
+  }
+  W_TOUCH[2] = best[1]; W_TOUCH[3] = best[2];
+})();
+// ------------------------------------------------ layout from poses (lantern sits where the match reaches)
+let LX, WICK, ROCKH, CAMK;
+(() => {
+  const iM = drawM(stateM(0.5));
+  const tip = [iM.hand[0] - 34, iM.hand[1] - 6];
+  LX = tip[0] - 66; ROCKH = clamp(G - 40 - (tip[1] + 18), 0, 160); WICK = [LX, G - ROCKH - 40];
+  $("lantern").setAttribute("transform", "");
+  $("lamp").setAttribute("transform", `translate(${LX.toFixed(1)},${(G - ROCKH).toFixed(1)})`);
+  const r = ROCKH;
+  $("rock").setAttribute("d", `M${LX - 70},${G} Q${LX - 66},${G - r * 0.9} ${LX - 30},${G - r} L${LX + 34},${G - r} Q${LX + 70},${G - r * 0.85} ${LX + 74},${G} Z`);
+  const head = t => drawM(stateM(t)).head, shoulder = t => drawM(stateM(t)).shoulder, hands = t => drawM(stateM(t)).hand;
+  const f1 = head(1.08), b = hands(3.3), sh = shoulder(4.0), f2 = head(9.1), m3 = drawM(stateM(6.7)).hand;
+  CAMK = [
+    [0.00, WICK[0] + 10, WICK[1] - 40, 3.0], [0.96, WICK[0] + 6, WICK[1] - 40, 3.15],          // flame close-up
+    [0.98, f1[0], f1[1] + 20, 3.0], [1.18, f1[0], f1[1] + 20, 3.1],                           // eyes closed, exhale
+    [1.2, 470, 1190, 1.7], [2.55, 470, 1190, 1.78], [2.95, 480, 1200, 1.62],                  // second match, collapse
+    [2.97, b[0] + 70, b[1] - 50, 3.4], [3.78, b[0] + 70, b[1] - 50, 3.6],                                // one match left
+    [3.8, sh[0] + 15, sh[1] + 30, 3.4], [4.55, sh[0] + 15, sh[1] + 30, 3.2],                  // her hand on his shoulder
+    [4.57, 660, 1170, 1.95], [6.38, 650, 1170, 2.05],                                          // the two of them
+    [6.4, m3[0] + 30, m3[1] - 40, 2.3], [7.5, m3[0] + 20, m3[1] - 30, 2.4],                    // the last match, coat flapping behind
+    [7.52, WICK[0] + 40, WICK[1] - 60, 2.5], [8.75, WICK[0] + 40, WICK[1] - 60, 2.65],          // slowly to the wick
+    [8.77, f2[0] + 30, f2[1] + 40, 2.5], [9.58, f2[0] + 30, f2[1] + 40, 2.6],                  // shoulders release, he smiles
+    [9.6, 600, 1120, 1.2], [12.0, 560, 1000, 1.8]];                                            // stand, hand, first step
+})();
+function camAt(t) {
+  for (let i = 0; i < CAMK.length - 1; i++) { const a = CAMK[i], b = CAMK[i + 1]; if (t <= b[0]) { const k = ease(clamp((t - a[0]) / Math.max(1e-4, b[0] - a[0]))); return [lerp(a[1], b[1], k), lerp(a[2], b[2], k), lerp(a[3], b[3], k)]; } }
+  const l = CAMK[CAMK.length - 1]; return [l[1], l[2], l[3]];
+}
+
+// ------------------------------------------------ frame
+window.renderFrame = function (f) {
+  const t = f / 30;
+  const [cx, cy, z] = camAt(t);
+  $("cam").setAttribute("transform", `translate(540,960) scale(${z.toFixed(4)}) translate(${(-cx).toFixed(1)},${(-cy).toFixed(1)})`);
+
+  // woman appears (hand first, the camera is tight on his shoulder)
+  const wOn = t >= 3.8;
+  $("womanLayer").setAttribute("display", wOn ? "inline" : "none");
+  const sW = stateW(t), iW = drawW(sW);
+  const sM = stateM(t), iM = drawM(sM);
+
+  // coat: body + the flap she lifts against the wind
+  const d = -1, sh = iW.shoulder, hip = iW.hip, hem = [(hip[0] + iW.foot[0]) / 2, (hip[1] + iW.foot[1]) / 2 + 30];
+  const P = (p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`;
+  $("coat").setAttribute("d", `M${P([sh[0] - d * 6, sh[1] - 18])} L${P([sh[0] + d * 26, sh[1] + 10])} L${P([hip[0] + d * 46, hip[1]])} L${P([hem[0] + d * 56, hem[1] + 10])} L${P([hem[0] - d * 44, hem[1] + 6])} L${P([hip[0] - d * 40, hip[1] - 10])} L${P([sh[0] - d * 26, sh[1] + 6])} Z`);
+  const fu = ease(clamp((t - 4.9) / 0.55)) * (t < 9.7 ? 1 : 1 - ease(clamp((t - 9.7) / 0.4)));
+  if (fu > 0.01) {
+    const h = iW.hand, flut = [10 * Math.sin(t * 13) + 6 * Math.sin(t * 29), 8 * Math.sin(t * 17)];
+    const hh = [lerp(sh[0], h[0], fu), lerp(sh[1], h[1], fu)], drop = 250 * fu;
+    const c1 = [hh[0] + 8 + flut[0], hh[1] + drop + flut[1]], mid = [(c1[0] + sh[0]) / 2 + 20, hip[1] + 30 * fu];
+    $("flap").setAttribute("d", `M${P(sh)} L${P(hh)} C${P([hh[0] - 14 + flut[0] * 0.6, hh[1] + drop * 0.4])} ${P([hh[0] + 18 - flut[0] * 0.5, hh[1] + drop * 0.75])} ${P(c1)} Q${P([c1[0] + 40, c1[1] - 30 + flut[1]])} ${P(mid)} L${P([hip[0] + d * 40, hip[1]])} Z`);
+    $("flap").setAttribute("opacity", 1);
+  } else $("flap").setAttribute("opacity", 0);
+
+  // wind streaks from the right; once the coat is up they stop at the coat
+  const ws = windStrength(t), stopX = fu > 0.5 ? iW.hand[0] + 60 : -400;
+  WIND.forEach((w, i) => {
+    const sp = 900 + 260 * (i % 5), y = 980 + (i * 37) % 380, len = 70 + (i * 23) % 90;
+    const x = 1250 - ((t * sp + i * 173) % 1100);
+    const x0 = Math.max(x, stopX), x1 = Math.max(x + len, stopX);
+    w.setAttribute("d", `M${x0.toFixed(1)},${y} q${((x1 - x0) / 2).toFixed(1)},-6 ${(x1 - x0).toFixed(1)},0`);
+    w.setAttribute("opacity", ((x1 - x0) > 4 ? 0.45 * ws : 0).toFixed(2));
+  });
+
+  // the match in his near hand
+  const ms = matchState(t), hd = iM.hand;
+  const base = [hd[0] - 6, hd[1] - 4], tip = [hd[0] - 34, hd[1] - 10];
+  $("match").setAttribute("display", ms && t < 8.6 ? "inline" : "none");
+  $("stick").setAttribute("x1", base[0].toFixed(1)); $("stick").setAttribute("y1", base[1].toFixed(1));
+  $("stick").setAttribute("x2", tip[0].toFixed(1)); $("stick").setAttribute("y2", tip[1].toFixed(1));
+  $("mhead").setAttribute("cx", tip[0].toFixed(1)); $("mhead").setAttribute("cy", tip[1].toFixed(1));
+  $("mhead").setAttribute("fill", ms && ms.lit ? "#FF6A14" : "#3A3440");
+  const fh = ms ? 46 * ms.size : 0;
+  $("mflame").setAttribute("d", fh > 1 ? flamePath(tip[0], tip[1] + 4, fh, ms.lean, fh * 0.34) : "");
+  if (ms && ms.smoke > 0 && ms.smoke < 1) {
+    const s = ms.smoke, y0 = tip[1] - 8;
+    $("smoke").setAttribute("d", `M${tip[0]},${y0} q12,-20 0,-40 q-12,-20 6,-${(40 + 40 * s).toFixed(0)}`);
+    $("smoke").setAttribute("opacity", (0.8 * (1 - s)).toFixed(2));
+    $("smoke").setAttribute("transform", `translate(${(-20 * s).toFixed(1)},${(-30 * s).toFixed(1)})`);
+  } else $("smoke").setAttribute("opacity", 0);
+  [...$("spark").children].forEach((l, i) => {
+    const st = ms ? ms.since : 9, u = st / 0.18, a = i / 8 * Math.PI * 2;
+    if (ms && ms.m.s > 0 && u >= 0 && u <= 1) {
+      l.setAttribute("x1", (tip[0] + Math.cos(a) * 8).toFixed(1)); l.setAttribute("y1", (tip[1] + Math.sin(a) * 8).toFixed(1));
+      l.setAttribute("x2", (tip[0] + Math.cos(a) * (14 + 26 * u)).toFixed(1)); l.setAttribute("y2", (tip[1] + Math.sin(a) * (14 + 26 * u)).toFixed(1));
+      l.setAttribute("opacity", (1 - u).toFixed(2));
+    } else l.setAttribute("opacity", 0);
+  });
+
+  // lantern: lights at 8.45, door closes at 8.8, then he lifts it
+  const lit = t >= 8.45, lu = clamp((t - 8.45) / 0.4);
+  let lampPos = [LX, G - ROCKH];
+  if (t >= 9.9) { const h = iM.hand; lampPos = [lerp(LX, h[0] - 10, ease(clamp((t - 9.9) / 0.35))), lerp(G - ROCKH, h[1] + 150, ease(clamp((t - 9.9) / 0.35)))]; }
+  $("lamp").setAttribute("transform", `translate(${lampPos[0].toFixed(1)},${lampPos[1].toFixed(1)})`);
+  $("door").setAttribute("transform", `translate(28,0) scale(${(t < 8.8 ? 1 : lerp(1, -1, ease(clamp((t - 8.8) / 0.2)))).toFixed(2)},1) translate(-28,0)`);
+  const lf = lit ? 30 * easeOut(lu) * (1 + 0.06 * Math.sin(t * 17)) : 0;
+  $("lampFlame").setAttribute("d", lf > 1 ? flamePath(lampPos[0], lampPos[1] - 40, lf, 0.04 * Math.sin(t * 7), lf * 0.36) : "");
+
+  // warm light: the match, then the lantern
+  const mLight = ms && ms.lit ? clamp(ms.size) : 0;
+  $("light1").setAttribute("cx", tip[0].toFixed(1)); $("light1").setAttribute("cy", tip[1].toFixed(1));
+  $("light1").setAttribute("opacity", (0.95 * mLight).toFixed(2));
+  $("light2").setAttribute("cx", lampPos[0].toFixed(1)); $("light2").setAttribute("cy", (lampPos[1] - 60).toFixed(1));
+  $("light2").setAttribute("opacity", (lit ? easeOut(lu) : 0).toFixed(2));
+
+  // matchbox: in his far hand while kneeling, the drawer slides open on one match
+  const boxOn = t >= 2.8 && t < 6.3;
+  $("box").setAttribute("display", boxOn ? "inline" : "none");
+  const bh = iM.hand, open = ease(clamp((t - 3.15) / 0.35));
+  $("box").setAttribute("transform", `translate(${(bh[0] + 95).toFixed(1)},${(bh[1] - 40).toFixed(1)}) scale(1.5)`);
+  $("drawer").setAttribute("x", (-34 - 60 * open).toFixed(1));
+  $("lastMatch").setAttribute("transform", `translate(${(-60 * open).toFixed(1)},0)`); $("lastHead").setAttribute("transform", `translate(${(-60 * open).toFixed(1)},0)`);
+  $("lastMatch").setAttribute("opacity", t < 6.15 ? 1 : 0); $("lastHead").setAttribute("opacity", t < 6.15 ? 1 : 0);
+};
+window.renderFrame(0);
+window.ready = true;
+</script>
+</body>
+</html>
