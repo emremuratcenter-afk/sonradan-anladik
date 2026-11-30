@@ -152,7 +152,7 @@
       const dir = st.dir || D.dir, ground = st.ground, p = st.pose, e = st.expr || EXPR.eager;
       const [lean, tilt, a1U, a1L, a2U, a2L, l1U, l1L, l2U, l2L] = p;
       const drop = (u, l) => Math.cos(u * D2R) * L.uL * S + Math.cos(l * D2R) * L.lL * S;
-      const hipY = ground - (st.lift || 0) - Math.max(drop(l1U, l1L), drop(l2U, l2L));
+      const hipY = st.hipY != null ? st.hipY - (st.lift || 0) : ground - (st.lift || 0) - Math.max(drop(l1U, l1L), drop(l2U, l2L)); // hipY: sitting
       const hip = [st.x, hipY], lr = lean * D2R;
       const top = [hip[0] + Math.sin(lr) * L.torso * S * dir, hip[1] - Math.cos(lr) * L.torso * S];
       const hr = lean + tilt;
