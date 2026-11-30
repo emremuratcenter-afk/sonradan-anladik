@@ -5,7 +5,8 @@
 <style>html,body{margin:0;background:#05030B;overflow:hidden}svg{display:block}</style>
 </head>
 <body>
-<!-- Bölüm 03 "Son Kibrit" · 12 sn · sözsüz · siyah fon, beyaz çizgi, sıcak turuncu alev. Tamamen kodla (SVG + JS). -->
+<!-- Bölüm 03 "Son Kibrit" · 12 sn · sözsüz · serinin sabit neon stili: siyah dünya, parlayan beyaz figürler, zemin yansıması,
+     adam camgöbeği / kadın pembe; alev ve fener tek sıcak renk. Tamamen kodla (SVG + JS). -->
 <svg id="s" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
 <defs id="defs">
   <radialGradient id="lightG" cx="0.5" cy="0.5" r="0.5">
@@ -17,28 +18,36 @@
   <radialGradient id="vig" cx="0.5" cy="0.5" r="0.8">
     <stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.7"/>
   </radialGradient>
+  <linearGradient id="wallG" gradientUnits="userSpaceOnUse" x1="0" y1="1400" x2="0" y2="2600">
+    <stop offset="0" stop-color="#17161F"/><stop offset="1" stop-color="#040208"/>
+  </linearGradient>
+  <linearGradient id="reflFadeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <mask id="reflMask" maskUnits="userSpaceOnUse" x="-3000" y="1400" width="8000" height="320"><rect x="-3000" y="1400" width="8000" height="320" fill="url(#reflFadeG)"/></mask>
+  <filter id="lineGlow" x="-5%" y="-900%" width="110%" height="1900%">
+    <feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="propGlow" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="5" result="b"/><feComponentTransfer in="b" result="b2"><feFuncA type="linear" slope="0.6"/></feComponentTransfer><feMerge><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
   <filter id="fglow" x="-200%" y="-200%" width="500%" height="500%">
     <feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
   </filter>
 </defs>
 <rect width="1080" height="1920" fill="#05030B"/>
 <g id="cam">
-  <!-- ground: one white line, a few chalky tufts -->
-  <line x1="-2000" y1="1400" x2="3000" y2="1400" stroke="#F4F5F7" stroke-width="4"/>
-  <g stroke="#F4F5F7" stroke-width="3" stroke-linecap="round" opacity="0.7">
-    <path d="M120,1400 l8,-18 M132,1400 l2,-24 M144,1400 l-6,-16"/><path d="M880,1400 l6,-20 M892,1400 l-2,-26 M904,1400 l-8,-14"/>
-    <path d="M-220,1400 l6,-16 M-208,1400 l-4,-22"/><path d="M1180,1400 l6,-18 M1192,1400 l-2,-24"/>
-  </g>
+  <rect x="-3000" y="1400" width="8000" height="1600" fill="url(#wallG)"/>
+  <rect x="-3000" y="1398" width="8000" height="3" fill="#DDE4FF" opacity="0.8" filter="url(#lineGlow)"/>
+  <g mask="url(#reflMask)"><g opacity="0.22" transform="translate(0,2800) scale(1,-1)"><use href="#charW"/><use href="#charM"/></g></g>
   <g id="wind" stroke="#F4F5F7" stroke-linecap="round" fill="none"></g>
   <g id="womanLayer">
-    <g id="charW"></g>
-    <path id="coat" fill="#05030B" stroke="#F4F5F7" stroke-width="4" stroke-linejoin="round"/>
-    <path id="flap" fill="#05030B" stroke="#F4F5F7" stroke-width="4" stroke-linejoin="round"/>
+    <g filter="url(#glowW)"><g id="charW"></g></g>
+    <path id="coat" fill="#E6E9EF" stroke="#F82890" stroke-width="3.5" stroke-linejoin="round" filter="url(#propGlow)"/>
+    <path id="flap" fill="#E6E9EF" stroke="#F82890" stroke-width="3.5" stroke-linejoin="round" filter="url(#propGlow)"/>
   </g>
   <!-- lantern on a rock -->
   <g id="lantern">
-    <path id="rock" fill="#05030B" stroke="#F4F5F7" stroke-width="4" stroke-linejoin="round"/>
-    <g id="lamp" fill="#05030B" stroke="#F4F5F7" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path id="rock" fill="#15141E" stroke="#3A3848" stroke-width="3" stroke-linejoin="round"/>
+    <g id="lamp" fill="#0C0B14" stroke="#F4F5F7" stroke-width="4" filter="url(#propGlow)" stroke-linejoin="round" stroke-linecap="round">
       <rect x="-36" y="-16" width="72" height="16" rx="3"/>
       <rect x="-28" y="-108" width="56" height="92" rx="8" fill="none"/>
       <line x1="0" y1="-108" x2="0" y2="-16" stroke-width="2.5" opacity="0.5"/>
@@ -50,7 +59,7 @@
     </g>
     <path id="lampFlame" fill="url(#flameG)" filter="url(#fglow)"/>
   </g>
-  <g id="manLayer"><g id="charM"></g></g>
+  <g id="manLayer"><g filter="url(#glowM)"><g id="charM"></g></g></g>
   <!-- matchbox -->
   <g id="box" stroke="#F4F5F7" stroke-width="3.5" stroke-linejoin="round" fill="#05030B">
     <rect id="drawer" x="-34" y="-17" width="68" height="34" rx="2"/>
@@ -88,7 +97,7 @@ Object.assign(K.EXPR, {
   smile:   { browY: -0.52, innerRaise: 0.10, curve: 0.25, wave: 0, browLen: 0.62, eyeR: 0.17, closed: 0, gx: -1, gy: -0.3, lid: 0.30, lidTilt: -0.3, mw: 0.26, mo: 0.08, mc: 0.9, mwave: 0, blush: 0.5 },
   gentle:  { browY: -0.50, innerRaise: 0.20, curve: 0.2, wave: 0, browLen: 0.62, eyeR: 0.16, closed: 0, gx: 0.8, gy: 0.6, lid: 0.25, lidTilt: -0.2, mw: 0.18, mo: 0, mc: 0.5, mwave: 0, blush: 0.25 },
 });
-const M = K.make($("charM"), "M", { line: true }), W = K.make($("charW"), "W", { line: true });
+const M = K.make($("charM"), "M"), W = K.make($("charW"), "W");
 
 // ------------------------------------------------ poses (both face left: forward = toward the lantern)
 // [lean, tilt, a1U,a1L, a2U,a2L, l1U,l1L, l2U,l2L]
