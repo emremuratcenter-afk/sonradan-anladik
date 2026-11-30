@@ -35,8 +35,25 @@
 </defs>
 <rect width="1080" height="1920" fill="#05030B"/>
 <g id="cam">
-  <rect x="-3000" y="1400" width="8000" height="1600" fill="url(#wallG)"/>
-  <rect x="-3000" y="1398" width="8000" height="3" fill="#DDE4FF" opacity="0.8" filter="url(#lineGlow)"/>
+  <rect x="120" y="1400" width="6000" height="1600" fill="url(#wallG)"/>
+  <rect x="120" y="1398" width="6000" height="3" fill="#DDE4FF" opacity="0.8" filter="url(#lineGlow)"/>
+  <g id="farSide" opacity="0">
+    <rect x="-3000" y="1400" width="2300" height="1600" fill="url(#wallG)"/>
+    <rect x="-3000" y="1398" width="2300" height="3" fill="#DDE4FF" opacity="0.8" filter="url(#lineGlow)"/>
+    <!-- home -->
+    <g transform="translate(150,0)">
+    <g id="house" fill="#0C0B14" stroke="#F4F5F7" stroke-width="5" stroke-linejoin="round" filter="url(#propGlow)">
+      <rect x="-1130" y="1180" width="260" height="220"/>
+      <path d="M-1160,1186 L-1000,1050 L-840,1186 Z"/>
+      <rect x="-930" y="1070" width="34" height="66"/>
+      <rect x="-1095" y="1290" width="62" height="110" rx="4"/>
+    </g>
+    <rect id="winGlow" x="-1060" y="1110" width="200" height="200" fill="url(#lightG)" opacity="0"/>
+    <rect id="win" x="-1000" y="1220" width="80" height="64" fill="#FFC46B" stroke="#F4F5F7" stroke-width="5" opacity="0.08"/>
+    <g id="kid" fill="#2A1A10" opacity="0"><circle cx="-958" cy="1252" r="10"/><rect x="-966" y="1262" width="16" height="22" rx="6"/><line id="kidArm" x1="-952" y1="1266" x2="-936" y2="1244" stroke="#2A1A10" stroke-width="6" stroke-linecap="round"/></g>
+    </g>
+  </g>
+  <g id="bridge" opacity="0"></g>
   <g mask="url(#reflMask)"><g opacity="0.22" transform="translate(0,2800) scale(1,-1)"><use href="#charW"/><use href="#charM"/></g></g>
   <g id="wind" stroke="#F4F5F7" stroke-linecap="round" fill="none"></g>
   <g id="womanLayer">
@@ -78,6 +95,7 @@
   </g>
   <circle id="light1" r="260" fill="url(#lightG)"/>
   <circle id="light2" r="620" fill="url(#lightG)"/>
+  <circle id="light3" r="300" fill="url(#lightG)" opacity="0"/>
 </g>
 <rect width="1080" height="1920" fill="url(#vig)"/>
 </svg>
@@ -87,7 +105,7 @@
 const K = KARAKTER, el = K.el, $ = id => document.getElementById(id);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = x => x * x * (3 - 2 * x), easeOut = x => 1 - (1 - x) * (1 - x);
 const lerp = (a, b, k) => a + (b - a) * k, D2R = Math.PI / 180, G = 1400;
-window.DURATION = 12;
+window.DURATION = 14;
 K.addFilters($("defs"));
 Object.assign(K.EXPR, {
   hurried: { browY: -0.52, innerRaise: 0.30, curve: 0.05, wave: 0, browLen: 0.62, eyeR: 0.19, closed: 0, gx: 0.6, gy: 0.6, lid: 0.04, lidTilt: 0, mw: 0.14, mo: 0.14, mc: -0.25, mwave: 0, blush: 0 },
@@ -108,16 +126,17 @@ const M_LOOKB = [10, -4,  26,  78,  22,  72,   2,-88,  -2, -90];
 const M_TAKE  = [16,  8,  30,  95,  26,  78,   2,-88,  -2, -90];
 const M_RELAX = [ 8, -2,  20,  40,  14,  30,  80, 25,   4, -88];
 const M_STAND = [ 6, -2,  62,  95, -70, -60,   8,  4,  -6,  -3];
+const M_RAISE = [ 2, -8, 138, 150, -70, -60,   8,  4,  -6,  -3];
 const W_TOUCH = [30, 10,  66,  78, 30,  60, 105, 15,  95,   5];
 const W_COAT  = [16,  6, 132, 150, 66,  80, 105, 15,  95,   5];
 const W_NOD   = [18, 18, 132, 150, 66,  80, 105, 15,  95,   5];
 const W_STAND = [ 4,  2,  80,  92, 10,  20,   8,  4,  -6,  -3];
 
 const KM = [[0, M_REACH], [1.15, M_REACH], [1.4, M_STRIKE], [2.45, M_STRIKE], [2.9, M_SLUMP], [3.85, M_SLUMP], [4.25, M_LOOKB], [5.9, M_LOOKB], [6.2, M_TAKE], [6.45, M_STRIKE],
-  [6.9, M_STRIKE], [7.9, M_REACH], [8.45, M_REACH], [8.9, M_RELAX], [9.6, M_RELAX], [10.2, M_STAND], [12, M_STAND]];
+  [6.9, M_STRIKE], [7.9, M_REACH], [8.45, M_REACH], [8.9, M_RELAX], [9.6, M_RELAX], [10.2, M_STAND], [10.35, M_STAND], [10.8, M_RAISE], [14, M_RAISE]];
 const KW = [[0, W_TOUCH], [4.6, W_TOUCH], [5.3, W_COAT], [5.75, W_COAT], [5.92, W_NOD], [6.1, W_COAT], [9.6, W_COAT], [10.3, W_STAND], [12, W_STAND]];
-const EM = [[0, "hurried"], [0.85, "hurried"], [1.0, "exhale"], [1.2, "hurried"], [2.4, "hurried"], [2.8, "disappointed"], [3.85, "disappointed"], [4.15, "look"], [5.9, "look"], [6.2, "resolve"], [8.4, "resolve"], [8.9, "smile"], [12, "smile"]];
-const EW = [[0, "gentle"], [12, "gentle"]];
+const EM = [[0, "hurried"], [0.85, "hurried"], [1.0, "exhale"], [1.2, "hurried"], [2.4, "hurried"], [2.8, "disappointed"], [3.85, "disappointed"], [4.15, "look"], [5.9, "look"], [6.2, "resolve"], [8.4, "resolve"], [8.9, "smile"], [10.6, "smile"], [10.95, "surprised"], [11.9, "smile"], [14, "smile"]];
+const EW = [[0, "gentle"], [11.0, "gentle"], [11.4, "surprised"], [12.0, "smile"], [14, "smile"]];
 function keyed(keys, t) {
   if (t <= keys[0][0]) return keys[0][1].slice();
   for (let i = 0; i < keys.length - 1; i++) { const [t0, p0] = keys[i], [t1, p1] = keys[i + 1]; if (t <= t1) { const k = ease((t - t0) / (t1 - t0)); return p0.map((v, j) => v + (p1[j] - v) * k); } }
@@ -126,6 +145,10 @@ function keyed(keys, t) {
 function exprAt(keys, t) {
   for (let i = 0; i < keys.length - 1; i++) { const [t0, n0] = keys[i], [t1, n1] = keys[i + 1]; if (t <= t1) return K.mixExpr(K.EXPR[n0], K.EXPR[n1], ease(clamp((t - t0) / (t1 - t0)))); }
   return K.expr(keys[keys.length - 1][1]);
+}
+function walk(p, u, steps, amp) {
+  const ph = ease(u) * steps * Math.PI, A = amp * Math.sin(Math.PI * Math.min(1, u * 1.4));
+  p[6] = A * Math.sin(ph); p[7] = p[6] - 0.8 * A * Math.max(0, Math.cos(ph)); p[8] = -A * Math.sin(ph); p[9] = -A * Math.sin(ph) - 0.8 * A * Math.max(0, -Math.cos(ph));
 }
 const HIP = { reach: G - 118, kneel: G - 112, squat: G - 150 };
 function stateM(t) {
@@ -138,9 +161,10 @@ function stateM(t) {
   const ex = exprAt(EM, t);
   if (t > 3.9 && t < 4.3) { ex.gx = -1; ex.gy = 0.4; }          // looks at the hand on his shoulder
   if (t > 9.8) { ex.gx = -1; ex.gy = -0.2; }
+  if (t > 10.9) { ex.gx = 1; ex.gy = -0.1; }                    // looks across, at the house
   let x = 560;
   if (t > 7.6 && t < 9.2) x = 560 - 60 * ease(clamp((t - 7.6) / 0.75)) * (1 - ease(clamp((t - 8.7) / 0.5)));   // slowly in to the wick
-  if (t > 10.8) x = lerp(560, 500, ease(clamp((t - 10.8) / 1.0)));
+  if (t > 11.9) { const u = clamp((t - 11.9) / 2.0); x = lerp(560, -60, ease(u)); walk(p, u, 6, 22); }
   return { x, pose: p, hipY, shoulderRaise: sr, ex, dir: -1 };
 }
 function stateW(t) {
@@ -148,11 +172,14 @@ function stateW(t) {
   if (t > 3.8 && t < 5.2) { ex.gx = 0.9; ex.gy = 0.7; }
   let hipY = t < 9.6 ? HIP.squat : t < 10.3 ? lerp(HIP.squat, G - 240, ease((t - 9.6) / 0.7)) : null;
   let x = 800;
-  if (t > 10.3) x = lerp(800, 690, ease(clamp((t - 10.3) / 1.5)));
+  if (t > 10.3) x = lerp(800, 690, ease(clamp((t - 10.3) / 1.4)));
+  if (t > 11.0) { ex.gx = 1; ex.gy = 0; }
+  if (t > 11.95) { const u = clamp((t - 11.95) / 2.0); x = lerp(690, 80, ease(u)); walk(p, u, 6, 18); }
   return { x, pose: p, hipY, ex, dir: -1 };
 }
-const drawM = s => M.draw({ x: s.x, ground: G, pose: s.pose, expr: s.ex, dir: -1, hipY: s.hipY, shoulderRaise: s.shoulderRaise });
-const drawW = s => W.draw({ x: s.x, ground: G, pose: s.pose, expr: s.ex, dir: -1, hipY: s.hipY });
+const gAt = x => (x < 120 && x > -700) ? 1400 + 46 * Math.sin(Math.PI * (120 - x) / 820) : G;
+const drawM = s => M.draw({ x: s.x, ground: gAt(s.x), pose: s.pose, expr: s.ex, dir: -1, hipY: s.hipY, shoulderRaise: s.shoulderRaise });
+const drawW = s => W.draw({ x: s.x, ground: gAt(s.x), pose: s.pose, expr: s.ex, dir: -1, hipY: s.hipY });
 
 // ------------------------------------------------ match & flame
 function flamePath(x, y, h, lean, w) {
@@ -208,13 +235,24 @@ let LX, WICK, ROCKH, CAMK;
     [6.4, m3[0] + 30, m3[1] - 40, 2.3], [7.5, m3[0] + 20, m3[1] - 30, 2.4],                    // the last match, coat flapping behind
     [7.52, WICK[0] + 40, WICK[1] - 60, 2.5], [8.75, WICK[0] + 40, WICK[1] - 60, 2.65],          // slowly to the wick
     [8.77, f2[0] + 30, f2[1] + 40, 2.5], [9.58, f2[0] + 30, f2[1] + 40, 2.6],                  // shoulders release, he smiles
-    [9.6, 600, 1120, 1.2], [12.0, 560, 1000, 1.8]];                                            // stand, hand, first step
+    [9.6, 600, 1120, 1.2], [10.75, 560, 1040, 1.45], [12.4, -380, 1060, 0.78], [14.0, -360, 1050, 0.8]];                                            // stand, hand, first step
 })();
 function camAt(t) {
   for (let i = 0; i < CAMK.length - 1; i++) { const a = CAMK[i], b = CAMK[i + 1]; if (t <= b[0]) { const k = ease(clamp((t - a[0]) / Math.max(1e-4, b[0] - a[0]))); return [lerp(a[1], b[1], k), lerp(a[2], b[2], k), lerp(a[3], b[3], k)]; } }
   const l = CAMK[CAMK.length - 1]; return [l[1], l[2], l[3]];
 }
 
+const BR = { x0: 120, x1: -700, sag: 46, n: 24 };
+const deckY = u => 1400 + BR.sag * Math.sin(Math.PI * u);
+const PLANKS = [];
+for (let i = 0; i < BR.n; i++) {
+  const u = (i + 0.5) / BR.n, x = lerp(BR.x0, BR.x1, u), y = deckY(u);
+  PLANKS.push(el("rect", { x: (x - 15).toFixed(1), y: (y - 4).toFixed(1), width: 26, height: 12, rx: 3, fill: "#E6E9EF", stroke: "#FFB35C", "stroke-width": 2, opacity: 0 }, $("bridge")));
+}
+const rope = dy => { let d = ""; for (let i = 0; i <= 30; i++) { const u = i / 30; d += (i ? " L" : "M") + lerp(BR.x0, BR.x1, u).toFixed(1) + "," + (deckY(u) - dy).toFixed(1); } return d; };
+const ROPES = [el("path", { d: rope(74), fill: "none", stroke: "#F4F5F7", "stroke-width": 3, opacity: 0 }, $("bridge")), el("path", { d: rope(0), fill: "none", stroke: "#F4F5F7", "stroke-width": 2, opacity: 0 }, $("bridge"))];
+for (const x of [BR.x0, BR.x1]) ROPES.push(el("line", { x1: x, y1: 1400, x2: x, y2: 1310, stroke: "#F4F5F7", "stroke-width": 6, "stroke-linecap": "round", opacity: 0 }, $("bridge")));
+$("bridge").setAttribute("filter", "url(#propGlow)");
 // ------------------------------------------------ frame
 window.renderFrame = function (f) {
   const t = f / 30;
@@ -290,6 +328,17 @@ window.renderFrame = function (f) {
   $("light1").setAttribute("opacity", (0.95 * mLight).toFixed(2));
   $("light2").setAttribute("cx", lampPos[0].toFixed(1)); $("light2").setAttribute("cy", (lampPos[1] - 60).toFixed(1));
   $("light2").setAttribute("opacity", (lit ? easeOut(lu) : 0).toFixed(2));
+  $("light2").setAttribute("r", (620 + 480 * ease(clamp((t - 10.6) / 1.2))).toFixed(0));
+  // the lantern's light reaches across: bridge, far side, home
+  $("bridge").setAttribute("opacity", 1); $("farSide").setAttribute("opacity", ease(clamp((t - 11.2) / 0.6)).toFixed(2));
+  PLANKS.forEach((r, i) => r.setAttribute("opacity", ease(clamp((t - 10.85 - i * 0.035) / 0.25)).toFixed(2)));
+  ROPES.forEach(r => r.setAttribute("opacity", ease(clamp((t - 10.9) / 0.8)).toFixed(2)));
+  const wl = ease(clamp((t - 11.85) / 0.35));
+  $("win").setAttribute("opacity", (0.08 + 0.92 * wl).toFixed(2)); $("winGlow").setAttribute("opacity", wl.toFixed(2));
+  $("light3").setAttribute("cx", -810); $("light3").setAttribute("cy", 1250); $("light3").setAttribute("opacity", (0.9 * wl).toFixed(2));
+  $("kid").setAttribute("opacity", ease(clamp((t - 12.0) / 0.3)).toFixed(2));
+  const wave = Math.sin((t - 12.0) * 9) * 0.5 + 0.5;
+  $("kidArm").setAttribute("x2", (-944 + 8 * wave).toFixed(1)); $("kidArm").setAttribute("y2", (1242 - 6 * wave).toFixed(1));
 
   // matchbox: in his far hand while kneeling, the drawer slides open on one match
   const boxOn = t >= 2.8 && t < 6.3;
