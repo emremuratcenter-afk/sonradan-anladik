@@ -45,17 +45,26 @@
   //  curve: arch (+) / dip (-)   wave: wobble (worry)   eyeR: eye size   closed: 0 dot .. 1 happy arc (^ ^)
   //  gx, gy: default gaze (-1..1)
   const EXPR = {
-    eager:        { browY: -0.52, innerRaise: 0.00, curve: 0.30, wave: 0.00, browLen: 0.62, eyeR: 0.175, closed: 0, gx: 0.55, gy: -0.40 },
-    worried:      { browY: -0.48, innerRaise: 0.60, curve: 0.00, wave: 0.14, browLen: 0.62, eyeR: 0.130, closed: 0, gx: 0.10, gy: 0.30 },
-    disappointed: { browY: -0.40, innerRaise: 0.80, curve: -0.10, wave: 0.00, browLen: 0.62, eyeR: 0.150, closed: 0, gx: 0.15, gy: 1.00 },
-    determined:   { browY: -0.44, innerRaise: -0.28, curve: 0.00, wave: 0.00, browLen: 0.66, eyeR: 0.150, closed: 0, gx: 1.00, gy: 0.00 },
-    joy:          { browY: -0.74, innerRaise: 0.00, curve: 0.12, wave: 0.00, browLen: 0.62, eyeR: 0.185, closed: 1, gx: 0, gy: 0 },
-    surprised:    { browY: -0.72, innerRaise: 0.10, curve: 0.45, wave: 0.00, browLen: 0.62, eyeR: 0.215, closed: 0, gx: 0.40, gy: 0.00 },
+    eager:        { browY: -0.56, innerRaise: 0.00, curve: 0.35, wave: 0.00, browLen: 0.62, eyeR: 0.21, closed: 0, gx: 0.55, gy: -0.35, lid: 0.04, lidTilt: 0.0, mw: 0.30, mo: 0.42, mc: 0.75, mwave: 0, blush: 0.55 },
+    worried:      { browY: -0.50, innerRaise: 0.60, curve: 0.00, wave: 0.10, browLen: 0.62, eyeR: 0.18, closed: 0, gx: 0.10, gy: 0.30, lid: 0.18, lidTilt: -0.45, mw: 0.20, mo: 0.06, mc: -0.30, mwave: 0.6, blush: 0.0 },
+    disappointed: { browY: -0.42, innerRaise: 0.80, curve: -0.10, wave: 0.00, browLen: 0.62, eyeR: 0.18, closed: 0, gx: 0.15, gy: 1.00, lid: 0.46, lidTilt: -0.55, mw: 0.22, mo: 0.00, mc: -0.75, mwave: 0, blush: 0.0 },
+    determined:   { browY: -0.46, innerRaise: -0.45, curve: 0.00, wave: 0.00, browLen: 0.66, eyeR: 0.18, closed: 0, gx: 1.00, gy: 0.00, lid: 0.36, lidTilt: 0.60, mw: 0.20, mo: 0.00, mc: 0.10, mwave: 0, blush: 0.0 },
+    joy:          { browY: -0.66, innerRaise: 0.00, curve: 0.25, wave: 0.00, browLen: 0.62, eyeR: 0.20, closed: 1, gx: 0, gy: 0, lid: 0, lidTilt: 0, mw: 0.40, mo: 0.75, mc: 1.00, mwave: 0, blush: 0.9 },
+    surprised:    { browY: -0.74, innerRaise: 0.10, curve: 0.40, wave: 0.00, browLen: 0.62, eyeR: 0.24, closed: 0, gx: 0.40, gy: 0.00, lid: 0.00, lidTilt: 0, mw: 0.13, mo: 0.62, mc: 0.00, mwave: 0, blush: 0.2 },
   };
   const expr = name => Object.assign({}, EXPR[name]);
   const mixExpr = (a, b, k) => { const o = {}; for (const key in a) o[key] = a[key] + (b[key] - a[key]) * k; return o; };
 
   // ------------------------------------------------------------------ build
+  let UID = 0;
+  function hairPath(key, hx, hy) {
+    const q = (x, y) => `${(x * hx).toFixed(1)},${(y * hy).toFixed(1)}`;
+    if (key === "A") // messy spikes: always in a hurry
+      return `M${q(-0.98, 0.12)} C${q(-1.06, -0.62)} ${q(-0.62, -1.12)} ${q(0.02, -1.08)} L${q(0.22, -1.34)} L${q(0.32, -1.04)} L${q(0.60, -1.22)} L${q(0.57, -0.95)} L${q(0.90, -0.98)} L${q(0.72, -0.76)} Q${q(0.45, -0.84)} ${q(0.22, -0.88)} L${q(0.08, -0.74)} L${q(-0.02, -0.90)} Q${q(-0.42, -0.84)} ${q(-0.64, -0.36)} Q${q(-0.76, -0.04)} ${q(-0.80, 0.22)} Z`;
+    if (key === "B") // neat side part (+ bun drawn behind the head)
+      return `M${q(-1.0, 0.32)} C${q(-1.1, -0.52)} ${q(-0.6, -1.1)} ${q(0.1, -1.04)} C${q(0.72, -1.0)} ${q(1.02, -0.62)} ${q(1.0, -0.40)} Q${q(0.62, -0.74)} ${q(0.12, -0.88)} Q${q(-0.32, -0.78)} ${q(-0.56, -0.34)} Q${q(-0.64, 0.0)} ${q(-0.72, 0.36)} Z`;
+    return `M${q(-1.04, -0.22)} C${q(-1.04, -1.25)} ${q(1.04, -1.25)} ${q(1.04, -0.22)} Q${q(0, -0.40)} ${q(-1.04, -0.22)} Z`; // C: beanie
+  }
   function poly(parent, color, w) {
     return el("polyline", { fill: "none", stroke: color, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" }, parent);
   }
@@ -69,41 +78,67 @@
     P.torso = el("line", { stroke: BODY, "stroke-width": D.w.torso * S, "stroke-linecap": "round" }, g);
     P.leg = poly(g, BODY, D.w.leg * S);
     P.head = el("g", {}, g);
-    const hx = L.hx * S, hy = L.hy * S;
-    el("ellipse", { rx: hx, ry: hy, fill: BODY }, P.head);
-    P.face = el("g", { fill: BG, stroke: BG, "stroke-linecap": "round" }, P.head);
-    P.eye = [0, 1].map(() => el("ellipse", { stroke: "none" }, P.face));
-    P.arc = [0, 1].map(() => el("path", { fill: "none", "stroke-width": 0.075 * Math.min(hx, hy) * 2, "stroke-linejoin": "round" }, P.face));
-    P.brow = [0, 1].map(() => el("path", { fill: "none", "stroke-width": 0.075 * Math.min(hx, hy) * 2 }, P.face));
-    P.arm = poly(g, BODY, D.w.arm * S); P.hand = el("circle", { r: D.w.hand * S, fill: BODY }, g);
+    const hx = L.hx * S, hy = L.hy * S, u0 = Math.min(hx, hy), uid = "k" + (++UID);
+    const INK = "#1C1828";
+    if (key === "B") el("circle", { cx: -0.98 * hx, cy: -0.50 * hy, r: 0.30 * hx, fill: INK, stroke: D.color, "stroke-width": 2.2, "stroke-opacity": 0.85 }, P.head); // bun, behind the head
+    el("ellipse", { rx: hx, ry: hy, fill: "url(#headShade)" }, P.head);
+    P.blush = [0, 1].map(() => el("ellipse", { fill: "#FF7AA8", opacity: 0 }, P.head));
+    P.nose = el("path", { opacity: 0, fill: "none", stroke: "#B2B6C2", "stroke-width": 0.07 * u0, "stroke-linecap": "round" }, P.head);
+    const mcp = el("clipPath", { id: uid + "m" }, P.head); P.mclip = el("path", {}, mcp);
+    P.mouth = el("path", { fill: INK, stroke: INK, "stroke-width": 0.075 * u0, "stroke-linejoin": "round", "stroke-linecap": "round" }, P.head);
+    P.tongue = el("ellipse", { fill: "#FF6F91", "clip-path": `url(#${uid}m)` }, P.head);
+    P.eyes = [0, 1].map(i => {
+      const eg = el("g", {}, P.head), cp = el("clipPath", { id: uid + "e" + i }, P.head), cpe = el("ellipse", {}, cp);
+      const iris = el("ellipse", { fill: INK }, eg), h1 = el("circle", { fill: "#fff" }, eg), h2 = el("circle", { fill: "#fff" }, eg);
+      const lid = el("polygon", { fill: "#F1F2F5", "clip-path": `url(#${uid}e${i})` }, eg);
+      const lash = el("path", { fill: "none", stroke: INK, "stroke-width": 0.075 * u0, "stroke-linecap": "round", "clip-path": `url(#${uid}e${i})` }, eg);
+      const arc = el("path", { fill: "none", stroke: INK, "stroke-width": 0.09 * u0, "stroke-linecap": "round" }, eg);
+      return { cpe, iris, h1, h2, lid, lash, arc };
+    });
+    P.hair = el("path", { d: hairPath(key, hx, hy), fill: INK, stroke: D.color, "stroke-width": 2.2, "stroke-opacity": 0.85, "stroke-linejoin": "round" }, P.head);
+    P.brow = [0, 1].map(() => el("path", { fill: "none", stroke: INK, "stroke-width": 0.11 * u0, "stroke-linecap": "round" }, P.head));
 
     function setFace(e) {
-      const u = Math.min(hx, hy);
-      const ey = 0.00 * hy, exs = [0.06 * hx, 0.54 * hx];
-      const travel = 0.11 * u;
+      const u = u0, travel = 0.10 * u, exs = [0.02 * hx, 0.52 * hx], ey = -0.04 * hy;
       for (let i = 0; i < 2; i++) {
-        const cx = exs[i] + e.gx * travel, cy = ey + e.gy * travel;
-        const r = e.eyeR * u * 2 * 0.5;
-        P.eye[i].setAttribute("cx", cx.toFixed(2)); P.eye[i].setAttribute("cy", cy.toFixed(2));
-        P.eye[i].setAttribute("rx", (r * (1 - 0.15 * Math.max(0, -e.innerRaise))).toFixed(2));
-        P.eye[i].setAttribute("ry", (r * (1 - 0.25 * Math.max(0, -e.innerRaise))).toFixed(2));
-        P.eye[i].setAttribute("opacity", (1 - clamp(e.closed * 1.6, 0, 1)).toFixed(2));
-        const ar = r * 1.55;
-        P.arc[i].setAttribute("d", `M${(cx - ar).toFixed(2)},${(cy + ar * 0.55).toFixed(2)} Q${cx.toFixed(2)},${(cy - ar * 1.25).toFixed(2)} ${(cx + ar).toFixed(2)},${(cy + ar * 0.55).toFixed(2)}`);
-        P.arc[i].setAttribute("opacity", clamp(e.closed * 1.6 - 0.2, 0, 1).toFixed(2));
+        const E = P.eyes[i], sx = i === 1 ? 0.82 : 1, inner = i === 0 ? 1 : -1;
+        const cx = exs[i] + e.gx * travel, cy = ey + e.gy * travel * 0.8;
+        const rxB = e.eyeR * u * 0.82 * sx, ryB = e.eyeR * u * 1.12, open = 1 - clamp(e.closed);
+        E.iris.setAttribute("cx", cx.toFixed(2)); E.iris.setAttribute("cy", cy.toFixed(2));
+        E.iris.setAttribute("rx", rxB.toFixed(2)); E.iris.setAttribute("ry", (ryB * Math.max(0.02, 1 - 0.95 * clamp(e.closed * 1.4))).toFixed(2));
+        E.h1.setAttribute("cx", (cx + 0.28 * rxB).toFixed(2)); E.h1.setAttribute("cy", (cy - 0.38 * ryB).toFixed(2)); E.h1.setAttribute("r", (0.34 * rxB * open).toFixed(2));
+        E.h2.setAttribute("cx", (cx - 0.24 * rxB).toFixed(2)); E.h2.setAttribute("cy", (cy + 0.32 * ryB).toFixed(2)); E.h2.setAttribute("r", (0.15 * rxB * open).toFixed(2));
+        E.cpe.setAttribute("cx", cx.toFixed(2)); E.cpe.setAttribute("cy", cy.toFixed(2)); E.cpe.setAttribute("rx", (rxB * 1.25).toFixed(2)); E.cpe.setAttribute("ry", (ryB * 1.25).toFixed(2));
+        const lidY = cy - ryB + 2 * ryB * e.lid, xIn = cx + inner * 1.6 * rxB, xOut = cx - inner * 1.6 * rxB;
+        const yIn = lidY + e.lidTilt * 0.55 * ryB, yOut = lidY - e.lidTilt * 0.55 * ryB, top = cy - 3 * ryB;
+        E.lid.setAttribute("points", `${xOut.toFixed(2)},${yOut.toFixed(2)} ${xIn.toFixed(2)},${yIn.toFixed(2)} ${xIn.toFixed(2)},${top.toFixed(2)} ${xOut.toFixed(2)},${top.toFixed(2)}`);
+        E.lid.setAttribute("opacity", open.toFixed(2));
+        E.lash.setAttribute("d", `M${xOut.toFixed(2)},${yOut.toFixed(2)} L${xIn.toFixed(2)},${yIn.toFixed(2)}`);
+        E.lash.setAttribute("opacity", (clamp(e.lid * 6) * open).toFixed(2));
+        E.arc.setAttribute("d", `M${(cx - 1.1 * rxB).toFixed(2)},${(cy + 0.25 * ryB).toFixed(2)} Q${cx.toFixed(2)},${(cy - 0.95 * ryB).toFixed(2)} ${(cx + 1.1 * rxB).toFixed(2)},${(cy + 0.25 * ryB).toFixed(2)}`);
+        E.arc.setAttribute("opacity", clamp(e.closed * 1.6 - 0.3).toFixed(2));
         // brow: inner end faces the other eye
-        const bl = e.browLen * 0.62 * hx, by = e.browY * hy;
-        const inner = i === 0 ? cx - e.gx * travel + bl / 2 : cx - e.gx * travel - bl / 2;
-        const outer = i === 0 ? cx - e.gx * travel - bl / 2 : cx - e.gx * travel + bl / 2;
-        const yOut = by, yIn = by - e.innerRaise * 0.34 * hy;
-        const midx = (inner + outer) / 2, midy = (yIn + yOut) / 2 - e.curve * 0.30 * hy;
-        const w = e.wave * 0.30 * hy;
-        const d = e.wave > 0.02
-          ? `M${inner.toFixed(2)},${yIn.toFixed(2)} C${(inner + (outer - inner) * 0.33).toFixed(2)},${(yIn - w).toFixed(2)} ${(inner + (outer - inner) * 0.66).toFixed(2)},${(midy + w).toFixed(2)} ${outer.toFixed(2)},${yOut.toFixed(2)}`
-          : `M${inner.toFixed(2)},${yIn.toFixed(2)} Q${midx.toFixed(2)},${midy.toFixed(2)} ${outer.toFixed(2)},${yOut.toFixed(2)}`;
-        P.brow[i].setAttribute("d", d);
+        const bl = e.browLen * 0.62 * hx, by = e.browY * hy, bx = exs[i] + e.gx * travel * 0.3;
+        const bIn = bx + inner * bl / 2, bOut = bx - inner * bl / 2, yBo = by, yBi = by - e.innerRaise * 0.34 * hy;
+        const midx = (bIn + bOut) / 2, midy = (yBi + yBo) / 2 - e.curve * 0.30 * hy, w = e.wave * 0.30 * hy;
+        P.brow[i].setAttribute("d", e.wave > 0.02
+          ? `M${bIn.toFixed(2)},${yBi.toFixed(2)} C${(bIn + (bOut - bIn) * 0.33).toFixed(2)},${(yBi - w).toFixed(2)} ${(bIn + (bOut - bIn) * 0.66).toFixed(2)},${(midy + w).toFixed(2)} ${bOut.toFixed(2)},${yBo.toFixed(2)}`
+          : `M${bIn.toFixed(2)},${yBi.toFixed(2)} Q${midx.toFixed(2)},${midy.toFixed(2)} ${bOut.toFixed(2)},${yBo.toFixed(2)}`);
+        P.blush[i].setAttribute("cx", (exs[i] + 0.04 * hx).toFixed(2)); P.blush[i].setAttribute("cy", (0.30 * hy).toFixed(2));
+        P.blush[i].setAttribute("rx", (0.16 * hx * sx).toFixed(2)); P.blush[i].setAttribute("ry", (0.07 * hy).toFixed(2));
+        P.blush[i].setAttribute("opacity", (0.42 * e.blush).toFixed(2));
       }
+      // mouth: corners rise with a smile, lower lip drops with openness, tongue shows when open
+      const mx = 0.34 * hx, my = 0.46 * hy, w = Math.max(0.04, e.mw) * hx;
+      const cy2 = my - e.mc * 0.10 * hy, upY = my + e.mc * 0.03 * hy, lowY = my + e.mo * 0.34 * hy + Math.max(0, e.mc) * 0.08 * hy, wv = e.mwave * 0.06 * hy;
+      const d = `M${(mx - w).toFixed(2)},${cy2.toFixed(2)} C${(mx - w / 3).toFixed(2)},${(upY - wv).toFixed(2)} ${(mx + w / 3).toFixed(2)},${(upY + wv).toFixed(2)} ${(mx + w).toFixed(2)},${cy2.toFixed(2)} Q${mx.toFixed(2)},${lowY.toFixed(2)} ${(mx - w).toFixed(2)},${cy2.toFixed(2)} Z`;
+      P.mouth.setAttribute("d", d); P.mclip.setAttribute("d", d);
+      P.tongue.setAttribute("cx", (mx + 0.08 * w).toFixed(2)); P.tongue.setAttribute("cy", (my + e.mo * 0.24 * hy).toFixed(2));
+      P.tongue.setAttribute("rx", (w * 0.55).toFixed(2)); P.tongue.setAttribute("ry", Math.max(0.01, e.mo * 0.14 * hy).toFixed(2));
+      P.tongue.setAttribute("opacity", clamp((e.mo - 0.15) * 3).toFixed(2));
+      P.nose.setAttribute("d", `M${(0.74 * hx).toFixed(2)},${(0.10 * hy).toFixed(2)} q${(0.09 * hx).toFixed(2)},${(0.10 * hy).toFixed(2)} ${(-0.02 * hx).toFixed(2)},${(0.16 * hy).toFixed(2)}`);
     }
+    P.arm = poly(g, BODY, D.w.arm * S); P.hand = el("circle", { r: D.w.hand * S, fill: BODY }, g);
 
     const pts = a => a.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
     const limb = (p0, a1, l1, a2, l2, dir) => {
@@ -141,6 +176,8 @@
 
   // ------------------------------------------------------------------ filters (colored halo per character)
   function addFilters(defs) {
+    const hs = el("radialGradient", { id: "headShade", cx: "0.38", cy: "0.30", r: "0.78" }, defs);
+    el("stop", { offset: "0", "stop-color": "#FFFFFF" }, hs); el("stop", { offset: "0.65", "stop-color": "#F0F2F5" }, hs); el("stop", { offset: "1", "stop-color": "#D5D9E1" }, hs);
     for (const k of Object.keys(DEFS)) {
       const f = el("filter", { id: "glow" + k, x: "-60%", y: "-25%", width: "220%", height: "150%" }, defs);
       el("feGaussianBlur", { in: "SourceAlpha", stdDeviation: 16, result: "a" }, f);
