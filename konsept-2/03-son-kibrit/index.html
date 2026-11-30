@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
 <style>html,body{margin:0;background:#05030B;overflow:hidden}svg{display:block}</style>
 </head>
 <body>
@@ -98,6 +99,8 @@
   <circle id="light3" r="300" fill="url(#lightG)" opacity="0"/>
 </g>
 <rect width="1080" height="1920" fill="url(#vig)"/>
+<!-- text cards (ig-reel: hook at frame 1, one ask at the end; safe zone y 230-1440, right 230 px clear) -->
+<g id="txt" font-family="'Fira Sans', sans-serif" font-weight="600" font-size="50" letter-spacing="6" text-anchor="middle" filter="url(#propGlow)"></g>
 </svg>
 
 <script src="../karakter/karakter.js"></script>
@@ -349,8 +352,29 @@ window.renderFrame = function (f) {
   $("lastMatch").setAttribute("transform", `translate(${(-60 * open).toFixed(1)},0)`); $("lastHead").setAttribute("transform", `translate(${(-60 * open).toFixed(1)},0)`);
   $("lastMatch").setAttribute("opacity", t < 6.15 ? 1 : 0); $("lastHead").setAttribute("opacity", t < 6.15 ? 1 : 0);
 };
-window.renderFrame(0);
-window.ready = true;
+const CARDS = [
+  { t0: 0.15, t1: 2.3, lines: ["NOBODY TELLS YOU", "THE WIND NEVER STOPS."], fill: "#D9DCE4" },
+  { t0: 3.0, t1: 3.8, lines: ["*ONE LEFT.*"], fill: "#F4F5F7" },
+  { t0: 12.3, t1: 14.1, lines: ["WHO HELD THE ~COAT~", "FOR YOU?"], fill: "#F4F5F7" },
+];
+const TX = 470, TY = 330, TLH = 70;
+const tnodes = CARDS.map(c => c.lines.map((line, i) => {
+  const e = el("text", { x: TX, y: TY + i * TLH, fill: c.fill, opacity: 0 }, $("txt"));
+  line.split(/([*~][^*~]+[*~])/).forEach(seg => { if (!seg) return;
+    const hot = seg[0] === "*" ? "#FFB35C" : seg[0] === "~" ? "#F82890" : null;
+    const ts = el("tspan", hot ? { fill: hot } : {}, e); ts.textContent = hot ? seg.slice(1, -1) : seg; });
+  return e;
+}));
+const _rf = window.renderFrame;
+window.renderFrame = function (f) {
+  _rf(f); const t = f / 30;
+  CARDS.forEach((c, ci) => c.lines.forEach((_, i) => {
+    const u = clamp((t - c.t0 - 0.1 * i) / 0.35), v = clamp((c.t1 - t) / 0.3);
+    tnodes[ci][i].setAttribute("opacity", (ease(u) * ease(v)).toFixed(3));
+    tnodes[ci][i].setAttribute("transform", `translate(0,${(14 * (1 - easeOut(u))).toFixed(1)})`);
+  }));
+};
+Promise.all([document.fonts.load('600 50px "Fira Sans"'), document.fonts.ready]).then(() => { window.renderFrame(0); window.ready = true; });
 </script>
 </body>
 </html>
