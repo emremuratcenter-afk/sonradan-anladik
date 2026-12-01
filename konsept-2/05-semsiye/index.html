@@ -14,21 +14,31 @@
   <linearGradient id="wallG" gradientUnits="userSpaceOnUse" x1="0" y1="1400" x2="0" y2="2600"><stop offset="0" stop-color="#17161F"/><stop offset="1" stop-color="#040208"/></linearGradient>
   <linearGradient id="reflFadeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
   <mask id="reflMask" maskUnits="userSpaceOnUse" x="-3000" y="1400" width="8000" height="320"><rect x="-3000" y="1400" width="8000" height="320" fill="url(#reflFadeG)"/></mask>
+  <linearGradient id="skyG" gradientUnits="userSpaceOnUse" x1="0" y1="-200" x2="0" y2="1400"><stop offset="0" stop-color="#04030A"/><stop offset="0.75" stop-color="#0B0B1C"/><stop offset="1" stop-color="#151632"/></linearGradient>
+  <linearGradient id="asphaltG" gradientUnits="userSpaceOnUse" x1="0" y1="1400" x2="0" y2="2300"><stop offset="0" stop-color="#121320"/><stop offset="1" stop-color="#040309"/></linearGradient>
+  <linearGradient id="coneG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3FF" stop-opacity="0.28"/><stop offset="1" stop-color="#CFE3FF" stop-opacity="0"/></linearGradient>
+  <radialGradient id="lampHalo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#E6F0FF" stop-opacity="0.8"/><stop offset="1" stop-color="#CFE3FF" stop-opacity="0"/></radialGradient>
+  <linearGradient id="streakG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3FF" stop-opacity="0.6"/><stop offset="1" stop-color="#CFE3FF" stop-opacity="0"/></linearGradient>
   <radialGradient id="vig" cx="0.5" cy="0.5" r="0.8"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.65"/></radialGradient>
   <filter id="lineGlow" x="-5%" y="-900%" width="110%" height="1900%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   <filter id="propGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="6" result="b"/><feComponentTransfer in="b" result="b2"><feFuncA type="linear" slope="0.7"/></feComponentTransfer><feMerge><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
 <rect width="1080" height="1920" fill="#05030B"/>
 <g id="cam">
+  <rect x="-3000" y="-1000" width="8000" height="2400" fill="url(#skyG)"/>
   <g id="stars" fill="#fff"></g>
-  <rect x="-3000" y="1400" width="8000" height="1600" fill="url(#wallG)"/>
+  <g id="city"></g>
+  <g id="lamps"></g>
+  <rect x="-3000" y="1400" width="8000" height="1600" fill="url(#asphaltG)"/>
+  <g id="puddle"><ellipse id="pud" rx="170" ry="16" fill="#1B2236" opacity="0"/></g>
+  <g id="streaks" opacity="0.35"></g>
   <rect x="-3000" y="1398" width="8000" height="3" fill="#DDE4FF" opacity="0.8" filter="url(#lineGlow)"/>
   <g mask="url(#reflMask)"><g opacity="0.22" transform="translate(0,2800) scale(1,-1)"><use href="#charA"/><use href="#charB"/><use href="#umb"/></g></g>
   <g id="rain" stroke="#DCE6FF" stroke-width="2.5" stroke-linecap="round"></g>
   <g id="splash" stroke="#DCE6FF" stroke-width="2" stroke-linecap="round" fill="none"></g>
   <polyline id="bolt" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" filter="url(#propGlow)" opacity="0"/>
-  <g filter="url(#glowB)"><g id="charB"></g></g>
-  <g filter="url(#glowA)"><g id="charA"></g></g>
+  <g filter="url(#glowS)"><g id="charB"></g></g>
+  <g filter="url(#glowH)"><g id="charA"></g></g>
   <g id="umb" filter="url(#propGlow)">
     <line id="shaft" stroke="#F4F5F7" stroke-width="6" stroke-linecap="round"/>
     <path id="hook" fill="none" stroke="#F4F5F7" stroke-width="6" stroke-linecap="round"/>
@@ -61,8 +71,29 @@ window.DURATION = 24.5;
 K.addFilters($("defs"));
 K.EXPR.smile = { browY: -0.52, innerRaise: 0.10, curve: 0.25, wave: 0, browLen: 0.62, eyeR: 0.18, closed: 0, gx: 1, gy: -0.2, lid: 0.25, lidTilt: -0.3, mw: 0.26, mo: 0.10, mc: 0.9, mwave: 0, blush: 0.6 };
 K.EXPR.scared = { browY: -0.56, innerRaise: 0.75, curve: 0, wave: 0.12, browLen: 0.62, eyeR: 0.16, closed: 0, gx: 0.2, gy: 0.4, lid: 0.05, lidTilt: -0.3, mw: 0.16, mo: 0.18, mc: -0.5, mwave: 0.5, blush: 0 };
-const A = K.make($("charA"), "A"), B = K.make($("charB"), "B");   // A: him (cyan), B: her (pink)
+const A = K.make($("charA"), "H"), B = K.make($("charB"), "S");   // H: him (cyan, taller), S: her (pink)
 
+// city: two skyline layers with lit windows, street lamps with light cones and wet reflections
+let cs = 5; const r2 = () => (cs = (cs * 48271) % 2147483647) / 2147483647;
+for (const [col, ymin, ymax, op] of [["#0D0C1C", 760, 1000, 0.18], ["#08070F", 880, 1140, 0.3]]) {
+  for (let x = -500; x < 1700;) {
+    const w = 90 + r2() * 140, h = ymin + r2() * (ymax - ymin), b = el("g", {}, $("city"));
+    el("rect", { x: x.toFixed(0), y: h.toFixed(0), width: w.toFixed(0), height: (1400 - h).toFixed(0), fill: col }, b);
+    for (let wy = h + 24; wy < 1370; wy += 34) for (let wx = x + 14; wx < x + w - 16; wx += 26)
+      if (r2() < 0.33) el("rect", { x: wx.toFixed(0), y: wy.toFixed(0), width: 10, height: 14, fill: r2() < 0.75 ? "#FFC46B" : "#9FE8FF", opacity: (op * (0.5 + r2())).toFixed(2) }, b);
+    x += w + 8;
+  }
+}
+for (const lx of [150, 960]) {
+  const g = el("g", {}, $("lamps"));
+  el("polygon", { points: `${lx - 16},${820} ${lx + 16},${820} ${lx + 170},1400 ${lx - 170},1400`, fill: "url(#coneG)" }, g);
+  el("line", { x1: lx, y1: 1400, x2: lx, y2: 800, stroke: "#2A2A3C", "stroke-width": 10 }, g);
+  el("path", { d: `M${lx},800 q0,-36 34,-36 l18,0`, fill: "none", stroke: "#2A2A3C", "stroke-width": 8 }, g);
+  el("circle", { cx: lx + 40, cy: 774, r: 80, fill: "url(#lampHalo)" }, g);
+  el("rect", { x: lx + 28, y: 766, width: 26, height: 12, rx: 4, fill: "#F4F8FF" }, g);
+  el("rect", { x: lx - 30, y: 1404, width: 60, height: 260, fill: "url(#streakG)" }, $("streaks"));
+}
+const RINGS = []; for (let i = 0; i < 5; i++) RINGS.push(el("ellipse", { fill: "none", stroke: "#CFE3FF", "stroke-width": 2, opacity: 0 }, $("puddle")));
 // stars + rain
 let sd = 11; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
 for (let i = 0; i < 80; i++) el("circle", { cx: (-200 + rnd() * 1500).toFixed(0), cy: (100 + rnd() * 1100).toFixed(0), r: (1 + rnd() * 2.2).toFixed(1), opacity: 0 }, $("stars"));
@@ -196,6 +227,11 @@ window.renderFrame = function (f) {
     s.setAttribute("opacity", covered || rainOn < 0.02 ? 0 : (0.5 * (1 - ph) * rainOn).toFixed(2));
   });
 
+  const pg = act2 ? clamp((t - 8.8) / 3) : clamp(t / 3);
+  $("pud").setAttribute("cx", cloudX.toFixed(1)); $("pud").setAttribute("cy", G + 6); $("pud").setAttribute("rx", (60 + 160 * pg).toFixed(1)); $("pud").setAttribute("opacity", (0.7 * pg * (t > 19.6 ? 1 - clamp((t - 19.6) / 2) : 1)).toFixed(2));
+  RINGS.forEach((r, i) => { const ph = (t * 1.4 + i * 0.21) % 1, x = cloudX + ((i * 0.37) % 1 - 0.5) * 220 * pg;
+    r.setAttribute("cx", x.toFixed(1)); r.setAttribute("cy", G + 6); r.setAttribute("rx", (6 + 34 * ph).toFixed(1)); r.setAttribute("ry", (2 + 5 * ph).toFixed(1));
+    r.setAttribute("opacity", (rainOn > 0.05 ? 0.55 * (1 - ph) * pg : 0).toFixed(2)); });
   // lightning in the "fear" storm
   let fl = 0;
   for (const tl of [9.5, 11.5]) {

@@ -39,6 +39,10 @@
          len: { uL: 86, lL: 86, torso: 110, neck: 12, hx: 44, hy: 47, uA: 72, lA: 68 }, w: { leg: 24, arm: 21, torso: 50, hand: 12 } },
     W: { key: "W", name: "Woman", color: "#F82890", dir: -1, S: 1.30, shoulderRaise: 2,
          len: { uL: 92, lL: 92, torso: 114, neck: 14, hx: 37, hy: 47, uA: 78, lA: 72 }, w: { leg: 19, arm: 16, torso: 32, hand: 10 } },
+    H: { key: "H", name: "He", color: "#10E8F8", dir: 1, S: 1.36, shoulderRaise: 0, rich: { type: "jacket", sh: 30, hip: 22 },
+         len: { uL: 92, lL: 90, torso: 118, neck: 14, hx: 44, hy: 49, uA: 76, lA: 70 }, w: { leg: 24, arm: 19, torso: 52, hand: 12 } },
+    S: { key: "S", name: "She", color: "#F82890", dir: -1, S: 1.30, shoulderRaise: 2, rich: { type: "coat", sh: 21, hip: 22, hem: 46 },
+         len: { uL: 88, lL: 86, torso: 108, neck: 16, hx: 39, hy: 47, uA: 70, lA: 66 }, w: { leg: 18, arm: 15, torso: 36, hand: 10 } },
     C: { key: "C", name: "Stranger", color: "#FFC400", dir: -1, S: 1.0, shoulderRaise: 4,
          len: { uL: 94, lL: 94, torso: 112, neck: 12, hx: 44, hy: 46, uA: 76, lA: 70 }, w: { leg: 21, arm: 17, torso: 35, hand: 10.5 } },
   };
@@ -67,6 +71,10 @@
       return `M${q(-0.98, 0.12)} C${q(-1.06, -0.62)} ${q(-0.62, -1.12)} ${q(0.02, -1.08)} L${q(0.22, -1.34)} L${q(0.32, -1.04)} L${q(0.60, -1.22)} L${q(0.57, -0.95)} L${q(0.90, -0.98)} L${q(0.72, -0.76)} Q${q(0.45, -0.84)} ${q(0.22, -0.88)} L${q(0.08, -0.74)} L${q(-0.02, -0.90)} Q${q(-0.42, -0.84)} ${q(-0.64, -0.36)} Q${q(-0.76, -0.04)} ${q(-0.80, 0.22)} Z`;
     if (key === "B") // neat side part (+ bun drawn behind the head)
       return `M${q(-1.0, 0.32)} C${q(-1.1, -0.52)} ${q(-0.6, -1.1)} ${q(0.1, -1.04)} C${q(0.72, -1.0)} ${q(1.02, -0.62)} ${q(1.0, -0.40)} Q${q(0.62, -0.74)} ${q(0.12, -0.88)} Q${q(-0.32, -0.78)} ${q(-0.56, -0.34)} Q${q(-0.64, 0.0)} ${q(-0.72, 0.36)} Z`;
+    if (key === "H") // textured short hair with a swept fringe
+      return `M${q(-0.98, 0.10)} C${q(-1.06, -0.70)} ${q(-0.58, -1.14)} ${q(0.06, -1.10)} C${q(0.50, -1.12)} ${q(0.92, -0.86)} ${q(1.00, -0.50)} L${q(0.80, -0.62)} L${q(0.74, -0.44)} Q${q(0.48, -0.66)} ${q(0.18, -0.72)} L${q(0.10, -0.58)} L${q(-0.04, -0.74)} Q${q(-0.40, -0.70)} ${q(-0.62, -0.30)} Q${q(-0.78, -0.02)} ${q(-0.82, 0.20)} Z`;
+    if (key === "S") // soft fringe framing the face
+      return `M${q(-1.02, 0.30)} C${q(-1.10, -0.62)} ${q(-0.60, -1.12)} ${q(0.10, -1.08)} C${q(0.70, -1.04)} ${q(1.04, -0.66)} ${q(1.02, -0.20)} Q${q(0.86, -0.56)} ${q(0.50, -0.70)} Q${q(0.30, -0.48)} ${q(0.06, -0.62)} Q${q(-0.36, -0.80)} ${q(-0.60, -0.30)} Q${q(-0.70, 0.0)} ${q(-0.74, 0.32)} Z`;
     if (key === "M") // short, neat
       return `M${q(-0.98, 0.05)} C${q(-1.04, -0.72)} ${q(-0.55, -1.10)} ${q(0.10, -1.06)} C${q(0.62, -1.02)} ${q(0.96, -0.72)} ${q(0.96, -0.40)} Q${q(0.62, -0.64)} ${q(0.20, -0.70)} Q${q(-0.30, -0.64)} ${q(-0.62, -0.28)} Q${q(-0.80, -0.04)} ${q(-0.84, 0.18)} Z`;
     if (key === "W") // pulled back to a low bun (bun drawn behind the head)
@@ -94,6 +102,7 @@
     const hx = L.hx * S, hy = L.hy * S, u0 = Math.min(hx, hy), uid = "k" + (++UID);
     const INK = LINE ? LW : "#1C1828", HAIRF = LINE ? BG : INK, HAIRS = LINE ? LW : D.color;
     if (key === "B") el("circle", { cx: -0.98 * hx, cy: -0.50 * hy, r: 0.30 * hx, fill: HAIRF, stroke: HAIRS, "stroke-width": 2.2, "stroke-opacity": 0.85 }, P.head); // bun, behind the head
+    if (key === "S") el("path", { d: `M${-0.9 * hx},${-0.5 * hy} C${-1.35 * hx},${0.2 * hy} ${-1.25 * hx},${1.3 * hy} ${-0.55 * hx},${1.75 * hy} Q${-0.2 * hx},${1.5 * hy} ${-0.1 * hx},${1.0 * hy} Q${-0.3 * hx},${0.4 * hy} ${-0.2 * hx},${-0.2 * hy} Z`, fill: HAIRF, stroke: HAIRS, "stroke-width": 2.2, "stroke-opacity": 0.85 }, P.head); // long hair, behind the head
     if (key === "W") el("circle", { cx: -0.95 * hx, cy: 0.36 * hy, r: 0.34 * hx, fill: HAIRF, stroke: HAIRS, "stroke-width": LINE ? 3.5 : 2.2 }, P.head); // low bun at the nape
     el("ellipse", LINE ? { rx: hx, ry: hy, fill: BG, stroke: LW, "stroke-width": 4 } : { rx: hx, ry: hy, fill: "url(#headShade)" }, P.head);
     P.blush = [0, 1].map(() => el("ellipse", { fill: "#FF7AA8", opacity: 0 }, P.head));
@@ -112,6 +121,56 @@
     P.hair = el("path", { d: hairPath(key, hx, hy), fill: HAIRF, stroke: HAIRS, "stroke-width": LINE ? 3.5 : 2.2, "stroke-opacity": LINE ? 1 : 0.85, "stroke-linejoin": "round" }, P.head);
     P.brow = [0, 1].map(() => el("path", { fill: "none", stroke: INK, "stroke-width": 0.11 * u0, "stroke-linecap": "round" }, P.head));
 
+    const R = D.rich ? (() => {
+      const back = el("g", {}, g), body = el("g", {}, g), front = el("g", {}, g);
+      g.insertBefore(back, g.firstChild); g.insertBefore(body, P.head); g.appendChild(front);
+      for (const k of ["armF", "handF", "legF", "torso", "leg"]) P[k].setAttribute("display", "none");
+      const sh2 = D.color, CL = "url(#clothShade)", CLD = "#BFC4CD";
+      const mk1 = (par, f) => el("path", { fill: f, stroke: "none" }, par);
+      const mk = (par, f) => { const a = mk1(par, f), b = mk1(par, f); return { setAttribute(k, v) { if (k !== "d") { a.setAttribute(k, v); b.setAttribute(k, v); return; } const [d1, d2] = v.split("|"); a.setAttribute("d", d1); b.setAttribute("d", d2 || ""); } }; };
+      return { armF: mk(back, CLD), handF: mk(back, CLD), legF: mk(back, CLD), shoeF: mk(back, "#AEB3BD"),
+        neck: mk(body, BODY), leg: mk(body, BODY), shoe: mk(body, "#E2E5EA"), torso: mk(body, CL),
+        trim: el("path", { fill: "none", stroke: sh2, "stroke-width": 3.2, "stroke-linecap": "round", "stroke-linejoin": "round" }, body),
+        arm: mk(front, CL), hand: mk(front, BODY), cuff: el("path", { fill: "none", stroke: sh2, "stroke-width": 3, "stroke-linecap": "round" }, front) };
+    })() : null;
+    const cap = (a, b, w0, w1) => { // tapered capsule a->b
+      const dx = b[0] - a[0], dy = b[1] - a[1], L0 = Math.hypot(dx, dy) || 1, nx = -dy / L0, ny = dx / L0, f = v => v.toFixed(1);
+      return `M${f(a[0] + nx * w0)},${f(a[1] + ny * w0)} L${f(b[0] + nx * w1)},${f(b[1] + ny * w1)} A${f(w1)},${f(w1)} 0 0 0 ${f(b[0] - nx * w1)},${f(b[1] - ny * w1)} L${f(a[0] - nx * w0)},${f(a[1] - ny * w0)} A${f(w0)},${f(w0)} 0 0 0 ${f(a[0] + nx * w0)},${f(a[1] + ny * w0)} Z`;
+    };
+    function drawRich(dir, hip, top, sh, lg, lf, ag, af, hc) {
+      P.arm.setAttribute("display", "none"); P.hand.setAttribute("display", "none");
+      const r = D.rich, f = v => v.toFixed(1), W = (v) => v * S;
+      const ax = top[0] - hip[0], ay = top[1] - hip[1], al = Math.hypot(ax, ay), ux = ax / al, uy = ay / al, nx = -uy * dir, ny = ux * dir; // torso axis + forward normal
+      const P2 = (p, a, n) => [p[0] + ux * a + nx * n, p[1] + uy * a + ny * n];
+      const legW = D.w.leg * S / 2;
+      R.leg.setAttribute("d", cap(lg[0], lg[1], legW * 1.05, legW * 0.85) + "|" + cap(lg[1], lg[2], legW * 0.85, legW * 0.62));
+      R.legF.setAttribute("d", cap(lf[0], lf[1], legW * 1.05, legW * 0.85) + "|" + cap(lf[1], lf[2], legW * 0.85, legW * 0.62));
+      const shoe = ft => `M${f(ft[0] - dir * W(8))},${f(ft[1] - W(9))} Q${f(ft[0] + dir * W(22))},${f(ft[1] - W(11))} ${f(ft[0] + dir * W(24))},${f(ft[1] + W(1))} L${f(ft[0] - dir * W(10))},${f(ft[1] + W(1))} Z`;
+      R.shoe.setAttribute("d", shoe(lg[2])); R.shoeF.setAttribute("d", shoe(lf[2]));
+      R.neck.setAttribute("d", cap(top, [hc[0], hc[1] + L.hy * S * 0.6], W(9), W(8)));
+      const armW = D.w.arm * S / 2;
+      R.arm.setAttribute("d", cap(ag[0], ag[1], armW * 1.1, armW * 0.9) + "|" + cap(ag[1], ag[2], armW * 0.9, armW * 0.75));
+      R.armF.setAttribute("d", cap(af[0], af[1], armW * 1.1, armW * 0.9) + "|" + cap(af[1], af[2], armW * 0.9, armW * 0.75));
+      const hand = h => `M${f(h[0] - W(9))},${f(h[1])} a${f(W(9))},${f(W(10))} 0 1 0 ${f(W(18))},0 a${f(W(9))},${f(W(10))} 0 1 0 ${f(-W(18))},0 Z`;
+      R.hand.setAttribute("d", hand(ag[2])); R.handF.setAttribute("d", hand(af[2]));
+      const cuffAt = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy), px = -dy / l * armW * 0.85, py = dx / l * armW * 0.85, c = [b[0] - dx / l * W(10), b[1] - dy / l * W(10)]; return `M${f(c[0] + px)},${f(c[1] + py)} L${f(c[0] - px)},${f(c[1] - py)}`; };
+      R.cuff.setAttribute("d", cuffAt(ag[1], ag[2]));
+      // torso garment, built along the torso axis (a: up from hip, n: toward the front)
+      const shW = W(r.sh), hpW = W(r.hip), TL = al;
+      if (r.type === "jacket") {
+        const pts = [P2(hip, -W(10), -hpW), P2(hip, TL * 0.55, -shW * 0.95), P2(hip, TL + W(6), -shW * 0.55), P2(hip, TL + W(4), shW * 0.35), P2(hip, TL * 0.6, shW * 0.95), P2(hip, -W(10), hpW)];
+        R.torso.setAttribute("d", `M${f(pts[0][0])},${f(pts[0][1])} Q${f(pts[1][0])},${f(pts[1][1])} ${f(pts[2][0])},${f(pts[2][1])} L${f(pts[3][0])},${f(pts[3][1])} Q${f(pts[4][0])},${f(pts[4][1])} ${f(pts[5][0])},${f(pts[5][1])} Z`);
+        const z0 = P2(hip, TL - W(4), shW * 0.42), z1 = P2(hip, -W(8), hpW * 0.85), c0 = P2(hip, TL + W(4), -shW * 0.1), c1 = P2(hip, TL - W(22), shW * 0.55);
+        R.trim.setAttribute("d", `M${f(z0[0])},${f(z0[1])} L${f(z1[0])},${f(z1[1])} M${f(c0[0])},${f(c0[1])} L${f(c1[0])},${f(c1[1])} L${f(z0[0])},${f(z0[1])} M${f(P2(hip, -W(4), -hpW)[0])},${f(P2(hip, -W(4), -hpW)[1])} L${f(P2(hip, -W(4), hpW)[0])},${f(P2(hip, -W(4), hpW)[1])}`);
+      } else {
+        const hem = W(r.hem), hl = Math.hypot(lg[1][0] - hip[0], lg[1][1] - hip[1]) * 0.85;
+        const pts = [P2(hip, -hl, -hem), P2(hip, TL * 0.45, -shW * 0.9), P2(hip, TL + W(6), -shW * 0.55), P2(hip, TL + W(4), shW * 0.45), P2(hip, TL * 0.5, shW * 0.85), P2(hip, -hl, hem)];
+        const mid = P2(hip, -hl - W(6), 0);
+        R.torso.setAttribute("d", `M${f(pts[0][0])},${f(pts[0][1])} Q${f(pts[1][0])},${f(pts[1][1])} ${f(pts[2][0])},${f(pts[2][1])} L${f(pts[3][0])},${f(pts[3][1])} Q${f(pts[4][0])},${f(pts[4][1])} ${f(pts[5][0])},${f(pts[5][1])} Q${f(mid[0])},${f(mid[1])} ${f(pts[0][0])},${f(pts[0][1])} Z`);
+        const b0 = P2(hip, TL * 0.3, -shW * 0.85), b1 = P2(hip, TL * 0.3, shW * 0.8), c0 = P2(hip, TL + W(4), -shW * 0.1), c1 = P2(hip, TL - W(16), shW * 0.5);
+        R.trim.setAttribute("d", `M${f(b0[0])},${f(b0[1])} L${f(b1[0])},${f(b1[1])} M${f(c0[0])},${f(c0[1])} L${f(c1[0])},${f(c1[1])} M${f(pts[0][0])},${f(pts[0][1])} Q${f(mid[0])},${f(mid[1])} ${f(pts[5][0])},${f(pts[5][1])}`);
+      }
+    }
     function setFace(e) {
       const u = u0, travel = 0.10 * u, exs = [0.02 * hx, 0.52 * hx], ey = -0.04 * hy;
       for (let i = 0; i < 2; i++) {
@@ -182,6 +241,7 @@
       P.hand.setAttribute("cx", ag[2][0].toFixed(1)); P.hand.setAttribute("cy", ag[2][1].toFixed(1));
       P.handF.setAttribute("cx", af[2][0].toFixed(1)); P.handF.setAttribute("cy", af[2][1].toFixed(1));
       setFace(e);
+      if (R) drawRich(dir, hip, top, sh, lg, lf, ag, af, hc);
       return { hand: ag[2], hand2: af[2], head: hc, top, hip, shoulder: sh, foot: lg[2], foot2: lf[2], S };
     }
 
@@ -190,6 +250,8 @@
 
   // ------------------------------------------------------------------ filters (colored halo per character)
   function addFilters(defs) {
+    const cs = el("linearGradient", { id: "clothShade", x1: "0", y1: "0", x2: "1", y2: "1" }, defs);
+    el("stop", { offset: "0", "stop-color": "#FFFFFF" }, cs); el("stop", { offset: "1", "stop-color": "#D3D8E0" }, cs);
     const hs = el("radialGradient", { id: "headShade", cx: "0.38", cy: "0.30", r: "0.78" }, defs);
     el("stop", { offset: "0", "stop-color": "#FFFFFF" }, hs); el("stop", { offset: "0.65", "stop-color": "#F0F2F5" }, hs); el("stop", { offset: "1", "stop-color": "#D5D9E1" }, hs);
     for (const k of Object.keys(DEFS)) {
