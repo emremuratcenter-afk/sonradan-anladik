@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<style>html,body{margin:0;background:#05030B;overflow:hidden}svg{display:block}</style>
+</head>
+<body>
+<!-- Episode 05 "Be someone's umbrella" · 24.5 s · series neon style.
+     Act 1 "problems": he stands in the rain, she shares her (pink) umbrella. Act 2 "fear": she is alone in the storm,
+     he shares his (cyan) umbrella; the cloud shrinks away, stars come out. The umbrella carries the giver's colour. -->
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs id="defs">
+  <linearGradient id="wallG" gradientUnits="userSpaceOnUse" x1="0" y1="1400" x2="0" y2="2600"><stop offset="0" stop-color="#17161F"/><stop offset="1" stop-color="#040208"/></linearGradient>
+  <linearGradient id="reflFadeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <mask id="reflMask" maskUnits="userSpaceOnUse" x="-3000" y="1400" width="8000" height="320"><rect x="-3000" y="1400" width="8000" height="320" fill="url(#reflFadeG)"/></mask>
+  <radialGradient id="vig" cx="0.5" cy="0.5" r="0.8"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.65"/></radialGradient>
+  <filter id="lineGlow" x="-5%" y="-900%" width="110%" height="1900%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="propGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="6" result="b"/><feComponentTransfer in="b" result="b2"><feFuncA type="linear" slope="0.7"/></feComponentTransfer><feMerge><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1080" height="1920" fill="#05030B"/>
+<g id="cam">
+  <g id="stars" fill="#fff"></g>
+  <rect x="-3000" y="1400" width="8000" height="1600" fill="url(#wallG)"/>
+  <rect x="-3000" y="1398" width="8000" height="3" fill="#DDE4FF" opacity="0.8" filter="url(#lineGlow)"/>
+  <g mask="url(#reflMask)"><g opacity="0.22" transform="translate(0,2800) scale(1,-1)"><use href="#charA"/><use href="#charB"/><use href="#umb"/></g></g>
+  <g id="rain" stroke="#DCE6FF" stroke-width="2.5" stroke-linecap="round"></g>
+  <g id="splash" stroke="#DCE6FF" stroke-width="2" stroke-linecap="round" fill="none"></g>
+  <polyline id="bolt" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" filter="url(#propGlow)" opacity="0"/>
+  <g filter="url(#glowB)"><g id="charB"></g></g>
+  <g filter="url(#glowA)"><g id="charA"></g></g>
+  <g id="umb" filter="url(#propGlow)">
+    <line id="shaft" stroke="#F4F5F7" stroke-width="6" stroke-linecap="round"/>
+    <path id="hook" fill="none" stroke="#F4F5F7" stroke-width="6" stroke-linecap="round"/>
+    <path id="canopy" fill="#0D0B17" stroke-width="5" stroke-linejoin="round"/>
+    <g id="ribs" fill="none" stroke-width="2.5" opacity="0.8"></g>
+  </g>
+  <g id="cloud" filter="url(#propGlow)">
+    <path id="cloudShape" fill="#0B0A14" stroke="#F4F5F7" stroke-width="5" stroke-linejoin="round"
+      d="M-230,40 Q-290,40 -290,-10 Q-290,-70 -220,-70 Q-215,-150 -120,-150 Q-80,-210 10,-195 Q90,-215 140,-150 Q240,-160 250,-80 Q300,-70 295,-10 Q290,40 230,40 Z"/>
+    <g stroke="#F4F5F7" stroke-width="2.5" opacity="0.45"><path d="M-200,28 l20,-24 M-160,28 l20,-24 M-120,28 l20,-24 M-80,28 l20,-24 M-40,28 l20,-24 M0,28 l20,-24 M40,28 l20,-24 M80,28 l20,-24 M120,28 l20,-24 M160,28 l20,-24 M200,28 l20,-24"/></g>
+    <text id="cloudWord" x="0" y="-52" text-anchor="middle" font-family="'Crimson Text', serif" font-style="italic" font-size="72" fill="#F4F5F7">problems</text>
+  </g>
+  <path id="heart" fill="#F82890" filter="url(#propGlow)" opacity="0" d="M0,10 C-30,-14 -22,-40 0,-28 C22,-40 30,-14 0,10 Z"/>
+</g>
+<rect width="1080" height="1920" fill="url(#vig)"/>
+<rect id="flash" width="1080" height="1920" fill="#B8C2D8" opacity="0"/>
+<g id="quote" font-family="'Crimson Text', serif" font-style="italic" text-anchor="middle" fill="#F4F5F7" filter="url(#propGlow)" opacity="0">
+  <text x="490" y="420" font-size="86">Be someone's</text>
+  <text x="490" y="520" font-size="96" fill="#10E8F8">umbrella.</text>
+</g>
+<rect id="fade" width="1080" height="1920" fill="#000" opacity="0"/>
+</svg>
+
+<script src="../karakter/karakter.js"></script>
+<script>
+const K = KARAKTER, el = K.el, $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = x => x * x * (3 - 2 * x), easeOut = x => 1 - (1 - x) * (1 - x);
+const lerp = (a, b, k) => a + (b - a) * k, D2R = Math.PI / 180, G = 1400;
+window.DURATION = 24.5;
+K.addFilters($("defs"));
+K.EXPR.smile = { browY: -0.52, innerRaise: 0.10, curve: 0.25, wave: 0, browLen: 0.62, eyeR: 0.18, closed: 0, gx: 1, gy: -0.2, lid: 0.25, lidTilt: -0.3, mw: 0.26, mo: 0.10, mc: 0.9, mwave: 0, blush: 0.6 };
+K.EXPR.scared = { browY: -0.56, innerRaise: 0.75, curve: 0, wave: 0.12, browLen: 0.62, eyeR: 0.16, closed: 0, gx: 0.2, gy: 0.4, lid: 0.05, lidTilt: -0.3, mw: 0.16, mo: 0.18, mc: -0.5, mwave: 0.5, blush: 0 };
+const A = K.make($("charA"), "A"), B = K.make($("charB"), "B");   // A: him (cyan), B: her (pink)
+
+// stars + rain
+let sd = 11; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+for (let i = 0; i < 80; i++) el("circle", { cx: (-200 + rnd() * 1500).toFixed(0), cy: (100 + rnd() * 1100).toFixed(0), r: (1 + rnd() * 2.2).toFixed(1), opacity: 0 }, $("stars"));
+const DROPS = []; for (let i = 0; i < 150; i++) DROPS.push({ e: el("line", { opacity: 0 }, $("rain")), x: rnd(), ph: rnd(), sp: 0.85 + rnd() * 0.4 });
+const SPL = []; for (let i = 0; i < 24; i++) SPL.push(el("path", { opacity: 0 }, $("splash")));
+const RIBS = []; for (let i = 0; i < 7; i++) RIBS.push(el("path", {}, $("ribs")));
+
+// ------------------------------------------------ poses [lean, tilt, a1U,a1L, a2U,a2L, l1U,l1L, l2U,l2L]
+const STAND = [2, 0, 10, 16, -6, 12, 6, 3, -6, -3];
+const SAD   = [6, 22, 8, 12, -4, 10, 6, 3, -6, -3];
+const UP    = [2, -8, 10, 16, -6, 12, 6, 3, -6, -3];
+const HOLDU = [4, -4, 150, 168, -8, 14, 6, 3, -6, -3];       // umbrella raised high
+const HUG   = [16, 18, 62, 150, 50, 150, 6, 3, -6, -3];       // arms wrapped around herself
+const LEAN  = [2, 16, 10, 16, -6, 12, 6, 3, -6, -3];
+function keyed(keys, t) {
+  if (t <= keys[0][0]) return keys[0][1].slice();
+  for (let i = 0; i < keys.length - 1; i++) { const [t0, p0] = keys[i], [t1, p1] = keys[i + 1]; if (t <= t1) { const k = t1 > t0 ? ease((t - t0) / (t1 - t0)) : 1; return p0.map((v, j) => v + (p1[j] - v) * k); } }
+  return keys[keys.length - 1][1].slice();
+}
+function exprAt(keys, t) {
+  for (let i = 0; i < keys.length - 1; i++) { const [t0, n0] = keys[i], [t1, n1] = keys[i + 1]; if (t <= t1) return K.mixExpr(K.EXPR[n0], K.EXPR[n1], ease(clamp((t - t0) / Math.max(1e-4, t1 - t0)))); }
+  return K.expr(keys[keys.length - 1][1]);
+}
+function walk(p, u, steps, amp) {
+  const ph = u * steps * Math.PI, Aa = amp;
+  p[6] = Aa * Math.sin(ph); p[7] = p[6] - 0.8 * Aa * Math.max(0, Math.cos(ph)); p[8] = -Aa * Math.sin(ph); p[9] = -Aa * Math.sin(ph) - 0.8 * Aa * Math.max(0, -Math.cos(ph));
+}
+// timeline
+const KA = [[0, SAD], [3.3, SAD], [3.9, UP], [5.8, UP], [6.0, STAND], [8.8, STAND], [8.8, HOLDU], [17.6, HOLDU], [20.0, HOLDU], [20.7, STAND], [21.2, STAND], [24.5, STAND]];
+const KB = [[0, HOLDU], [8.6, HOLDU], [8.8, HUG], [15.4, HUG], [15.9, UP], [17.6, UP], [18.5, STAND], [21.0, STAND], [21.5, LEAN], [24.5, LEAN]];
+const EA = [[0, "disappointed"], [3.3, "disappointed"], [3.9, "surprised"], [4.6, "smile"], [8.6, "smile"], [8.8, "determined"], [15.4, "determined"], [16.2, "smile"], [24.5, "smile"]];
+const EB = [[0, "eager"], [3.6, "eager"], [4.2, "smile"], [8.6, "smile"], [8.8, "scared"], [15.5, "scared"], [16.0, "surprised"], [16.6, "smile"], [21.3, "smile"], [21.6, "joy"], [24.5, "joy"]];
+
+function stateA(t) {
+  const p = keyed(KA, t), ex = exprAt(EA, t); let x, dir;
+  if (t < 8.8) {                                 // act 1: he stands in the rain, then walks off with her
+    x = 600; dir = -1; ex.gx = t < 3.4 ? 0.3 : 1; ex.gy = t < 3.4 ? 1 : -0.1;
+    if (t >= 5.95) { dir = 1; const u = clamp((t - 5.95) / 2.6); x = lerp(600, 1250, u); walk(p, u, 9, 22); ex.gx = 0.4; ex.gy = 0; }
+  } else {                                       // act 2: he arrives with his umbrella
+    dir = -1; const u = clamp((t - 13.1) / 1.4); x = lerp(1250, 630, ease(u));
+    if (t > 13.1 && t < 14.5) walk(p, u, 6, 20);
+    ex.gx = 1; ex.gy = 0.2;
+  }
+  p[0] += 0.6 * Math.sin(t * 2.2);
+  return { x, dir, pose: p, ex };
+}
+function stateB(t) {
+  const p = keyed(KB, t), ex = exprAt(EB, t); let x, dir = 1;
+  if (t < 8.8) {
+    const u = clamp((t - 0.9) / 1.7); x = lerp(-180, 395, ease(u));
+    if (t > 0.9 && t < 2.6) walk(p, u, 6, 20);
+    if (t >= 5.95) { const v = clamp((t - 5.95) / 2.6); x = lerp(395, 1045, v); walk(p, v, 9, 20); }
+    ex.gx = 1; ex.gy = t < 2.6 ? 0 : 0.1;
+  } else {
+    const u = clamp((t - 8.8) / 5.0); x = lerp(330, 470, u);
+    if (t < 13.8) walk(p, u, 10, 10);           // small frightened steps
+    ex.gx = t < 15.4 ? 0.4 : 1; ex.gy = t < 15.4 ? 0.5 : -0.3;
+  }
+  p[0] += 0.6 * Math.sin(t * 2.4 + 1.3);
+  return { x, dir, pose: p, ex };
+}
+
+// ------------------------------------------------ umbrella
+function drawUmbrella(handle, ang, open, color, op) {
+  $("umb").setAttribute("opacity", op);
+  if (op <= 0) return null;
+  const L = 190, a = ang * D2R, top = [handle[0] + Math.sin(a) * L, handle[1] - Math.cos(a) * L];
+  $("shaft").setAttribute("x1", handle[0].toFixed(1)); $("shaft").setAttribute("y1", handle[1].toFixed(1));
+  $("shaft").setAttribute("x2", top[0].toFixed(1)); $("shaft").setAttribute("y2", top[1].toFixed(1));
+  $("hook").setAttribute("d", `M${handle[0].toFixed(1)},${handle[1].toFixed(1)} q0,26 -18,26 q-14,0 -14,-12`);
+  const W = lerp(36, 330, open), Hh = lerp(150, 120, open), n = 6;
+  // canopy in local coords (tip at 0,0 pointing up), rotated with the shaft
+  let d = `M${-W / 2},${Hh * 0.1} Q${-W / 2},${-Hh} 0,${-Hh * 0.98} Q${W / 2},${-Hh} ${W / 2},${Hh * 0.1}`;
+  for (let i = n; i > 0; i--) { const x0 = -W / 2 + (i * W) / n, x1 = x0 - W / n; d += ` Q${((x0 + x1) / 2).toFixed(1)},${(Hh * 0.1 - 26 * open).toFixed(1)} ${x1.toFixed(1)},${(Hh * 0.1).toFixed(1)}`; }
+  const tr = `translate(${top[0].toFixed(1)},${(top[1] + Hh * 0.95).toFixed(1)}) rotate(${ang.toFixed(1)})`;
+  $("canopy").setAttribute("d", d + " Z"); $("canopy").setAttribute("transform", tr); $("canopy").setAttribute("stroke", color);
+  RIBS.forEach((r, i) => { const x = -W / 2 + (i * W) / n; r.setAttribute("d", `M0,${-Hh * 0.98} Q${(x * 0.55).toFixed(1)},${(-Hh * 0.6).toFixed(1)} ${x.toFixed(1)},${(Hh * 0.1).toFixed(1)}`); r.setAttribute("transform", tr); r.setAttribute("stroke", color); });
+  return { cx: top[0], y: top[1] + Hh * 0.95 + Hh * 0.1, W };
+}
+
+// ------------------------------------------------ camera (cuts)
+const CAM = [[0, 520, 1060, 1.15], [3.85, 515, 1050, 1.2], [3.9, 505, 900, 1.85], [5.85, 505, 900, 1.95], [5.9, 560, 1060, 1.15], [8.75, 640, 1060, 1.15],
+  [8.8, 470, 1060, 1.18], [15.4, 540, 1060, 1.2], [15.45, 545, 880, 1.85], [17.6, 545, 880, 1.95], [17.65, 540, 1060, 1.15], [24.5, 540, 1010, 1.25]];
+function camAt(t) {
+  for (let i = 0; i < CAM.length - 1; i++) { const a = CAM[i], b = CAM[i + 1]; if (t <= b[0]) { const k = ease(clamp((t - a[0]) / Math.max(1e-4, b[0] - a[0]))); return [lerp(a[1], b[1], k), lerp(a[2], b[2], k), lerp(a[3], b[3], k)]; } }
+  const l = CAM[CAM.length - 1]; return [l[1], l[2], l[3]];
+}
+
+window.renderFrame = function (f) {
+  const t = f / 30;
+  const [cx, cy, z] = camAt(t);
+  $("cam").setAttribute("transform", `translate(540,960) scale(${z.toFixed(4)}) translate(${(-cx).toFixed(1)},${(-cy).toFixed(1)})`);
+  const act2 = t >= 8.8;
+  const sA = stateA(t), sB = stateB(t);
+  const iB = B.draw({ x: sB.x, ground: G, pose: sB.pose, expr: sB.ex, dir: sB.dir });
+  const iA = A.draw({ x: sA.x, ground: G, pose: sA.pose, expr: sA.ex, dir: sA.dir });
+  $("charA").setAttribute("opacity", act2 && t < 13.0 ? 0 : 1);
+
+  // cloud: over him in act 1, over her in act 2; shrinks away at the end
+  const cloudX = act2 ? lerp(390, 470, clamp((t - 8.8) / 6)) : 600;
+  const cs = act2 ? 1 - ease(clamp((t - 18.0) / 1.6)) : 1;
+  $("cloud").setAttribute("transform", `translate(${cloudX},480) scale(${cs.toFixed(3)})`);
+  $("cloud").setAttribute("opacity", cs > 0.02 ? 1 : 0);
+  $("cloudWord").textContent = act2 ? "fear" : "problems";
+
+  // umbrella: hers (pink) in act 1, his (cyan) in act 2
+  let umb = null;
+  if (!act2) {
+    const hd = iB.hand; const ang = t < 2.6 ? 6 : lerp(6, 18, ease(clamp((t - 2.6) / 0.6)));
+    umb = drawUmbrella(hd, t >= 5.95 ? 10 : ang, ease(clamp((t - 0.8) / 0.4)), "#F82890", 1);
+  } else if (t >= 13.0) {
+    const hd = iA.hand, ang = t < 14.3 ? -4 : lerp(-4, -22, ease(clamp((t - 14.3) / 0.7)));
+    const open = t < 20.0 ? 1 : 1 - ease(clamp((t - 20.0) / 0.6));
+    umb = drawUmbrella(hd, t < 20.6 ? ang : lerp(-22, -150, ease(clamp((t - 20.6) / 0.4))), open, "#10E8F8", t < 21.2 ? 1 : 1 - clamp((t - 21.2) / 0.3));
+  } else drawUmbrella([0, 0], 0, 0, "#fff", 0);
+
+  // rain under the cloud, stopped by the canopy; heavier in act 2
+  const rainOn = cs * (act2 ? 1 : 0.8) * (t > 18 ? 1 - ease(clamp((t - 18) / 1.6)) : 1);
+  const span = 560 * cs, top = 520, speed = act2 ? 1500 : 1150;
+  DROPS.forEach((d, i) => {
+    if (rainOn < 0.02 || (!act2 && i > 110)) { d.e.setAttribute("opacity", 0); return; }
+    const x = cloudX - span / 2 + d.x * span, y = top + ((t * speed * d.sp + d.ph * 1100) % 1040);
+    const covered = umb && Math.abs(x - umb.cx) < umb.W / 2 && y > umb.y - 10;
+    d.e.setAttribute("x1", x.toFixed(1)); d.e.setAttribute("y1", y.toFixed(1)); d.e.setAttribute("x2", (x - 4).toFixed(1)); d.e.setAttribute("y2", (y + 30).toFixed(1));
+    d.e.setAttribute("opacity", covered ? 0 : (0.55 * rainOn).toFixed(2));
+  });
+  SPL.forEach((s, i) => {
+    const x = cloudX - span / 2 + ((i * 0.618) % 1) * span, ph = (t * 3 + i * 0.37) % 1;
+    const covered = umb && Math.abs(x - umb.cx) < umb.W / 2;
+    s.setAttribute("d", `M${(x - 10 * ph).toFixed(1)},${G - 2} q${(10 * ph).toFixed(1)},${(-14 * ph).toFixed(1)} ${(20 * ph).toFixed(1)},0`);
+    s.setAttribute("opacity", covered || rainOn < 0.02 ? 0 : (0.5 * (1 - ph) * rainOn).toFixed(2));
+  });
+
+  // lightning in the "fear" storm
+  let fl = 0;
+  for (const tl of [9.5, 11.5]) {
+    const u = (t - tl) / 0.35;
+    if (u >= 0 && u <= 1) {
+      fl = Math.max(fl, (1 - u) * 0.55);
+      const bx = cloudX + 60, pts = [[bx, 510], [bx - 40, 740], [bx + 20, 760], [bx - 30, 1000], [bx + 15, 1020], [bx - 20, 1260]];
+      $("bolt").setAttribute("points", pts.map(p => p.join(",")).join(" ")); $("bolt").setAttribute("opacity", (1 - u).toFixed(2));
+    }
+  }
+  if (fl === 0) $("bolt").setAttribute("opacity", 0);
+  $("flash").setAttribute("opacity", fl.toFixed(2));
+
+  // hearts
+  let hop = 0, hx = 520, hy = 760, hcol = "#F82890";
+  if (t > 4.5 && t < 5.9) { hop = Math.min(1, (t - 4.5) * 4) * (1 - clamp((t - 5.6) / 0.3)); }
+  if (t > 21.4) { hop = Math.min(1, (t - 21.4) * 3) * (1 - clamp((t - 24.1) / 0.3)); hx = (iA.head[0] + iB.head[0]) / 2; hy = Math.min(iA.head[1], iB.head[1]) - 130; hcol = "#F4F5F7"; }
+  if (t > 4.5 && t < 5.9) { hx = (iA.head[0] + iB.head[0]) / 2; hy = Math.min(iA.head[1], iB.head[1]) - 40; }
+  $("heart").setAttribute("opacity", hop.toFixed(2)); $("heart").setAttribute("fill", hcol);
+  $("heart").setAttribute("transform", `translate(${hx.toFixed(1)},${(hy - 20 * hop).toFixed(1)}) scale(${(0.8 + 0.25 * Math.sin(t * 6)).toFixed(2)})`);
+
+  // stars after the storm
+  [...$("stars").children].forEach((s, i) => s.setAttribute("opacity", (clamp((t - 19.6 - (i % 10) * 0.08) / 0.6) * (0.5 + 0.4 * Math.sin(t * 3 + i))).toFixed(2)));
+  $("quote").setAttribute("opacity", ease(clamp((t - 21.4) / 0.6)) * (1 - clamp((t - 24.1) / 0.3)));
+  // scene transition and end
+  const fd = Math.max(clamp((t - 8.1) / 0.5) * (1 - clamp((t - 8.8) / 0.3)), clamp((t - 24.15) / 0.35));
+  $("fade").setAttribute("opacity", fd.toFixed(2));
+};
+Promise.all([document.fonts.load('italic 72px "Crimson Text"'), document.fonts.ready]).then(() => { window.renderFrame(0); window.ready = true; });
+</script>
+</body>
+</html>
