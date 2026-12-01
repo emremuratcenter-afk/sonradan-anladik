@@ -1,6 +1,6 @@
 // Sonradan Anladık · Bölüm 05 "Din de Sabun Gibidir" · cel, sessiz. Standart: .claude/skills/sonradan-anladik/stil-rehberi.md
 // İlk diyaloglu bölüm: konuşanın ağzı KONUSMA penceresinde oynar (seslendirme gelince ses_hizala.py ile sese oturur).
-const SURE = 48;
+const SURE = 42.2;
 let DUK_A, DUK_B, TEZGAH;
 
 // ---------- karakterler ----------
@@ -12,22 +12,17 @@ const MUSTERI = { ten: TENLER.acik, sac: ['#4A3022', '#24160E', '#8A6A50'], kuma
 
 // ---------- konuşma: ağız, altyazı penceresine göre ----------
 const SATIRLAR = [
-  [0.4, 6.6, 'Hocam, bir şey soracağım. Dinin dünyaya faydası varsa bunca kötülük niye hâlâ var?', ['KÖTÜLÜK']],
-  [8.0, 11.3, 'O zaman senin sabunların da pek işe yaramıyor herhâlde.', ['SABUNLARIN']],
-  [12.0, 14.4, 'Nereden çıktı şimdi o?', ['NEREDEN']],
-  [15.6, 19.8, 'İşe yarasaydı, hâlâ bu kadar kirli el olur muydu?', ['KİRLİ']],
-  [21.4, 25.6, 'İyi de hocam, adam sabunu kullanmıyorsa benim suçum ne?', ['SUÇUM']],
-  [28.0, 32.8, 'Peki, insan dinin öğrettiği gibi yaşamıyorsa dinin suçu ne?', ['SUÇU']],
-  [43.2, 45.8, 'Abi, bir saniye… Fazla verdin.', ['FAZLA']]];
+  [0.62, 5.57, 'Hocam, bir şey soracağım. Dinin dünyaya faydası varsa bunca kötülük niye hâlâ var?', ['KÖTÜLÜK'], [0.62, 1.04, 1.24, 1.34, 2.14, 2.3, 2.8, 3.26, 3.64, 4.12, 4.54, 4.84, 5.32]],
+  [6.9, 9.89, 'O zaman senin sabunların da pek işe yaramıyor herhâlde.', ['SABUNLARIN'], [6.9, 7.18, 7.42, 7.7, 8.22, 8.44, 8.6, 8.78, 9.18]],
+  [10.34, 11.65, 'Nereden çıktı şimdi o?', ['NEREDEN'], [10.34, 10.8, 10.96, 11.26]],
+  [12.5, 15.81, 'İşe yarasaydı, hâlâ bu kadar kirli el olur muydu?', ['KİRLİ'], [12.5, 12.9, 13.96, 14.2, 14.32, 14.54, 14.92, 15.02, 15.24]],
+  [17.1, 20.17, 'İyi de hocam, adam sabunu kullanmıyorsa benim suçum ne?', ['SUÇUM'], [17.1, 17.4, 17.52, 18.12, 18.22, 18.58, 19.2, 19.48, 19.86]],
+  [22.8, 27.03, 'Peki, insan dinin öğrettiği gibi yaşamıyorsa dinin suçu ne?', ['SUÇU'], [22.8, 23.7, 23.98, 24.4, 24.88, 25.04, 25.94, 26.44, 26.7]],
+  [37.8, 39.97, 'Abi, bir saniye… Fazla verdin.', ['FAZLA'], [37.8, 38.16, 38.42, 39.18, 39.44]]];
 const KIM = ['S', 'H', 'S', 'H', 'S', 'H', 'S'];
 function agizA(kim, t) {
-  for (let i = 0; i < SATIRLAR.length; i++) {
-    const [a, b] = SATIRLAR[i];
-    if (KIM[i] !== kim || t < a || t > b - .15) continue;
-    const f = Math.floor(t * 10), d = [.3, .9, .5, 1, .15, .7, -1, .8, .4, .95, .2, .6][f % 12];
-    return d;
-  }
-  return -1;
+  const z = (typeof AGIZ !== 'undefined' && AGIZ[kim]) || [], e = z[Math.floor(t * 30)] || 0;
+  return e < .12 ? -1 : e < .35 ? .2 : e < .6 ? .55 : e < .8 ? .8 : 1;
 }
 const tq12 = t => Math.floor(t * 12) / 12;
 const goz = (t, f = 0) => { const d = (t + f) % 3.4; return d < .1 ? .85 : 0; };
@@ -178,7 +173,7 @@ function s01(t) {
 function s02(t) {
   const tq = tq12(t), al = ss(.1, .8, tq), cevir = Math.sin(tq * 2.4) * .5 * al;
   kam(1.06, 560, 1060);
-  const o = hocaYakin(t, 7, { gx: lerp(0, 7, ss(1, 1.4, tq)), gy: lerp(8, 1, ss(1, 1.4, tq)),
+  const o = hocaYakin(t, 6.0, { gx: lerp(0, 7, ss(1, 1.4, tq)), gy: lerp(8, 1, ss(1, 1.4, tq)),
     kollar: [{ ust: [-160, 200, -230, 380, 44, 36], alt: [-230, 380, lerp(-200, -110, al), lerp(520, 300, al), 36, 30], el: [lerp(-196, -100, al), lerp(530, 290, al)] }] });
   const [hx, hy] = elDunya(o, 0);
   sabunKalip(hx + 30, hy - 50, 1.1, cevir);
@@ -190,7 +185,7 @@ function s03(t) {
   kam(1.42, 620, 900);
   ctx.drawImage(DUK_A, 0, 0);
   const kalk = ss(.3, .7, tq);
-  const o = sabuncuYakin(t, 11.6, { kas: .85, gx: -7, gy: 1,
+  const o = sabuncuYakin(t, 9.8, { kas: .85, gx: -7, gy: 1,
     kollar: [{ ust: [-160, 200, -190, 380, 42, 34], alt: [-190, 380, -100, 540, 34, 28], el: [-92, 548] },
       { ust: [160, 200, lerp(190, 240, kalk), lerp(380, 300, kalk), 42, 34], alt: [lerp(190, 240, kalk), lerp(380, 300, kalk), lerp(100, 260, kalk), lerp(540, 200, kalk), 34, 28], el: [lerp(92, 266, kalk), lerp(548, 188, kalk)] }] });
   sabunKalip(620, 1258, .9, 0, { sarili: true });
@@ -199,7 +194,7 @@ function s03(t) {
 function s04(t) {
   const tq = tq12(t), goster = ss(.4, 1.2, tq);
   kam(lerp(1.06, 1.12, ease(cl(t / 5.4))), 560, 1040);
-  const o = hocaYakin(t, 15, { gx: 6, gy: 1, kas: .25,
+  const o = hocaYakin(t, 11.9, { gx: 6, gy: 1, kas: .25,
     kollar: [{ ust: [-160, 200, -230, 340, 44, 36], alt: [-230, 340, lerp(-110, -170, goster), lerp(300, 120, goster), 36, 30], el: [lerp(-100, -170, goster), lerp(290, 106, goster)] }] });
   const [hx, hy] = elDunya(o, 0);
   sabunKalip(hx + 20, hy - 54, 1.1, -.15 + Math.sin(tq * 1.6) * .08);
@@ -207,10 +202,10 @@ function s04(t) {
   onTezgah(1640);
 }
 function s05(t) {
-  const tq = tq12(t), birak = ss(.1, .9, tq), avuc = ss(1.2, 1.6, tq) * (1 - ss(4.8, 5.3, tq));
+  const tq = tq12(t), birak = ss(.1, .9, tq), avuc = ss(1.2, 1.6, tq) * (1 - ss(4.0, 4.4, tq));
   kam(1.0, 540, 960);
   ctx.drawImage(DUK_A, 0, 0);
-  const s = { ...SABUNCU, x: 760, y: 900, k: .62, L: [-.5, -1], gx: -8, gy: 2, lid: goz(tq, .5), kas: .45, agiz: agizA('S', 20.4 + t), basEgim: -.04,
+  const s = { ...SABUNCU, x: 760, y: 900, k: .62, L: [-.5, -1], gx: -8, gy: 2, lid: goz(tq, .5), kas: .45, agiz: agizA('S', 16.0 + t), basEgim: -.04,
     kollar: [{ ust: [-160, 200, -210, 360, 42, 34], alt: [-210, 360, lerp(-120, -260, avuc), lerp(lerp(380, 560, birak), 330, avuc), 34, 28], el: [lerp(-112, -272, avuc), lerp(lerp(370, 566, birak), 322, avuc)] },
       { ust: [160, 200, 210, 360, 42, 34], alt: [210, 360, lerp(130, 260, avuc), lerp(540, 330, avuc), 34, 28], el: [lerp(124, 272, avuc), lerp(548, 322, avuc)] }] };
   insan({ ...s, kollar: [] });
@@ -234,7 +229,7 @@ function s06(t) {
   }
   const tt = t - 1.8;
   kam(lerp(1.06, 1.22, ease(cl(tt / 5.2))), 560, 960);
-  hocaYakin(tt, 27.8, { gx: 6, gy: 1, kas: .45, lid: .1 + goz(tq12(tt), .6) });
+  hocaYakin(tt, 22.4, { gx: 6, gy: 1, kas: .45, lid: .1 + goz(tq12(tt), .6) });
   onTezgah(1640);
 }
 function s07(t) {
@@ -243,7 +238,7 @@ function s07(t) {
     kam(lerp(1.42, 1.55, ease(cl(t / 3.2))), 620, 880);
     ctx.drawImage(DUK_A, 0, 0);
     const ac = ss(.5, .8, tq) * (1 - ss(1.4, 1.8, tq)), dus = ss(1.9, 2.6, tq);
-    const o = sabuncuYakin(t, 33, { agiz: ac > .3 ? .35 : -1, kas: lerp(.5, .15, dus), gx: lerp(-7, -2, dus), gy: lerp(1, 9, dus), lid: Math.max(dus * .45, goz(tq, 2.4)),
+    const o = sabuncuYakin(t, 27.4, { agiz: ac > .3 ? .35 : -1, kas: lerp(.5, .15, dus), gx: lerp(-7, -2, dus), gy: lerp(1, 9, dus), lid: Math.max(dus * .45, goz(tq, 2.4)),
       kollar: [{ ust: [-160, 200, -190, 380, 42, 34], alt: [-190, 380, -100, 540, 34, 28], el: [-92, 548] }, { ust: [160, 200, 190, 380, 42, 34], alt: [190, 380, 100, 540, 34, 28], el: [92, 548] }] });
     sabunKalip(668, 1258, .9, 0, { sarili: true });
     insan({ ...o, sadeceKol: 1 });
@@ -286,7 +281,7 @@ function s09(t) {
   const tq = tq12(t), uzat = ss(.1, .7, tq);
   kam(lerp(1.04, 1.12, ease(cl(t / 5))), 600, 960);
   ctx.drawImage(DUK_A, 0, 0);
-  const s = { ...SABUNCU, x: 720, y: 880, k: .72, L: [-.5, -1], gx: -9, gy: 1, lid: goz(tq, .4), kas: .3, agiz: agizA('S', 43 + t), basEgim: -.05,
+  const s = { ...SABUNCU, x: 720, y: 880, k: .72, L: [-.5, -1], gx: -9, gy: 1, lid: goz(tq, .4), kas: .3, agiz: agizA('S', 37.4 + t), basEgim: -.05,
     kollar: [{ ust: [-160, 200, -260, 260, 42, 34], alt: [-260, 260, lerp(-150, -440, uzat), lerp(520, 200, uzat), 34, 28], el: [lerp(-140, -452, uzat), lerp(530, 190, uzat)] },
       { ust: [160, 200, 190, 380, 42, 34], alt: [190, 380, 100, 540, 34, 28], el: [92, 548] }] };
   insan({ ...s, kollar: [] });
@@ -296,7 +291,8 @@ function s09(t) {
 }
 
 const SAHNELER = [
-  { a: 0, b: 7, f: s01, y: 1580 }, { a: 7, b: 11.6, f: s02, y: 1580 }, { a: 11.6, b: 15, f: s03, y: 1580 }, { a: 15, b: 20.4, f: s04, y: 1580 },
-  { a: 20.4, b: 26, f: s05, y: 1580 }, { a: 26, b: 33, f: s06, y: 1580 }, { a: 33, b: 38, f: s07, y: 1580 }, { a: 38, b: 43, f: s08, y: 1580 },
-  { a: 43, b: 48, f: s09, y: 1580 }];
+  { a: 0, b: 6.0, f: s01, y: 1580 }, { a: 6.0, b: 9.8, f: s02, y: 1580 }, { a: 9.8, b: 11.9, f: s03, y: 1580 }, { a: 11.9, b: 16.0, f: s04, y: 1580 },
+  { a: 16.0, b: 20.6, f: s05, y: 1580 }, { a: 20.6, b: 27.4, f: s06, y: 1580 }, { a: 27.4, b: 32.4, f: s07, y: 1580 }, { a: 32.4, b: 37.4, f: s08, y: 1580 },
+  { a: 37.4, b: 42.2, f: s09, y: 1580 }];
+// Zaman çizelgesi patronun repliklerine göre (ses/montaj.py REPLIK); altyazı kelimeleri araclar/ses_hizala.py ile.
 bolumKur({ sure: SURE, sahneler: SAHNELER, satirlar: SATIRLAR, boya: () => { boyaDukA(); boyaDukB(); boyaTezgah(); } });

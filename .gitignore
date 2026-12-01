@@ -5,3 +5,5 @@ __pycache__/
 bolumler/*/ses/muzik*
 !bolumler/03-bir-kapi-iki-savas/ses/beste.py
 bolumler/*/ses/final_miks.wav
+bolumler/*/ses/diyalog.wav
+bolumler/*/ses/efekt.wav
