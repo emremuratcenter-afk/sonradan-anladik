@@ -59,6 +59,13 @@ yaz(S / 'efekt.wav', efekt)
 muzik = B.parent / '04-golgedeki-dua' / 'ses' / 'muzik.mp3'
 subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(S / 'diyalog.wav'), '-i', str(S / 'efekt.wav'), '-i', str(muzik), '-filter_complex',
     f"[0:a]asplit=2[ses][yan];[2:a]aresample={SR},aformat=channel_layouts=stereo,atrim=0:{SURE},asetpts=N/SR/TB,volume=0.09,afade=t=in:d=1.2,afade=t=out:st={SURE - 2.4}:d=2.4[m];"
-    f"[m][yan]sidechaincompress=threshold=0.02:ratio=4:attack=80:release=600[md];[ses][1:a][md]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[out]",
-    '-map', '[out]', '-ar', str(SR), '-t', str(SURE), str(S / 'final_miks.wav')], check=True)
+    f"[m][yan]sidechaincompress=threshold=0.02:ratio=4:attack=80:release=600[md];[ses][1:a][md]amix=inputs=3:duration=first:normalize=0[out]",
+    '-map', '[out]', '-ar', str(SR), '-t', str(SURE), str(S / 'ham_miks.wav')], check=True)
+# iki geçişli loudnorm: -14 LUFS, tepe -1,5 dBTP
+olc = subprocess.run(['ffmpeg', '-hide_banner', '-i', str(S / 'ham_miks.wav'), '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+d = json.loads(olc[olc.rindex('{'):olc.rindex('}') + 1])
+subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(S / 'ham_miks.wav'), '-af',
+    f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={d['input_i']}:measured_TP={d['input_tp']}:measured_LRA={d['input_lra']}:measured_thresh={d['input_thresh']}:offset={d['target_offset']}:linear=true",
+    '-ar', str(SR), str(S / 'final_miks.wav')], check=True)
+(S / 'ham_miks.wav').unlink()
 print('tamam', SURE, 'sn')
