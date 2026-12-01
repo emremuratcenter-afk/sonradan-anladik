@@ -1,7 +1,7 @@
 // Sonradan Anladık · cel insan karakterleri (cel.js üzerine). Önden yüz; kafa merkezi (0,0), gövde altta (y 128..600).
 // Seçenekler bas(): kadin, ten, sac, uzunSac, topuz, basortusu, sarik, sakal, biyik, fes, kipa, kask (konik), migfer (yuvarlak), gozluk,
 //   gx/gy (bakış), lid, kas (+endişe / -öfke), agiz (>=0 açık, -1 kapalı, -2 asık, -3 gülümseme), ir.
-// insan(): x, y, k, L, kumas, yaka, tamBoy (bacak/etek + ayakkabı; ayak tabanı y≈1150), pantolon, etek, corap, adim, ('ceket'|'elbise'|'palto'), kravat, kollar [{ust,alt,el,isaret,arka}], egim, basEgim, basY, sadeceKol.
+// insan(): x, y, k, L, kumas, yaka, onluk ([renkler]: önlük), tamBoy (bacak/etek + ayakkabı; ayak tabanı y≈1150), pantolon, etek, corap, adim, ('ceket'|'elbise'|'palto'), kravat, kollar [{ust,alt,el,isaret,arka}], egim, basEgim, basY, sadeceKol.
 const TENLER = { acik: ['#E2AA86', '#A86C54', '#FFE2C4'], orta: ['#C98E68', '#8A5440', '#FFD2AA'], esmer: ['#B8784F', '#7A4632', '#FFC892'] };
 const YUZ_E = sym(-118, [[52, -120, 92, -96, 96, -36], [100, 4, 96, 40, 82, 72], [64, 104, 34, 124, 0, 128]]);
 const YUZ_K = sym(-116, [[50, -118, 86, -96, 90, -38], [93, 2, 86, 44, 68, 76], [48, 104, 24, 118, 0, 120]]);
@@ -99,6 +99,11 @@ function insan(o) {
     for (const y of [360, 450]) fill(circ(0, y, 8), 'rgba(20,14,10,.8)');
   } else if (o.yaka === 'elbise') { stroke('M -50 130 C -20 166 20 166 50 130', cz, 3); if (o.bros) fill(circ(0, 176, 9), o.bros); }
   else stroke('M -42 132 L 0 210 L 42 132', cz, 3);
+  if (o.onluk) {
+    for (const sx of [1, -1]) stroke(`M ${sx * 64} 160 L ${sx * 52} 128`, o.onluk[1], 8);
+    cel(P('M -74 160 L 74 160 L 84 300 L 150 300 L 176 600 L -176 600 L -150 300 L -84 300 Z'), [{ c: o.onluk }], { L, s: 18, h: 5, line: cz, lw: 2.5 });
+    stroke('M -150 300 L 150 300', 'rgba(0,0,0,.25)', 4); fill('M -60 380 h 120 v 80 h -120 Z', 'rgba(0,0,0,.12)');
+  }
   castShadow(GOV, o.kadin ? YUZ_K : YUZ_E, 0, 40, 'rgba(30,15,20,.35)');
   ctx.save(); ctx.translate(0, o.basY || 0); ctx.rotate(o.basEgim || 0); bas({ ...o, L }); ctx.restore();
   kolCiz(false);
@@ -106,7 +111,7 @@ function insan(o) {
 }
 // Yerel el konumunu dünya koordinatına çevirir (egim yok sayılır).
 const elDunya = (o, i) => [o.x + o.kollar[i].el[0] * o.k, o.y + o.kollar[i].el[1] * o.k];
-// Arkadan kafa (omuz üstü çekim için): saç + kulak + yaka.
+// Arkadan kafa (omuz üstü çekim için): saç + kulak + yaka; sarik: [renkler] ile arkadan sarık.
 function arkaBas(o) {
   ctx.save(); ctx.translate(o.x, o.y); ctx.scale(o.k, o.k);
   const L = o.L || [0, -1];
@@ -114,6 +119,8 @@ function arkaBas(o) {
   cel(KULAKLAR, [{ c: o.ten || TENLER.orta }], { L, s: 8, h: 4, line: '#4A2418', lw: 2.5 });
   cel(P('M -100 20 C -112 -110 -50 -152 0 -152 C 60 -152 112 -110 100 20 C 90 80 60 110 0 112 C -60 110 -90 80 -100 20 Z'), [{ c: o.sac }], { L, s: 18, h: 6, line: '#0E0806', lw: 3 });
   if (o.kipa) cel(P('M -56 -136 C -46 -166 46 -166 56 -136 C 22 -146 -22 -146 -56 -136 Z'), [{ c: ['#2A3050', '#14182A', '#6A78A8'] }], { L, s: 5, h: 3, line: '#0A0C18', lw: 2.5 });
+  if (o.sarik) { cel(P('M -122 10 C -136 -120 -64 -182 0 -182 C 64 -182 136 -120 122 10 C 90 -10 -90 -10 -122 10 Z'), [{ c: o.sarik }], { L, s: 22, h: 6, line: '#3A2A20', lw: 3 });
+    for (const d of ['M -110 -40 C -60 -90 60 -100 116 -30', 'M -100 -100 C -40 -140 50 -144 104 -96', 'M -118 -4 C -60 -30 60 -34 120 0']) stroke(d, 'rgba(90,70,50,.45)', 4); }
   ctx.restore();
 }
 
