@@ -163,18 +163,18 @@ const SAHNELER = [
   { a: ZAMAN.bas[9], b: ZAMAN.bas[10], f: s10, y: 560, ton: 'rgba(120,140,220,.12)' },
   { a: ZAMAN.bas[10], b: ZAMAN.sure, f: s11, y: 560, ton: 'rgba(120,140,220,.12)' }];
 const SATIRLAR = [
-  [0.4, 6.75, 'Bir gece Hazreti Ömer, yanında Abdurrahman bin Avf ile Medine sokaklarını dolaşıyordu.', ["MEDİNE"]],
-  [7.9, 10.29, 'Bir evin önünden geçerken içeriden kahkahalar ve bağrışmalar duydular.', ["BAĞRIŞMALAR"]],
-  [11.22, 12.87, 'Hazreti Ömer, bu evin kime ait olduğunu sordu.', []],
-  [13.19, 13.94, 'Abdurrahman bilmediğini söyledi.', []],
-  [14.73, 19.06, 'Ev Rebia’nındı. İçeridekiler içki içip eğleniyordu.', ["İÇKİ"]],
-  [19.57, 22.44, 'Hazreti Ömer, gecenin bu saatinde onlara ne yapmaları gerektiğini sordu.', ["GECENİN"]],
-  [23.73, 26.72, 'Abdurrahman ise asıl hatayı yapanın onlar değil, kendileri olduğunu söyledi.', ["KENDİLERİ"]],
-  [27.46, 28.03, 'Hazreti Ömer şaşırdı.', ["ŞAŞIRDI"]],
-  [28.87, 32.54, 'Çünkü Allah, “Birbirinizin kusurlarını araştırmayın” buyuruyordu.', ["ARAŞTIRMAYIN"]],
-  [33.58, 37.25, 'Onlar ise gecenin bu saatinde, bir kapının önünde başkalarının kusurunu arıyordu.', ["KUSURUNU"]],
-  [38.62, 43.21, 'Hazreti Ömer bir an sustu. Sonra arkadaşının elini tuttu.', ["ELİNİ"]],
-  [44.13, 48.0, 'Ona hak verdi ve hemen oradan uzaklaştılar.', ["UZAKLAŞTILAR"]],
-  [49.12, 51.07, 'Yürürken şöyle dua etti:', []],
-  [51.69, 55.52, 'Allah, insanı hatasını yüzüne söyleyen dostlardan mahrum etmesin.', ["DOSTLARDAN"]]];
+  [0.4, 5.8, 'Bir gece Hazreti Ömer, yanında Abdurrahman bin Avf ile Medine sokaklarını dolaşıyordu.', ["MEDİNE"], [0.4, 0.7, 0.98, 1.46, 1.7, 2.24, 2.96, 3.25, 4.03, 3.98, 4.2, 4.76]],
+  [5.82, 9.97, 'Bir evin önünden geçerken içeriden kahkahalar ve bağrışmalar duydular.', ["BAĞRIŞMALAR"], [5.82, 5.96, 6.2, 6.6, 7.22, 7.86, 8.44, 8.6, 9.24]],
+  [10.12, 12.99, 'Hazreti Ömer, bu evin kime ait olduğunu sordu.', [], [10.12, 10.52, 11.14, 11.26, 11.58, 11.74, 12.0, 12.32]],
+  [13.14, 15.26, 'Abdurrahman bilmediğini söyledi.', [], [13.14, 13.74, 14.32]],
+  [15.28, 19.37, 'Ev Rebia’nındı. İçeridekiler içki içip eğleniyordu.', ["İÇKİ"], [15.28, 15.82, 16.98, 17.74, 18.14, 18.44]],
+  [19.54, 23.55, 'Hazreti Ömer, gecenin bu saatinde onlara ne yapmaları gerektiğini sordu.', ["GECENİN"], [19.54, 19.92, 20.56, 20.8, 21.02, 21.42, 21.8, 22.06, 22.42, 22.94]],
+  [23.7, 28.42, 'Abdurrahman ise asıl hatayı yapanın onlar değil, kendileri olduğunu söyledi.', ["KENDİLERİ"], [23.7, 24.32, 25.04, 25.18, 25.5, 26.04, 26.32, 26.74, 27.4, 27.72]],
+  [28.44, 30.11, 'Hazreti Ömer şaşırdı.', ["ŞAŞIRDI"], [28.44, 29.04, 29.2]],
+  [30.14, 33.49, 'Çünkü Allah, “Birbirinizin kusurlarını araştırmayın” buyuruyordu.', ["ARAŞTIRMAYIN"], [30.14, 30.38, 30.72, 31.68, 32.14, 32.8]],
+  [33.9, 38.97, 'Onlar ise gecenin bu saatinde, bir kapının önünde başkalarının kusurunu arıyordu.', ["KUSURUNU"], [33.9, 34.25, 34.84, 35.22, 35.42, 36.04, 36.44, 36.78, 37.06, 37.7, 38.16]],
+  [39.16, 43.26, 'Hazreti Ömer bir an sustu. Sonra arkadaşının elini tuttu.', ["ELİNİ"], [39.16, 39.52, 39.86, 40.06, 40.24, 41.06, 41.38, 42.18, 42.54]],
+  [43.28, 46.43, 'Ona hak verdi ve hemen oradan uzaklaştılar.', ["UZAKLAŞTILAR"], [43.28, 43.4, 43.62, 44.0, 44.68, 45.0, 45.34]],
+  [46.66, 48.43, 'Yürürken şöyle dua etti:', [], [46.66, 47.26, 47.6, 47.86]],
+  [48.82, 53.29, 'Allah, insanı hatasını yüzüne söyleyen dostlardan mahrum etmesin.', ["DOSTLARDAN"], [48.82, 49.74, 50.16, 50.72, 51.08, 51.52, 52.08, 52.58]]];
 bolumKur({ sure: SURE, sahneler: SAHNELER, satirlar: SATIRLAR, kaynak: 'Hucurat Suresi, 12. ayet', boya: () => { boyaMedine(); } });

@@ -1,51 +1,29 @@
-"""Bölüm 06 ses montajı: ElevenLabs replikleri (ses/replikler/r01..r14.mp3) sırayla yerleşir; sahne sınırları cümlelere göre hesaplanır
-(video/zaman.js), gece ambiyansı (cırcır böceği, rüzgâr) ve değnek vuruşu kodla, Gölgedeki Dua neşidesi kısık (konuşmada sidechain),
-iki geçişli -14 LUFS. Çalıştırma (proje kökünden): python3 bolumler/06-gecenin-bu-saatinde/ses/montaj.py
-Çıktılar: ses/diyalog.wav, ses/final_miks.wav, video/zaman.js, ses/replik_zaman.json"""
+"""Bölüm 06 ses montajı (tek parça anlatım): patronun ElevenLabs anlatımı (ses/anlatim.mp3, Orçun Togan) 0,4 sn gecikmeyle yerleşir;
+gece ambiyansı (cırcır böceği, rüzgâr) ve değnek vuruşu kodla, Gölgedeki Dua neşidesi kısık (konuşmada sidechain), iki geçişli -14 LUFS.
+Sahne zamanları video/zaman.js'te (anlatımın cümle başlarına göre; altyazı araclar/ses_hizala.py ile).
+Çalıştırma (proje kökünden): python3 bolumler/06-gecenin-bu-saatinde/ses/montaj.py"""
 import json, subprocess, wave, numpy as np
 from pathlib import Path
-B = Path(__file__).resolve().parent.parent; S = B / 'ses'; SR = 48000
-def sure(p): return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(p)]))
+from scipy.signal import butter, lfilter
+B = Path(__file__).resolve().parent.parent; S = B / 'ses'; SR = 48000; GECIKME = .4
+z = (B / 'video' / 'zaman.js').read_text(encoding='utf-8'); Z = json.loads(z[z.index('{'):z.rindex('}') + 1])
+SURE, VUR = Z['sure'], Z['bas'][3] + Z['vur']
 def oku(p):
     raw = subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-i', str(p), '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'])
     return np.frombuffer(raw, np.int16).astype(np.float32) / 32768
 def yaz(p, x):
-    x = np.vstack([x, x]) if x.ndim == 1 else x
+    x = np.vstack([x, x])
     with wave.open(str(p), 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x.T.clip(-1, 1) * 32767).astype(np.int16).tobytes())
-
-# sahne -> o sahnede okunan replikler (1'den), en kısa sahne süresi
-SAHNE = [([1], 0), ([2], 2.4), ([3, 4], 0), ([5, 6], 0), ([7], 0), ([8], 1.0), ([9], 3.1), ([10], 3.0), ([11], 4.6), ([12], 4.0), ([13, 14], 0)]
-ONCE, ARA, SONRA, IMZA = .35, .35, .33, 1.95
-dur = {i: sure(S / 'replikler' / f'r{i:02d}.mp3') for i in range(1, 15)}
-bas, rep_bas, t = [], {}, 0.0
-for n, (rl, enaz) in enumerate(SAHNE):
-    a = t; bas.append(round(a, 2)); t = a + (ONCE if n else .4)
-    for k, i in enumerate(rl):
-        if k: t += ARA
-        rep_bas[i] = round(t, 2); t += dur[i]
-    t = max(t + SONRA, a + enaz)
-SURE = round(t - SONRA + IMZA, 2)
-vur = round(rep_bas[6] - bas[3], 2)                   # s04: değnek "Gecenin bu saatinde!" ile yere vurur
-tut = round(rep_bas[11] + dur[11] * .5 - bas[8], 2)    # s09: el "elini tuttu" civarında kavranır
-(B / 'video' / 'zaman.js').write_text('// Sahne başlangıçları ve iç zamanlar, ses/montaj.py üretir (repliklere göre).\n' +
-    f'const ZAMAN = {json.dumps({"bas": bas, "sure": SURE, "vur": vur, "tut": tut})};\n', encoding='utf-8')
-json.dump({'replik': [[f'r{i:02d}', rep_bas[i], round(dur[i], 2)] for i in range(1, 15)]}, open(S / 'replik_zaman.json', 'w'), indent=1)
-
 N = int(SURE * SR); tt = np.arange(N) / SR; rng = np.random.default_rng(8)
-diyalog = np.zeros(N)
-for i in range(1, 15):
-    a = oku(S / 'replikler' / f'r{i:02d}.mp3'); j = int(rep_bas[i] * SR); a = a[:N - j]; diyalog[j:j + len(a)] += a
-yaz(S / 'diyalog.wav', diyalog)
-# gece ambiyansı: cırcır böceği cıvıltıları + alçak rüzgâr; değnek vuruşu
-amb = np.zeros(N)
-from scipy.signal import butter, lfilter
-b_, a_ = butter(2, 400 / (SR / 2)); amb += lfilter(b_, a_, rng.standard_normal(N)) * .012 * (1 + .5 * np.sin(tt * .7))
+ses = np.zeros(N); a = oku(S / 'anlatim.mp3'); j = int(GECIKME * SR); a = a[:N - j]; ses[j:j + len(a)] = a
+yaz(S / 'diyalog.wav', ses)
+amb = np.zeros(N); b_, a_ = butter(2, 400 / (SR / 2))
+amb += lfilter(b_, a_, rng.standard_normal(N)) * .012 * (1 + .5 * np.sin(tt * .7))
 for _ in range(int(SURE * 2.2)):
     t0 = rng.random() * SURE; f = 4200 + rng.random() * 900; n = int(SR * .18); x = np.arange(n) / SR
-    env = (np.sin(2 * np.pi * 28 * x) > .2) * np.exp(-x * 9); j = int(t0 * SR)
-    amb[j:j + n] += (np.sin(2 * np.pi * f * x) * env * .02)[:N - j]
-n = int(SR * .35); x = np.arange(n) / SR; j = int((bas[3] + vur) * SR)
-amb[j:j + n] += ((np.sin(2 * np.pi * (70 + 60 * np.exp(-x * 30)) * x) * np.exp(-x * 14) + lfilter(b_, a_, rng.standard_normal(n)) * np.exp(-x * 30) * 2) * .35)[:N - j]
+    env = (np.sin(2 * np.pi * 28 * x) > .2) * np.exp(-x * 9); k = int(t0 * SR); amb[k:k + n] += (np.sin(2 * np.pi * f * x) * env * .02)[:N - k]
+n = int(SR * .35); x = np.arange(n) / SR; k = int(VUR * SR)
+amb[k:k + n] += ((np.sin(2 * np.pi * (70 + 60 * np.exp(-x * 30)) * x) * np.exp(-x * 14) + lfilter(b_, a_, rng.standard_normal(n)) * np.exp(-x * 30) * 2) * .35)[:N - k]
 yaz(S / 'efekt.wav', amb)
 muzik = B.parent / '04-golgedeki-dua' / 'ses' / 'muzik.mp3'
 subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(S / 'diyalog.wav'), '-i', str(S / 'efekt.wav'), '-i', str(muzik), '-filter_complex',
@@ -57,5 +35,4 @@ d = json.loads(olc[olc.rindex('{'):olc.rindex('}') + 1])
 subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(S / 'ham_miks.wav'), '-af',
     f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={d['input_i']}:measured_TP={d['input_tp']}:measured_LRA={d['input_lra']}:measured_thresh={d['input_thresh']}:offset={d['target_offset']}:linear=true",
     '-ar', str(SR), str(S / 'final_miks.wav')], check=True)
-(S / 'ham_miks.wav').unlink()
-print('sahne başları', bas, 'süre', SURE, 'vur', vur, 'tut', tut)
+(S / 'ham_miks.wav').unlink(); print('tamam', SURE, 'sn; değnek', round(VUR, 2))

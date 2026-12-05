@@ -1,2 +1,2 @@
-// Sahne başlangıçları ve iç zamanlar, ses/montaj.py üretir (repliklere göre).
-const ZAMAN = {"bas": [0.0, 7.55, 10.87, 14.38, 23.38, 27.11, 28.52, 33.23, 38.27, 43.78, 48.77], "sure": 57.43, "vur": 5.19, "tut": 2.77};
+// Sahne başlangıçları ve iç zamanlar: patronun tek parça anlatımına (ses/anlatim.mp3, 0,4 sn gecikmeli) göre.
+const ZAMAN = {"bas": [0.0, 5.52, 9.82, 14.98, 23.4, 28.14, 29.84, 33.6, 38.86, 42.98, 46.36], "sure": 55.24, "vur": 5.58, "tut": 3.52};
