@@ -1,6 +1,6 @@
 // Sonradan Anladık · Bölüm 06 "Gecenin Bu Saatinde" · cel, sessiz. Standart: .claude/skills/sonradan-anladik/stil-rehberi.md
-// Hz. Ömer ve Abdurrahman bin Avf yüzsüz (arkadanYolcu). Şimdilik anahtar kare: gece Medine sokağı, sesin geldiği ev.
-const SURE = 6;
+// Hz. Ömer ve Abdurrahman bin Avf yüzsüz (arkadanYolcu, arkadan sarık); evin içindekiler görünmez. Kaynak: Hucurat 12.
+const SURE = 45.5;
 let MEDINE;
 const OMER = { renk: [['#3A2E28', '#1C1612', '#8A7060', '#FFC48A'], ['#30261F', '#18120E', '#7A6250', '#FFC48A']], sarik: ['#E8E0CC', '#A89E88', '#FFF6E0', '#FFD8A0'], ortu: ['#C8BCA4', '#7E7462', '#EDE4D0', '#FFD8A0'], asa: true };
 const ABDURRAHMAN = { renk: [['#7A6448', '#463824', '#B89A70', '#FFD8A0'], ['#6E5A40', '#3E3220', '#A88C64', '#FFD8A0']], sarik: ['#EDE6D6', '#A89E8C', '#FFFFFF', '#FFD8A0'], ortu: ['#5A6A58', '#323C30', '#8A9C86', '#FFD8A0'], asa: false };
@@ -52,15 +52,124 @@ function sesDalgasi(t, x, y, guc = 1) {
   for (let i = 0; i < 3; i++) { const k = (t * .9 + i / 3) % 1; ctx.save(); ctx.globalAlpha = (1 - k) * .75 * guc;
     stroke(`M ${x - 100 - k * 120} ${y - 40 - k * 60} q ${-30 - k * 20} ${40 + k * 40} 0 ${80 + k * 120}`, '#FFE2B0', 5); ctx.restore(); }
 }
-function sAnahtar(t) {
-  kam(lerp(1.04, 1.1, ease(cl(t / 6))), 560, 1100);
-  ctx.drawImage(MEDINE, 0, 0);
-  pencere(t);
-  sesDalgasi(t, PENCERE[0], PENCERE[1]);
-  const Lp = isik(420, 1100, PENCERE[0], PENCERE[1]);
-  arkadanYolcu({ ...ABDURRAHMAN, x: 560, y: 1150, k: .44, L: Lp, egim: .04 });
-  arkadanYolcu({ ...OMER, x: 340, y: 1110, k: .5, L: Lp, egim: .05 });
+// ---------- sahneler ----------
+const Lp = (x, y) => isik(x, y, PENCERE[0], PENCERE[1]);
+function ikili(t, o = {}) {
+  arkadanYolcu({ ...ABDURRAHMAN, x: 560, y: 1150, k: .44, L: Lp(560, 1150), egim: .04, ...o.a });
+  arkadanYolcu({ ...OMER, x: 340, y: 1110, k: .5, L: Lp(340, 1110), egim: .05, ...o.o });
 }
-const SAHNELER = [{ a: 0, b: 6, f: sAnahtar, y: 560, ton: 'rgba(120,140,220,.12)' }];
-const SATIRLAR = [[.4, 3.4, 'Bir evden yükselen sesler duydular.', ['SESLER']]];
-bolumKur({ sure: SURE, sahneler: SAHNELER, satirlar: SATIRLAR, boya: () => { boyaMedine(); } });
+function s01(t) {
+  // sokakta arkadan yürüyüş; kamera onları izler
+  const f = ease(cl(t / 5));
+  kam(lerp(1.0, 1.08, f), 520, 1080);
+  ctx.drawImage(MEDINE, 0, 0); pencere(t);
+  arkadanYolcu({ ...ABDURRAHMAN, x: lerp(640, 560, f), y: lerp(1330, 1150, f), k: lerp(.62, .44, f), yuru: t * 6 + 1.4, L: Lp(560, 1150) });
+  arkadanYolcu({ ...OMER, x: lerp(380, 340, f), y: lerp(1300, 1110, f), k: lerp(.7, .5, f), yuru: t * 6, L: Lp(340, 1110) });
+}
+function s02(t) {
+  kam(lerp(2.2, 2.35, ease(cl(t / 2.4))), PENCERE[0] - 40, PENCERE[1] + 20);
+  ctx.drawImage(MEDINE, 0, 0); pencere(t); sesDalgasi(t, PENCERE[0], PENCERE[1], 1.2);
+}
+function s03(t) {
+  const don = ss(2.0, 2.4, t);
+  kam(lerp(1.04, 1.1, ease(cl(t / 4.2))), 560, 1100);
+  ctx.drawImage(MEDINE, 0, 0); pencere(t); sesDalgasi(t, PENCERE[0], PENCERE[1], .7);
+  ikili(t, { o: { egim: lerp(.05, .12, ss(.1, .4, t)) }, a: { egim: lerp(.04, -.08, don) } });
+}
+function s04(t) {
+  // Ömer yakın, arkadan: "Gecenin bu saatinde!" — değnek yere vurulur
+  const vur = 3.0, sars = t > vur ? Math.exp(-(t - vur) * 10) * Math.sin((t - vur) * 60) * 6 : 0;
+  kam(lerp(1.5, 1.6, ease(cl(t / 5.6))), 470, 1160);
+  ctx.translate(0, sars);
+  ctx.drawImage(MEDINE, 0, 0); pencere(t); sesDalgasi(t, PENCERE[0], PENCERE[1], .6);
+  const kalk = t < vur ? ss(vur - .5, vur - .1, t) * 26 : 0;
+  arkadanYolcu({ ...ABDURRAHMAN, x: 600, y: 1150, k: .44, L: Lp(600, 1150), egim: -.04 });
+  arkadanYolcu({ ...OMER, x: 380, y: 1110 - kalk, k: .5, L: Lp(380, 1110), egim: .1 });
+  if (t > vur) { const d = t - vur, x = 380 - 246 * .5, y = 1110 + 840 * .5; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i - 4.5) * .3;
+    ctx.save(); ctx.globalAlpha = Math.max(0, .7 - d); fill(circ(x + Math.cos(a) * d * 120, y + Math.sin(a) * d * 50 + d * d * 80, 4 + i % 3 * 2), '#8A8AA8'); ctx.restore(); } }
+}
+function s05(t) {
+  // Abdurrahman yakın, arkadan; Ömer'e döner
+  const don = ss(.3, .8, t);
+  kam(lerp(1.55, 1.62, ease(cl(t / 3.8))), 600, 1170);
+  ctx.drawImage(MEDINE, 0, 0); pencere(t);
+  arkadanYolcu({ ...OMER, x: 340, y: 1110, k: .5, L: Lp(340, 1110), egim: .08 });
+  arkadanYolcu({ ...ABDURRAHMAN, x: 590, y: 1150, k: .44, L: Lp(590, 1150), egim: lerp(.04, -.12, don) });
+}
+function s06(t) {
+  // "Neden?" — Ömer keskin döner
+  kam(1.55, 470, 1160);
+  ctx.drawImage(MEDINE, 0, 0); pencere(t);
+  arkadanYolcu({ ...ABDURRAHMAN, x: 600, y: 1150, k: .44, L: Lp(600, 1150), egim: -.1 });
+  arkadanYolcu({ ...OMER, x: 380, y: 1110, k: .5, L: Lp(380, 1110), egim: lerp(.1, -.1, ease(ss(0, .35, t))) });
+}
+function s07(t) {
+  // ayet: kamera hilale ve yıldızlara kalkar
+  const f = ease(cl(t / 3.1));
+  kam(lerp(1.3, 1.6, f), lerp(620, 740, f), lerp(700, 300, f));
+  ctx.drawImage(MEDINE, 0, 0);
+  ctx.save(); ctx.globalCompositeOperation = 'screen'; for (let i = 0; i < 18; i++) { const r = rng(i + 3), x = r() * 1080, y = r() * 700, p = Math.sin(t * 3 + i) * .5 + .5; fill(circ(x, y, 1.5 + p * 2.5), `rgba(255,250,230,${.3 + p * .6})`); } ctx.restore();
+}
+function s08(t) {
+  // "ayıbını arıyoruz": iki gölge ışıklı duvara, pencerenin üstüne düşer
+  const f = ease(cl(t / 3.8));
+  kam(lerp(1.7, 1.85, f), 820, 1120);
+  ctx.drawImage(MEDINE, 0, 0); pencere(t);
+  // gölgeler: ayrı tuvalde çizilip düz renge çevrilir (kontursuz), yumuşak kenarla duvara basılır
+  const gc = document.createElement('canvas'); gc.width = W; gc.height = H; const gx = gc.getContext('2d'), ana = ctx;
+  ctx = gx; ctx.setTransform(ana.getTransform());
+  for (const [dx, k, o] of [[0, .62, OMER], [130, .55, ABDURRAHMAN]]) {
+    ctx.save(); ctx.translate(lerp(640, 700, f) + dx, 900); ctx.transform(1, 0, -.25, 1, 0, 0); ctx.scale(1, lerp(.9, 1.15, f));
+    arkadanYolcu({ ...o, x: 0, y: 0, k }); ctx.restore();
+  }
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-in'; ctx.fillStyle = '#14122A'; ctx.fillRect(0, 0, W, H);
+  ctx = ana; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = .62; ctx.filter = 'blur(5px)'; ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(gc, 0, 0); ctx.restore();
+}
+function s09(t) {
+  // eller: Ömer arkadaşının elini tutar
+  const tut = ease(ss(1.6, 2.6, t));
+  kam(1.0, 540, 960);
+  ctx.save(); ctx.filter = 'blur(10px) brightness(.55)'; ctx.drawImage(MEDINE, -300, -600, 1620, 2880); ctx.restore();
+  yakinEl(lerp(800, 650, tut), 1010, 1.7, ABDURRAHMAN.renk[0], Math.PI + .1);
+  yakinEl(lerp(360, 600, tut), lerp(1030, 975, tut), 1.7, OMER.renk[0], lerp(-.06, .12, tut));
+  ctx.save(); ctx.globalCompositeOperation = 'screen'; const g = ctx.createRadialGradient(560, 990, 10, 560, 990, 420); g.addColorStop(0, `rgba(255,190,110,${.25 * tut})`); g.addColorStop(1, 'rgba(255,170,90,0)'); ctx.fillStyle = g; ctx.fillRect(0, 400, W, 1200); ctx.restore();
+}
+function yuruyusUzak(t, sure, k0, k1) {
+  const f = ease(cl(t / sure));
+  arkadanYolcu({ ...ABDURRAHMAN, x: lerp(520, 470, f), y: lerp(1170, 1010, f), k: lerp(k0 * .9, k1 * .9, f), yuru: t * 7.5 + 1.2, L: [0, -1] });
+  arkadanYolcu({ ...OMER, x: lerp(380, 400, f), y: lerp(1140, 990, f), k: lerp(k0, k1, f), yuru: t * 7.5, L: [0, -1] });
+}
+function s10(t) {
+  kam(lerp(1.1, 1.0, ease(cl(t / 4.6))), 520, 1080);
+  ctx.drawImage(MEDINE, 0, 0); pencere(t);
+  yuruyusUzak(t, 4.6, .5, .34);
+}
+function s11(t) {
+  kam(lerp(1.0, 1.06, ease(cl(t / 7.7))), 540, 1000);
+  ctx.drawImage(MEDINE, 0, 0); pencere(t);
+  yuruyusUzak(t + 4.6, 12.3, .5, .2);
+}
+
+const SAHNELER = [
+  { a: 0, b: 5.0, f: s01, y: 560, ton: 'rgba(120,140,220,.12)' }, { a: 5.0, b: 7.4, f: s02, y: 560, ton: 'rgba(120,140,220,.12)' },
+  { a: 7.4, b: 11.6, f: s03, y: 560, ton: 'rgba(120,140,220,.12)' }, { a: 11.6, b: 17.2, f: s04, y: 560, ton: 'rgba(120,140,220,.12)' },
+  { a: 17.2, b: 21.0, f: s05, y: 560, ton: 'rgba(120,140,220,.12)' }, { a: 21.0, b: 22.0, f: s06, y: 560, ton: 'rgba(120,140,220,.12)' },
+  { a: 22.0, b: 25.1, f: s07, y: 1560, ton: 'rgba(120,140,220,.12)' }, { a: 25.1, b: 28.9, f: s08, y: 1560, ton: 'rgba(120,140,220,.12)' },
+  { a: 28.9, b: 33.2, f: s09, y: 1560 }, { a: 33.2, b: 37.8, f: s10, y: 560, ton: 'rgba(120,140,220,.12)' },
+  { a: 37.8, b: 45.5, f: s11, y: 560, ton: 'rgba(120,140,220,.12)' }];
+const SATIRLAR = [
+  [0.4, 4.8, 'Bir gece Halife Hazreti Ömer ile Abdurrahman bin Avf, Medine sokaklarında dolaşıyordu.', ['MEDİNE']],
+  [5.0, 7.0, 'Bir evden yükselen sesler duydular.', ['SESLER']],
+  [7.6, 9.2, 'Bu ev kimin, biliyor musun?', []],
+  [9.6, 10.6, 'Bilmiyorum.', []],
+  [11.0, 14.4, 'Rebia bin Ümeyye’nin evi. İçeride içmişler, bağırıp çağırıyorlar.', []],
+  [14.6, 16.9, 'Gecenin bu saatinde! Ne ceza verelim?', ['CEZA']],
+  [17.4, 20.7, 'Bana kalırsa cezayı hak eden onlar değil, biziz.', ['BİZİZ']],
+  [21.0, 21.8, 'Neden?', []],
+  [22.1, 25.0, 'Allah “İnsanların gizli ayıplarını araştırmayın” buyuruyor.', ['ARAŞTIRMAYIN']],
+  [25.2, 28.7, 'Biz ise gecenin bu saatinde onların ayıbını arıyoruz.', ['ARIYORUZ']],
+  [29.2, 32.9, 'Hazreti Ömer bir an durdu. Sonra arkadaşının elini tuttu.', ['ELİNİ']],
+  [33.4, 37.5, 'Tut elimden, hemen gidelim. Yoksa cezayı onlar bizden ister.', ['BİZDEN']],
+  [38.2, 39.6, 'Uzaklaşırken şöyle diyordu:', []],
+  [40.0, 43.6, 'Allah kimseyi, yanlışını düzelten dosttan mahrum etmesin.', ['DOSTTAN']]];
+bolumKur({ sure: SURE, sahneler: SAHNELER, satirlar: SATIRLAR, kaynak: 'Hucurat Suresi, 12. ayet', boya: () => { boyaMedine(); } });

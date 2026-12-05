@@ -7,6 +7,7 @@ http.server.SimpleHTTPRequestHandler.log_message = lambda *a: None
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 8811), functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT)))
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 KAPAKLAR = [  # (çıktı, bölüm sayfası, kare, başlık, sarı satırlar, üst yazı)
+    ('kapak-06-gecenin-bu-saatinde', 'bolumler/06-gecenin-bu-saatinde/video/index.html', 285, 'GECENİN\nBU SAATİNDE', [1], 'HZ. ÖMER VE ABDURRAHMAN BİN AVF'),
     ('kapak-05-din-de-sabun-gibidir', 'bolumler/05-din-de-sabun-gibidir/video/index.html', 405, 'DİN DE\nSABUN GİBİDİR', [1], 'BİR ÖĞÜT'),
     ('kapak-04-golgedeki-dua', 'bolumler/04-golgedeki-dua/video/index.html', 520, 'GÖLGEDEKİ\nDUA', [1], 'KASAS SURESİ, 22–28'),
     ('kapak-03-bir-kapi-iki-savas', 'bolumler/03-bir-kapi-iki-savas/video/index.html', 445, 'BİR KAPI,\nİKİ SAVAŞ', [1], 'GERÇEK HİKÂYE'),

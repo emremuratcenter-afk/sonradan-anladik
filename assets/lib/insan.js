@@ -206,3 +206,16 @@ function koyun(x, y, k, yon = 1, egil = 0, L = [0, -1], yun = ['#EDE2CC', '#B8A8
   ctx.restore();
   ctx.restore();
 }
+
+// yakinEl: yakın plan el (yen + manşet + el); isaret: işaret parmağı uzanır; ten: renk dizisi. (x, y) el bölgesi, rot el yönü.
+function yakinEl(x, y, k, kumas, rot = 0, isaret = false, ten = TENLER.orta) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(k, k);
+  const L = [-.4, -1];
+  cel(P('M -420 -60 L -150 -46 L -150 46 L -420 70 Z'), [{ c: kumas }], { L, s: 12, h: 5, line: '#2A1C14', lw: 3 });
+  cel(P('M -160 -50 L -130 -48 L -130 48 L -160 50 Z'), [{ c: [kumas[1], kumas[1], kumas[0]] }], { L, s: 3, line: '#2A1C14', lw: 3 });
+  cel(P('M -132 -40 C -90 -52 -30 -50 0 -36 C 20 -26 22 -6 4 2 C 30 10 30 30 6 36 C -40 46 -100 44 -132 40 Z'), [{ c: ten }], { L, s: 8, h: 4, line: '#4A2418', lw: 3 });
+  if (isaret) cel(limb(-10, -30, 96, -40, 15, 12), [{ c: ten }], { L, s: 5, h: 3, line: '#4A2418', lw: 3 });
+  for (const yy of [-8, 12, 30]) stroke(`M -30 ${yy} C -10 ${yy + 2} 4 ${yy + 2} 12 ${yy}`, 'rgba(90,40,20,.45)', 2.5);
+  cel(P('M -92 -44 C -70 -70 -40 -76 -20 -60 C -30 -50 -50 -40 -70 -36 Z'), [{ c: ten }], { L, s: 4, h: 2, line: '#4A2418', lw: 2.5 });
+  ctx.restore();
+}
