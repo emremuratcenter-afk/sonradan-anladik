@@ -13,14 +13,21 @@ Sonradan anlaşılan hikâyeler.
 Her hikâyenin sonunda bir "meğer…" var.
 ```
 
-## Öne çıkanlar (kapaklar 1080×1920; daire içinde ortadaki ikon görünür)
-| Kapak | Ad | İçerik |
-|---|---|---|
-| `oneKissa.png` | Kıssalar | Kur'an ve peygamber kıssaları (Gölgedeki Dua, Bindiği Gemiyi Neden Deldi?) |
-| `oneGercek.png` | Gerçek | Gerçek hayat hikâyeleri (Bir Kapı, İki Savaş) |
-| `oneYeni.png` | Yeni | Yeni bölüm duyuruları |
-| `oneSes.png` | Kamera arkası | Seslendirme ve yapım anları |
-| `oneHakkinda.png` | Hakkında | Sayfanın amacı, kaynaklar |
+## Öne çıkanlar (dini içerik yönü)
+Her öne çıkan için: kapak (`one*.png`, daire içinde ikon) + ilk story olarak ayet kartı (`hikaye*.png`, 1080×1920). Ayetler meal; ifadeler Diyanet mealine yakın.
+
+| Ad | Kapak | İlk story | Ayet |
+|---|---|---|---|
+| Kıssalar | `oneKissa.png` | `hikayeKissa.png` | "Andolsun, onların kıssalarında akıl sahipleri için bir ibret vardır." (Yusuf 111) |
+| Peygamberler | `onePeygamber.png` | `hikayePeygamber.png` | "Peygamberlerin haberlerinden, senin kalbini sağlamlaştıracak her şeyi sana anlatıyoruz." (Hûd 120) |
+| Sahabe | `oneSahabe.png` | `hikayeSahabe.png` | "Muhammed, Allah'ın Resûlüdür. Onunla beraber olanlar kâfirlere karşı çetin, birbirlerine karşı merhametlidirler." (Fetih 29) |
+| Gerçek Hikâyeler | `oneGercek.png` | `hikayeGercek.png` | "İyiliğin karşılığı ancak iyiliktir." (Rahmân 60) |
+| Öğütler | `oneOgut.png` | `hikayeOgut.png` | "Sen öğüt ver. Çünkü öğüt, mü'minlere fayda verir." (Zâriyât 55) |
+| Dua | `oneDua.png` | `hikayeDua.png` | "Rabbim! Doğrusu bana indireceğin her hayra muhtacım." (Kasas 24) |
+| Hakkında | `oneHakkinda.png` | `hikayeHakkinda.png` | "Allah, göklerin ve yerin nurudur." (Nûr 35) |
+
+Bölümlerin yerleşimi: Gölgedeki Dua → Peygamberler + Dua · Bindiği Gemiyi Neden Deldi? → Peygamberler · Gecenin Bu Saatinde → Sahabe · Bir Kapı, İki Savaş → Gerçek Hikâyeler · Din de Sabun Gibidir → Öğütler.
+Eski kapaklar (`oneYeni.png`, `oneSes.png`) isteğe bağlı.
 
 ## Reels kapakları
 Her Reels yüklerken "Kapağı düzenle → Film rulosundan ekle" ile ilgili kapağı seç. Başlık profil ızgarasının 3:4 kırpımında okunacak şekilde altta.

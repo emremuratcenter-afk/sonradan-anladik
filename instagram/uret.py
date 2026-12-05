@@ -23,7 +23,8 @@ with sync_playwright() as p:
         pg.goto(f'http://127.0.0.1:8811/{sayfa}?altyazisiz'); pg.wait_for_function('window.ready === true', timeout=60000)
         pg.evaluate(f'window.renderFrame({kare})'); kaydet(pg, f'kaynak/{ad}')
     pg.goto('http://127.0.0.1:8811/instagram/marka.html'); pg.wait_for_function('window.ready === true', timeout=60000)
-    for ad in ['logoA', 'logoB', 'logoC', 'oneKissa', 'oneGercek', 'oneYeni', 'oneSes', 'oneHakkinda']:
+    for ad in ['logoA', 'logoB', 'logoC', 'oneKissa', 'oneGercek', 'oneYeni', 'oneSes', 'oneHakkinda', 'onePeygamber', 'oneSahabe', 'oneDua', 'oneOgut',
+               'hikayeKissa', 'hikayePeygamber', 'hikayeSahabe', 'hikayeGercek', 'hikayeOgut', 'hikayeDua', 'hikayeHakkinda']:
         pg.evaluate(f"window.ciz('{ad}')"); kaydet(pg, ad)
     for ad, _, _, baslik, sari, ust in KAPAKLAR:
         pg.evaluate("([a, b, c, d]) => window.ciz('kapak', a, b, c, d)", [f'kaynak/{ad}.png', baslik, sari, ust]); kaydet(pg, ad)
