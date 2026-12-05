@@ -1,0 +1,98 @@
+{
+ "model": "eleven_multilingual_v2",
+ "sesler": {
+  "Ömer": {
+   "id": "5HEFEBb9WCCpCdgZE77B",
+   "ayar": {
+    "stability": 0.45,
+    "style": 0.25
+   }
+  },
+  "Abdurrahman": {
+   "id": "c9eIhSvMHBxtYhLX4oBt",
+   "ayar": {
+    "stability": 0.5,
+    "style": 0.2
+   }
+  },
+  "Anlatıcı": {
+   "id": "c9eIhSvMHBxtYhLX4oBt",
+   "ayar": {
+    "stability": 0.7,
+    "style": 0
+   }
+  }
+ },
+ "replikler": [
+  {
+   "dosya": "r01",
+   "kim": "Anlatıcı",
+   "metin": "Bir gece Halife Hazreti Ömer ile Abdurrahman bin Avf, Medine sokaklarında dolaşıyordu."
+  },
+  {
+   "dosya": "r02",
+   "kim": "Anlatıcı",
+   "metin": "Bir evden yükselen sesler duydular."
+  },
+  {
+   "dosya": "r03",
+   "kim": "Ömer",
+   "metin": "Bu ev kimin, biliyor musun?"
+  },
+  {
+   "dosya": "r04",
+   "kim": "Abdurrahman",
+   "metin": "Bilmiyorum."
+  },
+  {
+   "dosya": "r05",
+   "kim": "Ömer",
+   "metin": "Rebia bin Ümeyye'nin evi. İçeride içmişler, bağırıp çağırıyorlar."
+  },
+  {
+   "dosya": "r06",
+   "kim": "Ömer",
+   "metin": "Gecenin bu saatinde! Ne ceza verelim?"
+  },
+  {
+   "dosya": "r07",
+   "kim": "Abdurrahman",
+   "metin": "Bana kalırsa cezayı hak eden onlar değil, biziz."
+  },
+  {
+   "dosya": "r08",
+   "kim": "Ömer",
+   "metin": "Neden?"
+  },
+  {
+   "dosya": "r09",
+   "kim": "Abdurrahman",
+   "metin": "Allah “İnsanların gizli ayıplarını araştırmayın” buyuruyor."
+  },
+  {
+   "dosya": "r10",
+   "kim": "Abdurrahman",
+   "metin": "Biz ise gecenin bu saatinde onların ayıbını arıyoruz."
+  },
+  {
+   "dosya": "r11",
+   "kim": "Anlatıcı",
+   "metin": "Hazreti Ömer bir an durdu. Sonra arkadaşının elini tuttu."
+  },
+  {
+   "dosya": "r12",
+   "kim": "Ömer",
+   "metin": "Tut elimden, hemen gidelim. Yoksa cezayı onlar bizden ister."
+  },
+  {
+   "dosya": "r13",
+   "kim": "Anlatıcı",
+   "metin": "Uzaklaşırken şöyle diyordu:"
+  },
+  {
+   "dosya": "r14",
+   "kim": "Ömer",
+   "metin": "Allah kimseyi, yanlışını düzelten dosttan mahrum etmesin."
+  }
+ ]
+}
