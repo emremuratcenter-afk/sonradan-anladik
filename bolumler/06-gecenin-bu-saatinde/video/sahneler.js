@@ -1,6 +1,6 @@
 // Sonradan Anladık · Bölüm 06 "Gecenin Bu Saatinde" · cel, sessiz. Standart: .claude/skills/sonradan-anladik/stil-rehberi.md
 // Hz. Ömer ve Abdurrahman bin Avf yüzsüz (arkadanYolcu, arkadan sarık); evin içindekiler görünmez. Kaynak: Hucurat 12.
-const SURE = 45.5;
+const SURE = ZAMAN.sure;  // video/zaman.js: ses/montaj.py repliklere göre üretir
 let MEDINE;
 const OMER = { renk: [['#3A2E28', '#1C1612', '#8A7060', '#FFC48A'], ['#30261F', '#18120E', '#7A6250', '#FFC48A']], sarik: ['#E8E0CC', '#A89E88', '#FFF6E0', '#FFD8A0'], ortu: ['#C8BCA4', '#7E7462', '#EDE4D0', '#FFD8A0'], asa: true };
 const ABDURRAHMAN = { renk: [['#7A6448', '#463824', '#B89A70', '#FFD8A0'], ['#6E5A40', '#3E3220', '#A88C64', '#FFD8A0']], sarik: ['#EDE6D6', '#A89E8C', '#FFFFFF', '#FFD8A0'], ortu: ['#5A6A58', '#323C30', '#8A9C86', '#FFD8A0'], asa: false };
@@ -78,7 +78,7 @@ function s03(t) {
 }
 function s04(t) {
   // Ömer yakın, arkadan: "Gecenin bu saatinde!" — değnek yere vurulur
-  const vur = 3.0, sars = t > vur ? Math.exp(-(t - vur) * 10) * Math.sin((t - vur) * 60) * 6 : 0;
+  const vur = ZAMAN.vur, sars = t > vur ? Math.exp(-(t - vur) * 10) * Math.sin((t - vur) * 60) * 6 : 0;
   kam(lerp(1.5, 1.6, ease(cl(t / 5.6))), 470, 1160);
   ctx.translate(0, sars);
   ctx.drawImage(MEDINE, 0, 0); pencere(t); sesDalgasi(t, PENCERE[0], PENCERE[1], .6);
@@ -127,7 +127,7 @@ function s08(t) {
 }
 function s09(t) {
   // eller: Ömer arkadaşının elini tutar
-  const tut = ease(ss(1.6, 2.6, t));
+  const tut = ease(ss(ZAMAN.tut - .5, ZAMAN.tut + .5, t));
   kam(1.0, 540, 960);
   ctx.save(); ctx.filter = 'blur(10px) brightness(.55)'; ctx.drawImage(MEDINE, -300, -600, 1620, 2880); ctx.restore();
   yakinEl(lerp(800, 650, tut), 1010, 1.7, ABDURRAHMAN.renk[0], Math.PI + .1);
@@ -151,25 +151,30 @@ function s11(t) {
 }
 
 const SAHNELER = [
-  { a: 0, b: 5.0, f: s01, y: 560, ton: 'rgba(120,140,220,.12)' }, { a: 5.0, b: 7.4, f: s02, y: 560, ton: 'rgba(120,140,220,.12)' },
-  { a: 7.4, b: 11.6, f: s03, y: 560, ton: 'rgba(120,140,220,.12)' }, { a: 11.6, b: 17.2, f: s04, y: 560, ton: 'rgba(120,140,220,.12)' },
-  { a: 17.2, b: 21.0, f: s05, y: 560, ton: 'rgba(120,140,220,.12)' }, { a: 21.0, b: 22.0, f: s06, y: 560, ton: 'rgba(120,140,220,.12)' },
-  { a: 22.0, b: 25.1, f: s07, y: 1560, ton: 'rgba(120,140,220,.12)' }, { a: 25.1, b: 28.9, f: s08, y: 1560, ton: 'rgba(120,140,220,.12)' },
-  { a: 28.9, b: 33.2, f: s09, y: 1560 }, { a: 33.2, b: 37.8, f: s10, y: 560, ton: 'rgba(120,140,220,.12)' },
-  { a: 37.8, b: 45.5, f: s11, y: 560, ton: 'rgba(120,140,220,.12)' }];
+  { a: ZAMAN.bas[0], b: ZAMAN.bas[1], f: s01, y: 560, ton: 'rgba(120,140,220,.12)' },
+  { a: ZAMAN.bas[1], b: ZAMAN.bas[2], f: s02, y: 560, ton: 'rgba(120,140,220,.12)' },
+  { a: ZAMAN.bas[2], b: ZAMAN.bas[3], f: s03, y: 560, ton: 'rgba(120,140,220,.12)' },
+  { a: ZAMAN.bas[3], b: ZAMAN.bas[4], f: s04, y: 560, ton: 'rgba(120,140,220,.12)' },
+  { a: ZAMAN.bas[4], b: ZAMAN.bas[5], f: s05, y: 560, ton: 'rgba(120,140,220,.12)' },
+  { a: ZAMAN.bas[5], b: ZAMAN.bas[6], f: s06, y: 560, ton: 'rgba(120,140,220,.12)' },
+  { a: ZAMAN.bas[6], b: ZAMAN.bas[7], f: s07, y: 1560, ton: 'rgba(120,140,220,.12)' },
+  { a: ZAMAN.bas[7], b: ZAMAN.bas[8], f: s08, y: 1560, ton: 'rgba(120,140,220,.12)' },
+  { a: ZAMAN.bas[8], b: ZAMAN.bas[9], f: s09, y: 1560 },
+  { a: ZAMAN.bas[9], b: ZAMAN.bas[10], f: s10, y: 560, ton: 'rgba(120,140,220,.12)' },
+  { a: ZAMAN.bas[10], b: ZAMAN.sure, f: s11, y: 560, ton: 'rgba(120,140,220,.12)' }];
 const SATIRLAR = [
-  [0.4, 4.8, 'Bir gece Halife Hazreti Ömer ile Abdurrahman bin Avf, Medine sokaklarında dolaşıyordu.', ['MEDİNE']],
-  [5.0, 7.0, 'Bir evden yükselen sesler duydular.', ['SESLER']],
-  [7.6, 9.2, 'Bu ev kimin, biliyor musun?', []],
-  [9.6, 10.6, 'Bilmiyorum.', []],
-  [11.0, 14.4, 'Rebia bin Ümeyye’nin evi. İçeride içmişler, bağırıp çağırıyorlar.', []],
-  [14.6, 16.9, 'Gecenin bu saatinde! Ne ceza verelim?', ['CEZA']],
-  [17.4, 20.7, 'Bana kalırsa cezayı hak eden onlar değil, biziz.', ['BİZİZ']],
-  [21.0, 21.8, 'Neden?', []],
-  [22.1, 25.0, 'Allah “İnsanların gizli ayıplarını araştırmayın” buyuruyor.', ['ARAŞTIRMAYIN']],
-  [25.2, 28.7, 'Biz ise gecenin bu saatinde onların ayıbını arıyoruz.', ['ARIYORUZ']],
-  [29.2, 32.9, 'Hazreti Ömer bir an durdu. Sonra arkadaşının elini tuttu.', ['ELİNİ']],
-  [33.4, 37.5, 'Tut elimden, hemen gidelim. Yoksa cezayı onlar bizden ister.', ['BİZDEN']],
-  [38.2, 39.6, 'Uzaklaşırken şöyle diyordu:', []],
-  [40.0, 43.6, 'Allah kimseyi, yanlışını düzelten dosttan mahrum etmesin.', ['DOSTTAN']]];
+  [0.4, 6.75, 'Bir gece Halife Hazreti Ömer ile Abdurrahman bin Avf, Medine sokaklarında dolaşıyordu.', ['MEDİNE'], [0.4, 0.72, 1.14, 1.6, 1.98, 2.3, 2.76, 3.48, 3.7, 4.7, 5.04, 5.72]],
+  [7.9, 10.29, 'Bir evden yükselen sesler duydular.', ['SESLER'], [7.9, 8.18, 8.62, 9.12, 9.56]],
+  [11.22, 12.87, 'Bu ev kimin, biliyor musun?', [], [11.22, 11.44, 11.7, 12.1, 12.38]],
+  [13.19, 13.94, 'Bilmiyorum.', [], [13.19]],
+  [14.73, 19.06, 'Rebia bin Ümeyye’nin evi. İçeride içmişler, bağırıp çağırıyorlar.', [], [14.73, 15.11, 15.25, 15.73, 16.71, 16.99, 17.95, 18.23]],
+  [19.57, 22.44, 'Gecenin bu saatinde! Ne ceza verelim?', ['CEZA'], [19.57, 20.15, 20.35, 21.11, 21.43, 21.83]],
+  [23.73, 26.72, 'Bana kalırsa cezayı hak eden onlar değil, biziz.', ['BİZİZ'], [23.73, 24.01, 24.45, 24.87, 25.07, 25.25, 25.55, 26.17]],
+  [27.46, 28.03, 'Neden?', [], [27.46]],
+  [28.87, 32.54, 'Allah “İnsanların gizli ayıplarını araştırmayın” buyuruyor.', ['ARAŞTIRMAYIN'], [28.87, 29.35, 30.03, 30.41, 30.95, 31.69]],
+  [33.58, 37.25, 'Biz ise gecenin bu saatinde onların ayıbını arıyoruz.', ['ARIYORUZ'], [33.58, 33.92, 34.44, 35.04, 35.2, 35.9, 36.38, 36.8]],
+  [38.62, 43.21, 'Hazreti Ömer bir an durdu. Sonra arkadaşının elini tuttu.', ['ELİNİ'], [38.62, 39.2, 39.66, 39.92, 40.08, 41.08, 41.38, 42.12, 42.54]],
+  [44.13, 48.0, 'Tut elimden, hemen gidelim. Yoksa cezayı onlar bizden ister.', ['BİZDEN'], [44.13, 44.41, 44.97, 45.19, 46.07, 46.41, 46.89, 47.17, 47.53]],
+  [49.12, 51.07, 'Uzaklaşırken şöyle diyordu:', [], [49.12, 50.04, 50.38]],
+  [51.69, 55.52, 'Allah kimseyi, yanlışını düzelten dosttan mahrum etmesin.', ['DOSTTAN'], [51.69, 52.11, 52.85, 53.41, 53.95, 54.43, 54.83]]];
 bolumKur({ sure: SURE, sahneler: SAHNELER, satirlar: SATIRLAR, kaynak: 'Hucurat Suresi, 12. ayet', boya: () => { boyaMedine(); } });
