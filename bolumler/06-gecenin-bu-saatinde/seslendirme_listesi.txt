@@ -1,0 +1,50 @@
+GECENİN BU SAATİNDE · ElevenLabs seslendirme listesi
+
+Her satırı ayrı üret, dosyayı yanındaki adla kaydet (r01.mp3 … r14.mp3), hepsini tek zip yap ve gönder.
+Model: Eleven Multilingual v2 · Dil: Türkçe
+
+Hz. Ömer → Eyüp Tulûhan Etker
+Abdurrahman bin Avf → Orçun Togan
+Anlatıcı → Orçun Togan (daha sakin; Stability'yi biraz artır)
+
+r01.mp3 · Orçun Togan (sakin, anlatıcı tonu) · Anlatıcı
+   Bir gece Halife Hazreti Ömer ile Abdurrahman bin Avf, Medine sokaklarında dolaşıyordu.
+
+r02.mp3 · Orçun Togan (sakin, anlatıcı tonu) · Anlatıcı
+   Bir evden yükselen sesler duydular.
+
+r03.mp3 · Eyüp Tulûhan Etker · Ömer
+   Bu ev kimin, biliyor musun?
+
+r04.mp3 · Orçun Togan · Abdurrahman
+   Bilmiyorum.
+
+r05.mp3 · Eyüp Tulûhan Etker · Ömer
+   Rebia bin Ümeyye'nin evi. İçeride içmişler, bağırıp çağırıyorlar.
+
+r06.mp3 · Eyüp Tulûhan Etker · Ömer
+   Gecenin bu saatinde! Ne ceza verelim?
+
+r07.mp3 · Orçun Togan · Abdurrahman
+   Bana kalırsa cezayı hak eden onlar değil, biziz.
+
+r08.mp3 · Eyüp Tulûhan Etker · Ömer
+   Neden?
+
+r09.mp3 · Orçun Togan · Abdurrahman
+   Allah “İnsanların gizli ayıplarını araştırmayın” buyuruyor.
+
+r10.mp3 · Orçun Togan · Abdurrahman
+   Biz ise gecenin bu saatinde onların ayıbını arıyoruz.
+
+r11.mp3 · Orçun Togan (sakin, anlatıcı tonu) · Anlatıcı
+   Hazreti Ömer bir an durdu. Sonra arkadaşının elini tuttu.
+
+r12.mp3 · Eyüp Tulûhan Etker · Ömer
+   Tut elimden, hemen gidelim. Yoksa cezayı onlar bizden ister.
+
+r13.mp3 · Orçun Togan (sakin, anlatıcı tonu) · Anlatıcı
+   Uzaklaşırken şöyle diyordu:
+
+r14.mp3 · Eyüp Tulûhan Etker · Ömer
+   Allah kimseyi, yanlışını düzelten dosttan mahrum etmesin.
