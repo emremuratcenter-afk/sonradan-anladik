@@ -1,28 +1,12 @@
 {
  "model": "eleven_multilingual_v2",
  "sesler": {
-  "Ömer": {
+  "Anlatıcı": {
    "id": "5HEFEBb9WCCpCdgZE77B",
    "ad": "Eyüp Tulûhan Etker",
    "ayar": {
-    "stability": 0.45,
-    "style": 0.25
-   }
-  },
-  "Abdurrahman": {
-   "id": "c9eIhSvMHBxtYhLX4oBt",
-   "ad": "Orçun Togan",
-   "ayar": {
-    "stability": 0.5,
-    "style": 0.2
-   }
-  },
-  "Anlatıcı": {
-   "id": "c9eIhSvMHBxtYhLX4oBt",
-   "ad": "Orçun Togan (anlatıcı)",
-   "ayar": {
-    "stability": 0.7,
-    "style": 0
+    "stability": 0.6,
+    "style": 0.15
    }
   }
  },
@@ -39,43 +23,43 @@
   },
   {
    "dosya": "r03",
-   "kim": "Ömer",
-   "metin": "Bu ev kimin, biliyor musun?"
+   "kim": "Anlatıcı",
+   "metin": "Hazreti Ömer, bu evin kime ait olduğunu sordu."
   },
   {
    "dosya": "r04",
-   "kim": "Abdurrahman",
-   "metin": "Hayır, bilmiyorum."
+   "kim": "Anlatıcı",
+   "metin": "Abdurrahman bilmediğini söyledi."
   },
   {
    "dosya": "r05",
-   "kim": "Ömer",
-   "metin": "Rebia'nın evi. İçeride içki içip eğleniyorlar."
+   "kim": "Anlatıcı",
+   "metin": "Ev Rebia'nındı. İçeridekiler içki içip eğleniyordu."
   },
   {
    "dosya": "r06",
-   "kim": "Ömer",
-   "metin": "Gecenin bu saatinde! Bunlara ne yapalım?"
+   "kim": "Anlatıcı",
+   "metin": "Hazreti Ömer, gecenin bu saatinde onlara ne yapmaları gerektiğini sordu."
   },
   {
    "dosya": "r07",
-   "kim": "Abdurrahman",
-   "metin": "Bence asıl hatayı yapan onlar değil, biziz."
+   "kim": "Anlatıcı",
+   "metin": "Abdurrahman ise asıl hatayı yapanın onlar değil, kendileri olduğunu söyledi."
   },
   {
    "dosya": "r08",
-   "kim": "Ömer",
-   "metin": "Nasıl yani?"
+   "kim": "Anlatıcı",
+   "metin": "Hazreti Ömer şaşırdı."
   },
   {
    "dosya": "r09",
-   "kim": "Abdurrahman",
-   "metin": "Allah, “Birbirinizin kusurlarını araştırmayın” buyuruyor."
+   "kim": "Anlatıcı",
+   "metin": "Çünkü Allah, “Birbirinizin kusurlarını araştırmayın” buyuruyordu."
   },
   {
    "dosya": "r10",
-   "kim": "Abdurrahman",
-   "metin": "Biz ise gecenin bu saatinde, kapılarının önünde onların kusurunu arıyoruz."
+   "kim": "Anlatıcı",
+   "metin": "Onlar ise gecenin bu saatinde, bir kapının önünde başkalarının kusurunu arıyordu."
   },
   {
    "dosya": "r11",
@@ -84,8 +68,8 @@
   },
   {
    "dosya": "r12",
-   "kim": "Ömer",
-   "metin": "Haklısın. Hadi, hemen buradan uzaklaşalım."
+   "kim": "Anlatıcı",
+   "metin": "Ona hak verdi ve hemen oradan uzaklaştılar."
   },
   {
    "dosya": "r13",
@@ -94,7 +78,7 @@
   },
   {
    "dosya": "r14",
-   "kim": "Ömer",
+   "kim": "Anlatıcı",
    "metin": "Allah, insanı hatasını yüzüne söyleyen dostlardan mahrum etmesin."
   }
  ],

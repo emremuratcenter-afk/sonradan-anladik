@@ -1,50 +1,51 @@
-GECENİN BU SAATİNDE · ElevenLabs seslendirme listesi (yeni metin)
+GECENİN BU SAATİNDE · ElevenLabs seslendirme listesi (yalnız anlatıcı)
 
-Her satırı ayrı üret, dosyayı yanındaki adla kaydet (r01.mp3 … r14.mp3), hepsini tek zip yap ve gönder.
-Model: Eleven Multilingual v2 · Dil: Türkçe
+Tek ses: Eyüp Tulûhan Etker · Model: Eleven Multilingual v2 · Dil: Türkçe
 
-Hz. Ömer → Eyüp Tulûhan Etker
-Abdurrahman bin Avf → Orçun Togan
-Anlatıcı → Orçun Togan (daha sakin; Stability'yi biraz artır)
+Her satırı ayrı üret, yanındaki adla kaydet (r01.mp3 … r14.mp3), hepsini tek zip yap ve gönder.
+İstersen tek seferde de üretebilirsin: tüm metni bir dosya olarak (anlatim.mp3) gönder, ben cümlelere bölerim.
 
-r01.mp3 · Orçun Togan (sakin, anlatıcı tonu) · Anlatıcı
+r01.mp3
    Bir gece Hazreti Ömer, yanında Abdurrahman bin Avf ile Medine sokaklarını dolaşıyordu.
 
-r02.mp3 · Orçun Togan (sakin, anlatıcı tonu) · Anlatıcı
+r02.mp3
    Bir evin önünden geçerken içeriden kahkahalar ve bağrışmalar duydular.
 
-r03.mp3 · Eyüp Tulûhan Etker · Ömer
-   Bu ev kimin, biliyor musun?
+r03.mp3
+   Hazreti Ömer, bu evin kime ait olduğunu sordu.
 
-r04.mp3 · Orçun Togan · Abdurrahman
-   Hayır, bilmiyorum.
+r04.mp3
+   Abdurrahman bilmediğini söyledi.
 
-r05.mp3 · Eyüp Tulûhan Etker · Ömer
-   Rebia'nın evi. İçeride içki içip eğleniyorlar.
+r05.mp3
+   Ev Rebia'nındı. İçeridekiler içki içip eğleniyordu.
 
-r06.mp3 · Eyüp Tulûhan Etker · Ömer
-   Gecenin bu saatinde! Bunlara ne yapalım?
+r06.mp3
+   Hazreti Ömer, gecenin bu saatinde onlara ne yapmaları gerektiğini sordu.
 
-r07.mp3 · Orçun Togan · Abdurrahman
-   Bence asıl hatayı yapan onlar değil, biziz.
+r07.mp3
+   Abdurrahman ise asıl hatayı yapanın onlar değil, kendileri olduğunu söyledi.
 
-r08.mp3 · Eyüp Tulûhan Etker · Ömer
-   Nasıl yani?
+r08.mp3
+   Hazreti Ömer şaşırdı.
 
-r09.mp3 · Orçun Togan · Abdurrahman
-   Allah, “Birbirinizin kusurlarını araştırmayın” buyuruyor.
+r09.mp3
+   Çünkü Allah, “Birbirinizin kusurlarını araştırmayın” buyuruyordu.
 
-r10.mp3 · Orçun Togan · Abdurrahman
-   Biz ise gecenin bu saatinde, kapılarının önünde onların kusurunu arıyoruz.
+r10.mp3
+   Onlar ise gecenin bu saatinde, bir kapının önünde başkalarının kusurunu arıyordu.
 
-r11.mp3 · Orçun Togan (sakin, anlatıcı tonu) · Anlatıcı
+r11.mp3
    Hazreti Ömer bir an sustu. Sonra arkadaşının elini tuttu.
 
-r12.mp3 · Eyüp Tulûhan Etker · Ömer
-   Haklısın. Hadi, hemen buradan uzaklaşalım.
+r12.mp3
+   Ona hak verdi ve hemen oradan uzaklaştılar.
 
-r13.mp3 · Orçun Togan (sakin, anlatıcı tonu) · Anlatıcı
+r13.mp3
    Yürürken şöyle dua etti:
 
-r14.mp3 · Eyüp Tulûhan Etker · Ömer
+r14.mp3
    Allah, insanı hatasını yüzüne söyleyen dostlardan mahrum etmesin.
+
+Tek parça metin:
+Bir gece Hazreti Ömer, yanında Abdurrahman bin Avf ile Medine sokaklarını dolaşıyordu. Bir evin önünden geçerken içeriden kahkahalar ve bağrışmalar duydular. Hazreti Ömer, bu evin kime ait olduğunu sordu. Abdurrahman bilmediğini söyledi. Ev Rebia'nındı. İçeridekiler içki içip eğleniyordu. Hazreti Ömer, gecenin bu saatinde onlara ne yapmaları gerektiğini sordu. Abdurrahman ise asıl hatayı yapanın onlar değil, kendileri olduğunu söyledi. Hazreti Ömer şaşırdı. Çünkü Allah, “Birbirinizin kusurlarını araştırmayın” buyuruyordu. Onlar ise gecenin bu saatinde, bir kapının önünde başkalarının kusurunu arıyordu. Hazreti Ömer bir an sustu. Sonra arkadaşının elini tuttu. Ona hak verdi ve hemen oradan uzaklaştılar. Yürürken şöyle dua etti: Allah, insanı hatasını yüzüne söyleyen dostlardan mahrum etmesin.

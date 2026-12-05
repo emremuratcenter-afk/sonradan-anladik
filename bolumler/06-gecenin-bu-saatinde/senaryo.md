@@ -8,21 +8,21 @@ Patronun başlığı: "Sizin yanlışınızı düzeltecek adam anasından doğma
 - Evin içindekiler görünmez: yalnız pencereden sızan ışık, gölgeler ve ses dalgaları.
 - Gece Medine: kerpiç evler, hurma ağaçları, hilal, yıldızlar; tek sıcak ışık: evin penceresi.
 
-## Reels senaryosu (sade Türkçe, patron düzeltmesiyle; onaylı akış)
+## Reels senaryosu (yalnız anlatıcı; patron kararı)
 
-Anlatıcı: Bir gece Hazreti Ömer, yanında Abdurrahman bin Avf ile Medine sokaklarını dolaşıyordu.
-Anlatıcı: Bir evin önünden geçerken içeriden kahkahalar ve bağrışmalar duydular.
-Ömer: Bu ev kimin, biliyor musun?
-Abdurrahman: Hayır, bilmiyorum.
-Ömer: Rebia’nın evi. İçeride içki içip eğleniyorlar.
-Ömer: Gecenin bu saatinde! Bunlara ne yapalım?
-Abdurrahman: Bence asıl hatayı yapan onlar değil, biziz.
-Ömer: Nasıl yani?
-Abdurrahman: Allah, “Birbirinizin kusurlarını araştırmayın” buyuruyor.
-Abdurrahman: Biz ise gecenin bu saatinde, kapılarının önünde onların kusurunu arıyoruz.
-Anlatıcı: Hazreti Ömer bir an sustu. Sonra arkadaşının elini tuttu.
-Ömer: Haklısın. Hadi, hemen buradan uzaklaşalım.
-Anlatıcı: Yürürken şöyle dua etti:
-Ömer: Allah, insanı hatasını yüzüne söyleyen dostlardan mahrum etmesin.
+Bir gece Hazreti Ömer, yanında Abdurrahman bin Avf ile Medine sokaklarını dolaşıyordu.
+Bir evin önünden geçerken içeriden kahkahalar ve bağrışmalar duydular.
+Hazreti Ömer, bu evin kime ait olduğunu sordu.
+Abdurrahman bilmediğini söyledi.
+Ev Rebia’nındı. İçeridekiler içki içip eğleniyordu.
+Hazreti Ömer, gecenin bu saatinde onlara ne yapmaları gerektiğini sordu.
+Abdurrahman ise asıl hatayı yapanın onlar değil, kendileri olduğunu söyledi.
+Hazreti Ömer şaşırdı.
+Çünkü Allah, “Birbirinizin kusurlarını araştırmayın” buyuruyordu.
+Onlar ise gecenin bu saatinde, bir kapının önünde başkalarının kusurunu arıyordu.
+Hazreti Ömer bir an sustu. Sonra arkadaşının elini tuttu.
+Ona hak verdi ve hemen oradan uzaklaştılar.
+Yürürken şöyle dua etti:
+Allah, insanı hatasını yüzüne söyleyen dostlardan mahrum etmesin.
 
 Kaynak · Hucurat Suresi, 12. ayet (Diyanet meali: "Birbirinizin kusurlarını araştırmayın.")
