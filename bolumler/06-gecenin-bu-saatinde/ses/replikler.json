@@ -2,24 +2,24 @@
  "model": "eleven_multilingual_v2",
  "sesler": {
   "Ömer": {
-   "id": "nPczCjzI2devNBz1zQrb",
-   "ad": "Brian (hazır)",
+   "id": "5HEFEBb9WCCpCdgZE77B",
+   "ad": "Eyüp Tulûhan Etker",
+   "ayar": {
+    "stability": 0.45,
+    "style": 0.25
+   }
+  },
+  "Abdurrahman": {
+   "id": "c9eIhSvMHBxtYhLX4oBt",
+   "ad": "Orçun Togan",
    "ayar": {
     "stability": 0.5,
     "style": 0.2
    }
   },
-  "Abdurrahman": {
-   "id": "JBFqnCBsd6RMkjVDRZzb",
-   "ad": "George (hazır)",
-   "ayar": {
-    "stability": 0.5,
-    "style": 0.15
-   }
-  },
   "Anlatıcı": {
-   "id": "onwK4e9ZLuTAKqWW03F9",
-   "ad": "Daniel (hazır)",
+   "id": "c9eIhSvMHBxtYhLX4oBt",
+   "ad": "Orçun Togan (anlatıcı)",
    "ayar": {
     "stability": 0.7,
     "style": 0
@@ -30,12 +30,12 @@
   {
    "dosya": "r01",
    "kim": "Anlatıcı",
-   "metin": "Bir gece Halife Hazreti Ömer ile Abdurrahman bin Avf, Medine sokaklarında dolaşıyordu."
+   "metin": "Bir gece Hazreti Ömer, yanında Abdurrahman bin Avf ile Medine sokaklarını dolaşıyordu."
   },
   {
    "dosya": "r02",
    "kim": "Anlatıcı",
-   "metin": "Bir evden yükselen sesler duydular."
+   "metin": "Bir evin önünden geçerken içeriden kahkahalar ve bağrışmalar duydular."
   },
   {
    "dosya": "r03",
@@ -45,57 +45,57 @@
   {
    "dosya": "r04",
    "kim": "Abdurrahman",
-   "metin": "Bilmiyorum."
+   "metin": "Hayır, bilmiyorum."
   },
   {
    "dosya": "r05",
    "kim": "Ömer",
-   "metin": "Rebia bin Ümeyye'nin evi. İçeride içmişler, bağırıp çağırıyorlar."
+   "metin": "Rebia'nın evi. İçeride içki içip eğleniyorlar."
   },
   {
    "dosya": "r06",
    "kim": "Ömer",
-   "metin": "Gecenin bu saatinde! Ne ceza verelim?"
+   "metin": "Gecenin bu saatinde! Bunlara ne yapalım?"
   },
   {
    "dosya": "r07",
    "kim": "Abdurrahman",
-   "metin": "Bana kalırsa cezayı hak eden onlar değil, biziz."
+   "metin": "Bence asıl hatayı yapan onlar değil, biziz."
   },
   {
    "dosya": "r08",
    "kim": "Ömer",
-   "metin": "Neden?"
+   "metin": "Nasıl yani?"
   },
   {
    "dosya": "r09",
    "kim": "Abdurrahman",
-   "metin": "Allah “İnsanların gizli ayıplarını araştırmayın” buyuruyor."
+   "metin": "Allah, “Birbirinizin kusurlarını araştırmayın” buyuruyor."
   },
   {
    "dosya": "r10",
    "kim": "Abdurrahman",
-   "metin": "Biz ise gecenin bu saatinde onların ayıbını arıyoruz."
+   "metin": "Biz ise gecenin bu saatinde, kapılarının önünde onların kusurunu arıyoruz."
   },
   {
    "dosya": "r11",
    "kim": "Anlatıcı",
-   "metin": "Hazreti Ömer bir an durdu. Sonra arkadaşının elini tuttu."
+   "metin": "Hazreti Ömer bir an sustu. Sonra arkadaşının elini tuttu."
   },
   {
    "dosya": "r12",
    "kim": "Ömer",
-   "metin": "Tut elimden, hemen gidelim. Yoksa cezayı onlar bizden ister."
+   "metin": "Haklısın. Hadi, hemen buradan uzaklaşalım."
   },
   {
    "dosya": "r13",
    "kim": "Anlatıcı",
-   "metin": "Uzaklaşırken şöyle diyordu:"
+   "metin": "Yürürken şöyle dua etti:"
   },
   {
    "dosya": "r14",
    "kim": "Ömer",
-   "metin": "Allah kimseyi, yanlışını düzelten dosttan mahrum etmesin."
+   "metin": "Allah, insanı hatasını yüzüne söyleyen dostlardan mahrum etmesin."
   }
  ],
  "not": "Ücretsiz plan: kütüphane sesleri (Eyüp Tulûhan Etker 5HEFEBb9WCCpCdgZE77B, Orçun Togan c9eIhSvMHBxtYhLX4oBt) API ile kullanılamıyor; ücretli planda bu kimliklere geçilebilir."

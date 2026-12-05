@@ -163,18 +163,18 @@ const SAHNELER = [
   { a: ZAMAN.bas[9], b: ZAMAN.bas[10], f: s10, y: 560, ton: 'rgba(120,140,220,.12)' },
   { a: ZAMAN.bas[10], b: ZAMAN.sure, f: s11, y: 560, ton: 'rgba(120,140,220,.12)' }];
 const SATIRLAR = [
-  [0.4, 6.75, 'Bir gece Halife Hazreti Ömer ile Abdurrahman bin Avf, Medine sokaklarında dolaşıyordu.', ['MEDİNE'], [0.4, 0.72, 1.14, 1.6, 1.98, 2.3, 2.76, 3.48, 3.7, 4.7, 5.04, 5.72]],
-  [7.9, 10.29, 'Bir evden yükselen sesler duydular.', ['SESLER'], [7.9, 8.18, 8.62, 9.12, 9.56]],
-  [11.22, 12.87, 'Bu ev kimin, biliyor musun?', [], [11.22, 11.44, 11.7, 12.1, 12.38]],
-  [13.19, 13.94, 'Bilmiyorum.', [], [13.19]],
-  [14.73, 19.06, 'Rebia bin Ümeyye’nin evi. İçeride içmişler, bağırıp çağırıyorlar.', [], [14.73, 15.11, 15.25, 15.73, 16.71, 16.99, 17.95, 18.23]],
-  [19.57, 22.44, 'Gecenin bu saatinde! Ne ceza verelim?', ['CEZA'], [19.57, 20.15, 20.35, 21.11, 21.43, 21.83]],
-  [23.73, 26.72, 'Bana kalırsa cezayı hak eden onlar değil, biziz.', ['BİZİZ'], [23.73, 24.01, 24.45, 24.87, 25.07, 25.25, 25.55, 26.17]],
-  [27.46, 28.03, 'Neden?', [], [27.46]],
-  [28.87, 32.54, 'Allah “İnsanların gizli ayıplarını araştırmayın” buyuruyor.', ['ARAŞTIRMAYIN'], [28.87, 29.35, 30.03, 30.41, 30.95, 31.69]],
-  [33.58, 37.25, 'Biz ise gecenin bu saatinde onların ayıbını arıyoruz.', ['ARIYORUZ'], [33.58, 33.92, 34.44, 35.04, 35.2, 35.9, 36.38, 36.8]],
-  [38.62, 43.21, 'Hazreti Ömer bir an durdu. Sonra arkadaşının elini tuttu.', ['ELİNİ'], [38.62, 39.2, 39.66, 39.92, 40.08, 41.08, 41.38, 42.12, 42.54]],
-  [44.13, 48.0, 'Tut elimden, hemen gidelim. Yoksa cezayı onlar bizden ister.', ['BİZDEN'], [44.13, 44.41, 44.97, 45.19, 46.07, 46.41, 46.89, 47.17, 47.53]],
-  [49.12, 51.07, 'Uzaklaşırken şöyle diyordu:', [], [49.12, 50.04, 50.38]],
-  [51.69, 55.52, 'Allah kimseyi, yanlışını düzelten dosttan mahrum etmesin.', ['DOSTTAN'], [51.69, 52.11, 52.85, 53.41, 53.95, 54.43, 54.83]]];
+  [0.4, 6.75, 'Bir gece Hazreti Ömer, yanında Abdurrahman bin Avf ile Medine sokaklarını dolaşıyordu.', ["MEDİNE"]],
+  [7.9, 10.29, 'Bir evin önünden geçerken içeriden kahkahalar ve bağrışmalar duydular.', ["BAĞRIŞMALAR"]],
+  [11.22, 12.87, 'Bu ev kimin, biliyor musun?', []],
+  [13.19, 13.94, 'Hayır, bilmiyorum.', []],
+  [14.73, 19.06, 'Rebia’nın evi. İçeride içki içip eğleniyorlar.', ["İÇKİ"]],
+  [19.57, 22.44, 'Gecenin bu saatinde! Bunlara ne yapalım?', ["YAPALIM"]],
+  [23.73, 26.72, 'Bence asıl hatayı yapan onlar değil, biziz.', ["BİZİZ"]],
+  [27.46, 28.03, 'Nasıl yani?', []],
+  [28.87, 32.54, 'Allah, “Birbirinizin kusurlarını araştırmayın” buyuruyor.', ["ARAŞTIRMAYIN"]],
+  [33.58, 37.25, 'Biz ise gecenin bu saatinde, kapılarının önünde onların kusurunu arıyoruz.', ["KUSURUNU"]],
+  [38.62, 43.21, 'Hazreti Ömer bir an sustu. Sonra arkadaşının elini tuttu.', ["ELİNİ"]],
+  [44.13, 48.0, 'Haklısın. Hadi, hemen buradan uzaklaşalım.', ["UZAKLAŞALIM"]],
+  [49.12, 51.07, 'Yürürken şöyle dua etti:', []],
+  [51.69, 55.52, 'Allah, insanı hatasını yüzüne söyleyen dostlardan mahrum etmesin.', ["DOSTLARDAN"]]];
 bolumKur({ sure: SURE, sahneler: SAHNELER, satirlar: SATIRLAR, kaynak: 'Hucurat Suresi, 12. ayet', boya: () => { boyaMedine(); } });

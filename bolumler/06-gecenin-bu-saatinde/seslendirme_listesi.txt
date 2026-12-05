@@ -1,4 +1,4 @@
-GECENİN BU SAATİNDE · ElevenLabs seslendirme listesi
+GECENİN BU SAATİNDE · ElevenLabs seslendirme listesi (yeni metin)
 
 Her satırı ayrı üret, dosyayı yanındaki adla kaydet (r01.mp3 … r14.mp3), hepsini tek zip yap ve gönder.
 Model: Eleven Multilingual v2 · Dil: Türkçe
@@ -8,43 +8,43 @@ Abdurrahman bin Avf → Orçun Togan
 Anlatıcı → Orçun Togan (daha sakin; Stability'yi biraz artır)
 
 r01.mp3 · Orçun Togan (sakin, anlatıcı tonu) · Anlatıcı
-   Bir gece Halife Hazreti Ömer ile Abdurrahman bin Avf, Medine sokaklarında dolaşıyordu.
+   Bir gece Hazreti Ömer, yanında Abdurrahman bin Avf ile Medine sokaklarını dolaşıyordu.
 
 r02.mp3 · Orçun Togan (sakin, anlatıcı tonu) · Anlatıcı
-   Bir evden yükselen sesler duydular.
+   Bir evin önünden geçerken içeriden kahkahalar ve bağrışmalar duydular.
 
 r03.mp3 · Eyüp Tulûhan Etker · Ömer
    Bu ev kimin, biliyor musun?
 
 r04.mp3 · Orçun Togan · Abdurrahman
-   Bilmiyorum.
+   Hayır, bilmiyorum.
 
 r05.mp3 · Eyüp Tulûhan Etker · Ömer
-   Rebia bin Ümeyye'nin evi. İçeride içmişler, bağırıp çağırıyorlar.
+   Rebia'nın evi. İçeride içki içip eğleniyorlar.
 
 r06.mp3 · Eyüp Tulûhan Etker · Ömer
-   Gecenin bu saatinde! Ne ceza verelim?
+   Gecenin bu saatinde! Bunlara ne yapalım?
 
 r07.mp3 · Orçun Togan · Abdurrahman
-   Bana kalırsa cezayı hak eden onlar değil, biziz.
+   Bence asıl hatayı yapan onlar değil, biziz.
 
 r08.mp3 · Eyüp Tulûhan Etker · Ömer
-   Neden?
+   Nasıl yani?
 
 r09.mp3 · Orçun Togan · Abdurrahman
-   Allah “İnsanların gizli ayıplarını araştırmayın” buyuruyor.
+   Allah, “Birbirinizin kusurlarını araştırmayın” buyuruyor.
 
 r10.mp3 · Orçun Togan · Abdurrahman
-   Biz ise gecenin bu saatinde onların ayıbını arıyoruz.
+   Biz ise gecenin bu saatinde, kapılarının önünde onların kusurunu arıyoruz.
 
 r11.mp3 · Orçun Togan (sakin, anlatıcı tonu) · Anlatıcı
-   Hazreti Ömer bir an durdu. Sonra arkadaşının elini tuttu.
+   Hazreti Ömer bir an sustu. Sonra arkadaşının elini tuttu.
 
 r12.mp3 · Eyüp Tulûhan Etker · Ömer
-   Tut elimden, hemen gidelim. Yoksa cezayı onlar bizden ister.
+   Haklısın. Hadi, hemen buradan uzaklaşalım.
 
 r13.mp3 · Orçun Togan (sakin, anlatıcı tonu) · Anlatıcı
-   Uzaklaşırken şöyle diyordu:
+   Yürürken şöyle dua etti:
 
 r14.mp3 · Eyüp Tulûhan Etker · Ömer
-   Allah kimseyi, yanlışını düzelten dosttan mahrum etmesin.
+   Allah, insanı hatasını yüzüne söyleyen dostlardan mahrum etmesin.

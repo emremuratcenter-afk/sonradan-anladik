@@ -2,10 +2,10 @@
 
 Sizin yanlışınızı düzeltecek adam anasından doğmamış mı? 🌙
 
-Bir gece Halife Hz. Ömer ile Abdurrahman bin Avf, Medine sokaklarında dolaşırken bir evden yükselen sesler duydular. İçeride içip bağırıyorlardı.
+Bir gece Halife Hz. Ömer ile Abdurrahman bin Avf, Medine sokaklarında dolaşırken bir evden yükselen sesler duydular. İçeride içki içip eğleniyorlardı.
 
-Hz. Ömer "Ne ceza verelim?" diye sordu. Abdurrahman bin Avf'in cevabı ise bambaşkaydı:
-"Bana kalırsa cezayı hak eden onlar değil, biziz. Allah 'İnsanların gizli ayıplarını araştırmayın' buyuruyor."
+Hz. Ömer "Bunlara ne yapalım?" diye sordu. Abdurrahman bin Avf'in cevabı ise bambaşkaydı:
+"Bence asıl hatayı yapan onlar değil, biziz. Allah 'Birbirinizin kusurlarını araştırmayın' buyuruyor."
 
 Halife bir an durdu, arkadaşının elini tuttu ve oradan uzaklaştı.
 
