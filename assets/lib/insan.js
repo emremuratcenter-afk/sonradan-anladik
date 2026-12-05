@@ -125,7 +125,7 @@ function arkaBas(o) {
 }
 
 // ---------- yüzsüz figürler (peygamberler ve saygıyla yüzü gösterilmeyenler) ----------
-// arkadanYolcu: arkadan, kapüşonlu cüppe. tip 'musa' (kahverengi, asalı) | 'yesil' | 'acik'; yuru (faz), siluet, uzan (sağ kol 0..1).
+// arkadanYolcu: arkadan, kapüşonlu cüppe. tip 'musa' (kahverengi, asalı) | 'yesil'; renk: [ana, orta] renk dizisi ile özel cüppe; sarik: [renkler] kapüşon yerine arkadan sarık, ortu: [renkler] omuza dökülen başörtüsü; asa: false; yuru (faz), siluet.
 const YR = { musa: [['#6E5442', '#36261C', '#A8845E', '#FFCC90'], ['#5E4636', '#2E2016', '#987452', '#FFC488']],
   yesil: [['#3C6A4A', '#1E3A2A', '#9CC488', '#FFD49A'], ['#335E40', '#1A3224', '#8AB678', '#FFD49A']],
   siluet: [['#1E1512', '#0E0A08', '#FFB070', '#FFB070'], ['#1A120F', '#0C0806', '#F0A060', '#F0A060']] };
@@ -134,7 +134,7 @@ const Y_KAP = P('M -120 150 C -112 70 -98 0 -70 -40 C -48 -70 -14 -84 6 -90 C 30
 const Y_EL = ['#B07650', '#6E3E2A', '#FFC48E'];
 function arkadanYolcu(o) {
   const L = o.L || [0, -1], sil = !!o.siluet, musa = o.tip !== 'yesil';
-  const [R, RO] = sil ? YR.siluet : musa ? YR.musa : YR.yesil;
+  const [R, RO] = o.renk || (sil ? YR.siluet : musa ? YR.musa : YR.yesil);
   const ELR = sil ? ['#1E1512', '#0E0A08', '#FFB070'] : Y_EL, cz = sil ? '#080504' : '#1E140E';
   const faz = o.yuru, bob = faz == null ? 0 : -Math.abs(Math.sin(faz)) * 10, sal = faz == null ? 0 : Math.sin(faz) * .02;
   ctx.save(); ctx.translate(o.x, o.y + bob * o.k); ctx.scale(o.k * (musa ? 1 : .94), o.k); ctx.rotate(sal + (o.egim || 0));
@@ -143,8 +143,17 @@ function arkadanYolcu(o) {
   if (faz != null) for (const [sx, ph] of [[-1, 0], [1, Math.PI]]) { const k = Math.max(0, Math.sin(faz + ph)); fill(ell(sx * 70, 826 - k * 10, 46, 16), sil ? '#0E0A08' : '#2A1C14'); }
   cel(Y_CUB, [{ c: R }, { p: 'M -40 0 L 40 0 L 60 840 L -60 840 Z', c: RO }], ust);
   for (const d of ['M -150 220 C -170 400 -180 600 -190 820', 'M 160 230 C 180 420 190 620 200 820', 'M -20 240 C -26 450 -30 650 -34 820']) stroke(d, 'rgba(10,8,6,.45)', 4);
-  cel(Y_KAP, [{ c: R }], { ...ust, s: 26 });
-  for (const d of ['M 6 -86 C -6 -20 -12 60 -20 160', 'M -60 -30 C -80 40 -90 100 -96 150', 'M 70 -20 C 90 40 100 100 104 156']) stroke(d, 'rgba(10,8,6,.45)', 4);
+  if (o.sarik) {
+    // arkadan sarık (imame) ve omuzlara dökülen başörtüsü; kapüşon yerine
+    const ort = o.ortu || o.sarik;
+    cel(P('M -116 -30 C -150 40 -200 110 -236 190 C -120 214 120 214 236 190 C 200 110 150 40 116 -30 Z'), [{ c: ort }], { ...ust, s: 18 });
+    for (const d of ['M -60 0 C -90 70 -120 130 -150 196', 'M 60 0 C 90 70 120 130 150 196', 'M 0 10 C -4 80 -6 140 -8 204']) stroke(d, 'rgba(20,14,10,.3)', 4);
+    cel(P('M -128 -40 C -142 -150 -80 -206 0 -206 C 80 -206 142 -150 128 -40 C 90 -10 -90 -10 -128 -40 Z'), [{ c: o.sarik }], { ...ust, s: 22 });
+    for (const d of ['M -124 -66 C -60 -110 60 -116 126 -70', 'M -112 -126 C -50 -164 54 -166 114 -128', 'M -126 -34 C -60 -66 62 -70 128 -36']) stroke(d, 'rgba(40,30,20,.38)', 4);
+  } else {
+    cel(Y_KAP, [{ c: R }], { ...ust, s: 26 });
+    for (const d of ['M 6 -86 C -6 -20 -12 60 -20 160', 'M -60 -30 C -80 40 -90 100 -96 150', 'M 70 -20 C 90 40 100 100 104 156']) stroke(d, 'rgba(10,8,6,.45)', 4);
+  }
   if (musa && o.asa !== false) { cel(limb(-244, 196, -238, 250, 40, 34), [{ c: R }], { ...ust, s: 14 }); ELK(-236, 262, 30, ELR); }
   for (const sx of musa && o.asa !== false ? [1] : [1, -1]) { ctx.save(); ctx.scale(sx, 1); cel(limb(232, 190, 262, 430, 56, 44), [{ c: R }], { ...ust, L: [L[0] * sx, L[1]], s: 18 }); ctx.restore(); }
   ctx.restore();
