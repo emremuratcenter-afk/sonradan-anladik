@@ -1,0 +1,21 @@
+ÜÇ DOST · ElevenLabs seslendirme metni (yalnız anlatıcı)
+
+Önerilen ses: Eyüp Tulûhan Etker (derin, ağır bir kıssa için) · Model: Eleven Multilingual v2 · Dil: Türkçe
+Tek parça üret, tek dosya olarak gönder (cümlelere ve sahnelere ben bölerim).
+
+Tek parça metin:
+Ölüm kapıya dayandığında seni yalnız bırakmayacak tek dostun kim? Mevlânâ anlatır: Bir adamın üç dostu varmış. Birincisi malıymış. Ömrü boyunca onun için koşmuş. İkincisi ailesiymiş. Onlar için yaşamış, onları çok sevmiş. Üçüncüsü ise yaptığı iyilikler, yani ameliymiş. Onu çoğu zaman hatırlamamış bile. Bir gün ölüm vakti gelip çatmış. Adam malına dönmüş: “Benimle gel.” Malı, “Ben dünyada kalırım, seninle gelemem” demiş. Ailesine dönmüş. “Seni ancak kabre kadar uğurlayabiliriz” demişler. Son olarak ameline dönmüş. Ameli, “Ben seninle kabre de girerim, mahşere de gelirim” demiş. Bizi yarı yolda bırakmayacak tek hazine, bugün yaptığımız iyiliklerdir.
+
+Cümle cümle:
+01. Ölüm kapıya dayandığında seni yalnız bırakmayacak tek dostun kim?
+02. Mevlânâ anlatır: Bir adamın üç dostu varmış.
+03. Birincisi malıymış. Ömrü boyunca onun için koşmuş.
+04. İkincisi ailesiymiş. Onlar için yaşamış, onları çok sevmiş.
+05. Üçüncüsü ise yaptığı iyilikler, yani ameliymiş. Onu çoğu zaman hatırlamamış bile.
+06. Bir gün ölüm vakti gelip çatmış.
+07. Adam malına dönmüş: “Benimle gel.”
+08. Malı, “Ben dünyada kalırım, seninle gelemem” demiş.
+09. Ailesine dönmüş. “Seni ancak kabre kadar uğurlayabiliriz” demişler.
+10. Son olarak ameline dönmüş.
+11. Ameli, “Ben seninle kabre de girerim, mahşere de gelirim” demiş.
+12. Bizi yarı yolda bırakmayacak tek hazine, bugün yaptığımız iyiliklerdir.
