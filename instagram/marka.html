@@ -162,7 +162,7 @@ async function kapak(bg, metin, sari, ust) {
   const im = new Image(); im.src = bg; await im.decode(); ctx.drawImage(im, 0, 0, 1080, 1920);
   const g = ctx.createLinearGradient(0, 1100, 0, 1920); g.addColorStop(0, 'rgba(8,4,6,0)'); g.addColorStop(.45, 'rgba(8,4,6,.62)'); g.addColorStop(1, 'rgba(8,4,6,.75)');
   ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1920);
-  if (ust) { ctx.save(); ctx.font = '700 40px FiraSans'; ctx.textAlign = 'center'; ctx.fillStyle = KREM; ctx.globalAlpha = .9; ctx.fillText(ust, 540, 1300); ctx.restore(); }
+  if (ust) { ctx.save(); ctx.font = '700 40px FiraSans'; ctx.textAlign = 'center'; ctx.fillStyle = KREM; ctx.globalAlpha = .9; ctx.fillText(ust, 540, 1262); ctx.restore(); }
   baslik(metin, 540, 1440, 116, sari);
   imzaYazi(540, 1610, 44);
 }

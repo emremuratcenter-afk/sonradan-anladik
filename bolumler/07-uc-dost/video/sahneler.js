@@ -1,6 +1,6 @@
 // Sonradan Anladık · Bölüm 07 "Üç Dost" (Mevlânâ'dan) · cel, sessiz. Standart: .claude/skills/sonradan-anladik/stil-rehberi.md
 // Mal = altın sandık, aile = eş ve çocuklar, amel = kandil ışığı. Ölüm ve kabir sembolle (kum saati, mezarlık kapısı); son yolculuk arkadan.
-const SURE = 47;
+const SURE = 47.5; // anlatim.mp3 (0,4 sn gecikmeli) son kelime 45,54 + imza 1,95
 let ODA, SOKAK, YOL, GECE;
 
 // ---------- karakterler ----------
@@ -132,7 +132,7 @@ function boyaGece() {
 
 // ---------- sahneler ----------
 function s01(t) {
-  kam(lerp(1.0, 1.12, ease(cl(t / 4.2))), 540, 980);
+  kam(lerp(1.0, 1.12, ease(cl(t / 4.6))), 540, 980);
   ctx.fillStyle = '#08080E'; ctx.fillRect(-100, -100, W + 200, H + 200);
   let sx = 0; for (const ts of [.9, 1.45, 2.0]) if (t > ts) sx += Math.exp(-(t - ts) * 14) * Math.sin((t - ts) * 70) * 8;
   ctx.save(); ctx.translate(sx, 0);
@@ -145,9 +145,9 @@ function s01(t) {
   ctx.restore();
 }
 function s02(t) {
-  kam(lerp(1.6, 1.7, ease(cl(t / 3.4))), 540, 720);
+  kam(lerp(1.6, 1.7, ease(cl(t / 3.2))), 540, 720);
   ctx.drawImage(ODA, 0, 0);
-  const isik = [ss(1.3, 1.6, t), ss(1.9, 2.2, t), ss(2.5, 2.8, t)];
+  const isik = [ss(1.9, 2.2, t), ss(2.2, 2.5, t), ss(2.5, 2.8, t)];
   sandik(410, 818, .42, 1, .6 + isik[0] * .4);
   fill('M 486 690 h 108 v 140 h -108 Z', '#8A6A3A'); fill('M 496 700 h 88 v 120 h -88 Z', '#E8D8B0');
   for (const [x, y, s] of [[515, 790, 1], [538, 786, 1.1], [560, 798, .7], [574, 800, .6]]) { fill(circ(x, y - 30 * s, 9 * s), '#6A4A3A'); fill(ell(x, y, 10 * s, 20 * s), '#6A4A3A'); }
@@ -156,7 +156,7 @@ function s02(t) {
 }
 function s03(t) {
   const tq = tq12(t);
-  kam(lerp(1.05, 1.12, ease(cl(t / 3.4))), 560, 1080);
+  kam(lerp(1.05, 1.12, ease(cl(t / 3.8))), 560, 1080);
   ctx.drawImage(ODA, 0, 0);
   const say = Math.sin(tq * 9) * 14;
   const o = { ...ADAM, x: 520, y: 1000, k: .6, L: [.3, -1], gx: 5, gy: 9, lid: .35, kas: .1, agiz: -3,
@@ -170,7 +170,7 @@ function s03(t) {
 }
 function s04(t) {
   const tq = tq12(t);
-  kam(lerp(1.0, 1.06, ease(cl(t / 3.9))), 540, 1100);
+  kam(lerp(1.0, 1.06, ease(cl(t / 4.9))), 540, 1100);
   ctx.drawImage(ODA, 0, 0);
   const otur = (o, x, y, k, gx) => insan({ ...o, x, y, k, L: [0, -1], gx, gy: 3, lid: goz(tq, x / 100), agiz: -3, kas: -.05, kollar: [{ ust: [-150, 200, -170, 380, 40, 32], alt: [-170, 380, -60, 470, 32, 26], el: [-50, 476] }, { ust: [150, 200, 170, 380, 40, 32], alt: [170, 380, 60, 470, 32, 26], el: [50, 476] }] });
   otur(ADAM, 300, 1080, .56, 8); otur(ESI, 790, 1090, .54, -8); otur(COCUK1, 470, 1210, .4, 6); otur(COCUK2, 630, 1215, .38, -6);
@@ -181,7 +181,7 @@ function s04(t) {
 }
 function s05(t) {
   const tq = tq12(t), ver = ease(ss(1.0, 2.0, tq));
-  kam(lerp(1.04, 1.1, ease(cl(t / 4.5))), 540, 1100);
+  kam(lerp(1.04, 1.1, ease(cl(t / 6.0))), 540, 1100);
   ctx.drawImage(SOKAK, 0, 0);
   const f = { ...FAKIR, tamBoy: 1, x: 320, y: 1000, k: .5, L: [.5, -1], gx: 8, gy: 2, lid: .2, kas: .5, agiz: ver > .9 ? -3 : -1, pantolon: ['#5A4A3A', '#2E241A', '#9A8A70'],
     kollar: [{ ust: [-150, 200, -170, 380, 40, 32], alt: [-170, 380, -150, 540, 32, 26], el: [-150, 550] }, { ust: [150, 200, 230, 330, 40, 32], alt: [230, 330, lerp(260, 330, ver), 380, 32, 26], el: [lerp(270, 340, ver), 384] }] };
@@ -196,15 +196,15 @@ function s05(t) {
 function s06(t) {
   kam(1.0, 540, 960);
   ctx.fillStyle = '#0E0A10'; ctx.fillRect(-100, -100, W + 200, H + 200);
-  const s = ss(2.4, 2.9, t);
+  const s = ss(1.3, 1.9, t);
   parilti(760, 760, 600, .35 * (1 - s));
   fill('M -20 1360 L 1100 1360 L 1100 1940 L -20 1940 Z', '#2A1A12');
-  kumSaati(470, 1110, 1.05, lerp(.7, 1, cl(t / 2.6)));
+  kumSaati(470, 1110, 1.05, lerp(.7, 1, cl(t / 1.8)));
   mum(800, 1350, 1.2, 1 - s, t);
 }
 function s07(t) {
-  const tq = tq12(t), uzan = ease(ss(.4, 1.6, tq)), dus = ss(3.0, 4.2, t), kapan = ease(ss(4.4, 5.2, t));
-  kam(lerp(1.0, 1.08, ease(cl(t / 6.5))), 560, 1080);
+  const tq = tq12(t), uzan = ease(ss(.4, 1.6, tq)), dus = ss(2.8, 4.0, t), kapan = ease(ss(4.7, 5.5, t));
+  kam(lerp(1.0, 1.08, ease(cl(t / 6.0))), 560, 1080);
   ctx.drawImage(ODA, 0, 0);
   ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = 'rgba(90,100,160,.55)'; ctx.fillRect(-100, -100, W + 200, H + 200); ctx.restore();
   const o = { ...ADAM_YASLI, x: 320, y: 1010, k: .56, L: [.5, -1], gx: 9, gy: 6, lid: .4, kas: .7, agiz: tq > .8 && tq < 2.2 ? (Math.floor(tq * 6) % 2 ? .2 : -1) : -2,
@@ -213,11 +213,11 @@ function s07(t) {
   sandik(760, 1470, .95, lerp(0, 1, kapan), 1 - kapan * .7);
   insan({ ...o, sadeceKol: 1 });
   const [hx, hy] = elDunya(o, 1);
-  for (let i = 0; i < 5; i++) { const d = cl((t - 3.0 - i * .12) / .9), y = hy + d * d * 500; if (d < 1) { fill(ell(hx + i * 10 - 20, y, 16, 6), '#E8B840'); stroke(ell(hx + i * 10 - 20, y, 16, 6), '#7A5410', 2); } }
+  for (let i = 0; i < 5; i++) { const d = cl((t - 2.8 - i * .12) / .9), y = hy + d * d * 500; if (d < 1) { fill(ell(hx + i * 10 - 20, y, 16, 6), '#E8B840'); stroke(ell(hx + i * 10 - 20, y, 16, 6), '#7A5410', 2); } }
 }
 function s08(t) {
-  const f = ease(cl(t / 3.0)), dur = ss(1.6, 2.2, t);
-  kam(lerp(1.0, 1.06, ease(cl(t / 4.1))), 540, 1100);
+  const f = ease(cl(t / 3.2)), dur = ss(2.0, 2.6, t);
+  kam(lerp(1.0, 1.06, ease(cl(t / 4.5))), 540, 1100);
   ctx.drawImage(YOL, 0, 0);
   const aile = [[ESI, 370, .4], [COCUK1, 700, .4], [COCUK2, 480, .32]];
   for (const [o, x0, k] of aile) arkadanYolcu({ renk: [o.kumas.concat(['#FFD8A0']), o.kumas.concat(['#FFD8A0'])], sarik: o.basortusu || o.sac, ortu: o.basortusu || o.kumas, asa: false,
@@ -226,7 +226,7 @@ function s08(t) {
   arkadanYolcu({ renk: BEYAZ, sarik: BEYAZ[0], ortu: BEYAZ[1], asa: false, x: 540, y: lerp(1320, 1010, g), k: lerp(.36, .2, g), yuru: t * 6, L: [0, -1] });
 }
 function s09(t) {
-  const gel = ease(ss(1.2, 2.6, t)), g = ease(cl(t / 6.9));
+  const gel = ease(ss(0.9, 2.3, t)), g = ease(cl(t / 6.3));
   kam(lerp(1.0, 1.08, g), 540, 1100);
   ctx.drawImage(GECE, 0, 0);
   const mx = 540, my = lerp(1300, 1120, g), mk = lerp(.36, .26, g);
@@ -236,27 +236,28 @@ function s09(t) {
   arkadanYolcu({ renk: BEYAZ, sarik: BEYAZ[0], ortu: BEYAZ[1], asa: false, x: mx, y: my, k: mk, yuru: t * 5, L: [.3, -1] });
 }
 function s10(t) {
-  kam(lerp(1.0, 1.08, ease(cl(t / 7.1))), 540, 960);
+  kam(lerp(1.0, 1.08, ease(cl(t / 6.0))), 540, 960);
   ctx.drawImage(GECE, 0, 0);
   kandilCiz(500, 1080, 1.4, 1, t);
   zerre(620, 980, t, 24, 260, .7);
 }
 
+// Sahne başlangıçları: cümle başları - 0,3 sn (anlatim.mp3, 0,4 sn gecikme).
 const SAHNELER = [
-  { a: 0, b: 4.2, f: s01, y: 300 }, { a: 4.2, b: 7.6, f: s02, y: 1560 }, { a: 7.6, b: 11.0, f: s03, y: 560 }, { a: 11.0, b: 14.9, f: s04, y: 560 },
-  { a: 14.9, b: 19.4, f: s05, y: 560 }, { a: 19.4, b: 22.4, f: s06, y: 520, ton: 'rgba(120,140,220,.1)' }, { a: 22.4, b: 28.9, f: s07, y: 560, ton: 'rgba(120,140,220,.12)' },
-  { a: 28.9, b: 33.0, f: s08, y: 560 }, { a: 33.0, b: 39.9, f: s09, y: 560, ton: 'rgba(120,140,220,.12)' }, { a: 39.9, b: 47.0, f: s10, y: 1560 }];
+  { a: 0, b: 4.62, f: s01, y: 300 }, { a: 4.62, b: 7.84, f: s02, y: 1560 }, { a: 7.84, b: 11.68, f: s03, y: 560 }, { a: 11.68, b: 16.6, f: s04, y: 560 },
+  { a: 16.6, b: 22.64, f: s05, y: 560 }, { a: 22.64, b: 24.72, f: s06, y: 520, ton: 'rgba(120,140,220,.1)' }, { a: 24.72, b: 30.72, f: s07, y: 560, ton: 'rgba(120,140,220,.12)' },
+  { a: 30.72, b: 35.2, f: s08, y: 560 }, { a: 35.2, b: 41.48, f: s09, y: 560, ton: 'rgba(120,140,220,.12)' }, { a: 41.48, b: SURE, f: s10, y: 1560 }];
 const SATIRLAR = [
-  [0.4, 4.0, 'Ölüm kapıya dayandığında seni yalnız bırakmayacak tek dostun kim?', ['DOSTUN']],
-  [4.4, 7.4, 'Mevlânâ anlatır: Bir adamın üç dostu varmış.', ['ÜÇ DOSTU']],
-  [7.7, 10.9, 'Birincisi malıymış. Ömrü boyunca onun için koşmuş.', ['MALIYMIŞ']],
-  [11.2, 14.7, 'İkincisi ailesiymiş. Onlar için yaşamış, onları çok sevmiş.', ['AİLESİYMİŞ']],
-  [15.0, 19.2, 'Üçüncüsü ise yaptığı iyilikler, yani ameliymiş. Onu çoğu zaman hatırlamamış bile.', ['AMELİYMİŞ']],
-  [19.6, 22.2, 'Bir gün ölüm vakti gelip çatmış.', ['ÖLÜM']],
-  [22.6, 25.0, 'Adam malına dönmüş: “Benimle gel.”', ['GEL']],
-  [25.3, 28.6, 'Malı, “Ben dünyada kalırım, seninle gelemem” demiş.', ['GELEMEM']],
-  [29.0, 32.8, 'Ailesine dönmüş. “Seni ancak kabre kadar uğurlayabiliriz” demişler.', ['KABRE']],
-  [33.2, 35.0, 'Son olarak ameline dönmüş.', ['AMELİNE']],
-  [35.3, 39.6, 'Ameli, “Ben seninle kabre de girerim, mahşere de gelirim” demiş.', ['MAHŞERE']],
-  [40.2, 44.6, 'Bizi yarı yolda bırakmayacak tek hazine, bugün yaptığımız iyiliklerdir.', ['İYİLİKLERDİR']]];
+  [0.4, 4.67, 'Ölüm kapıya dayandığında seni yalnız bırakmayacak tek dostun kim?', ['DOSTUN'], [0.4, 0.84, 1.3, 1.98, 2.42, 2.82, 3.44, 3.7, 4.14]],
+  [4.92, 8.12, 'Mevlânâ anlatır: Bir adamın üç dostu varmış.', ['ÜÇ DOSTU'], [4.92, 5.44, 6.14, 6.34, 6.8, 7.04, 7.44]],
+  [8.14, 11.79, 'Birincisi malıymış. Ömrü boyunca onun için koşmuş.', ['MALIYMIŞ'], [8.14, 8.62, 9.52, 9.8, 10.46, 10.68, 10.92]],
+  [11.98, 16.83, 'İkincisi ailesiymiş. Onlar için yaşamış, onları çok sevmiş.', ['AİLESİYMİŞ'], [11.98, 12.58, 13.84, 14.08, 14.4, 15.32, 15.76, 16.06]],
+  [16.9, 22.91, 'Üçüncüsü ise yaptığı iyilikler, yani ameliymiş. Onu çoğu zaman hatırlamamış bile.', ['AMELİYMİŞ'], [16.9, 17.5, 17.9, 18.46, 19.3, 19.76, 20.82, 21.02, 21.42, 21.68, 22.42]],
+  [22.94, 24.99, 'Bir gün ölüm vakti gelip çatmış.', ['ÖLÜM'], [22.94, 23.18, 23.36, 23.74, 24.04, 24.26]],
+  [25.02, 27.44, 'Adam malına dönmüş: “Benimle gel.”', ['GEL'], [25.02, 25.2, 25.58, 26.06, 26.86]],
+  [27.46, 30.95, 'Malı, “Ben dünyada kalırım, seninle gelemem” demiş.', ['GELEMEM'], [27.46, 28.1, 28.3, 28.8, 29.1, 29.58, 30.12]],
+  [31.02, 35.45, 'Ailesine dönmüş. “Seni ancak kabre kadar uğurlayabiliriz” demişler.', ['KABRE'], [31.02, 31.46, 32.28, 32.54, 32.98, 33.28, 33.56, 34.52]],
+  [35.5, 37.33, 'Son olarak ameline dönmüş.', ['AMELİNE'], [35.5, 35.62, 36.0, 36.48]],
+  [37.38, 41.59, 'Ameli, “Ben seninle kabre de girerim, mahşere de gelirim” demiş.', ['MAHŞERE'], [37.38, 38.2, 38.3, 38.76, 39.0, 39.18, 39.9, 40.16, 40.38, 40.9]],
+  [41.78, 45.79, 'Bizi yarı yolda bırakmayacak tek hazine, bugün yaptığımız iyiliklerdir.', ['İYİLİKLERDİR'], [41.78, 42.1, 42.26, 42.62, 43.16, 43.34, 43.9, 44.32, 44.9]]];
 bolumKur({ sure: SURE, sahneler: SAHNELER, satirlar: SATIRLAR, kaynak: 'Mevlânâ’dan · Buhârî, Rikâk 42', boya: () => { boyaOda(); boyaSokak(); boyaYol(); boyaGece(); } });
