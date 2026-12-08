@@ -28,9 +28,15 @@ function son(t, o = {}) {
 
 // Altyazı grupları: 3 harf ve altı kelimeler sonrakine bağlanır (grup <= 15 harf); süre harf sayısıyla orantılı; sarı = kilit kelime.
 // kelimeler (isteğe bağlı): her kelimenin seslendirmedeki başlangıç saniyesi; verilirse grup o kelimenin söylendiği an çıkar.
+// Altyazı sansürü (patron kararı): algoritmanın takıldığı hassas kelimelerde bir harf yıldızla gizlenir (ÖLÜM → ÖL*M).
+// Yalnız ekrandaki yazıyı değiştirir; kelime sayısı ve zamanlama aynı kalır. Yeni kelime gerekirse bu listeye eklenir.
+const SANSUR = [[/ÖLÜ/g, 'ÖL*'], [/ÖLDÜ/g, 'ÖLD*'], [/İNTİHAR/g, 'İNT*HAR'], [/CİNAYET/g, 'CİN*YET'], [/KATİL/g, 'KAT*L'],
+  [/SİLAH/g, 'S*LAH'], [/BOMBA/g, 'B*MBA'], [/SAVAŞ/g, 'SAV*Ş'], [/CESET/g, 'CES*T'], [/KATLİAM/g, 'KATL*AM']];
+const sansur = w => SANSUR.reduce((x, [r, y]) => x.replace(new RegExp('(?<![A-ZÇĞIİÖŞÜ])' + r.source, 'g'), y), w);
 function satir(metin, a, b, sarilar = [], kelimeler = null) {
   const ks = metin.replace(/Hz\./g, 'Hz§').replace(/[,.]/g, '').replace(/Hz§/g, 'Hz.').split(/\s+/).filter(Boolean), gr = [], ilk = [];
-  for (let i = 0; i < ks.length; i++) { ilk.push(i); let w = ks[i]; while (w.split(' ').pop().length <= 3 && i + 1 < ks.length && (w + ' ' + ks[i + 1]).length <= 15) w += ' ' + ks[++i]; gr.push(w.toLocaleUpperCase('tr-TR')); }
+  for (let i = 0; i < ks.length; i++) { ilk.push(i); let w = ks[i]; while (w.split(' ').pop().length <= 3 && i + 1 < ks.length && (w + ' ' + ks[i + 1]).length <= 15) w += ' ' + ks[++i]; gr.push(sansur(w.toLocaleUpperCase('tr-TR'))); }
+  sarilar = sarilar.map(sansur);
   const sari = w => sarilar.some(s => w.includes(s)) ? 1 : 0;
   if (kelimeler && kelimeler.length === ks.length) return gr.map((w, i) => [w, kelimeler[ilk[i]], i + 1 < gr.length ? kelimeler[ilk[i + 1]] : b, sari(w)]);
   const ag = gr.map(w => w.length + 4), top = ag.reduce((x, y) => x + y, 0);
