@@ -22,6 +22,7 @@ Patron kararı (28 Kasım 2026): **Bölüm 03'ten itibaren bütün videolarda ya
 - Giriş: 0,12 sn'de ölçek 1,22 → 1 ve saydamlık 0 → 1.
 - Yükseklik sahneye göre: üst bölge y 520–700 ya da alt bölge y 1540–1780; yüzlerin ve Instagram arayüzünün (sağ kenar ikonları, alt ~250 px) üstüne gelmez.
 - **Hassas kelime sansürü (patron kararı):** algoritmanın takıldığı kelimelerde bir harf yıldızla gizlenir: ÖL*M, ÖLD*R, SAV*Ş, S*LAH, KAT*L, İNT*HAR, CİN*YET, B*MBA. Altyazıda `satir()` bunu kendisi yapar (`SANSUR` listesi, `assets/lib/bolum.js`); senaryoda düz yazılır. Paylaşım metni, kapak ve hashtag'lerde de aynı yazım kullanılır, bu kelimeler hashtag olmaz.
+- **Seste de sansür:** seslendirmede bu kelimeler geçerse montajda ilk ses ("Ö") bırakılıp kelimenin geri kalanı 15 ms yumuşak geçişle susturulur (Bölüm 07 `ses/montaj.py`, `SANSUR`). Aralık spektrogramdan bulunur; bitmiş videonun sesi faster-whisper ile yazıya dökülür ve kelime çıkmayana kadar aralık genişletilir. "Öl" bırakmak yetmez, tanıma "ölü" diye tamamlar.
 - Zamanlama: okuma hızı ~2,4 kelime/sn, cümleler arasında 0,2–0,6 sn boşluk. Patronun sesi gelirse kelime zamanları sesten çıkarılır.
 
 ## Son işlem (değişmez, `son()`)

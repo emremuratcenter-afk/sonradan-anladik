@@ -1,5 +1,5 @@
 """Bölüm 07 ses montajı (tek parça anlatım): patronun ElevenLabs anlatımı (ses/anlatim.mp3, Orçun Togan) 0,4 sn gecikmeyle yerleşir;
-oda tonu, altın şıngırtısı ve sandık kapağı kodla, Gölgedeki Dua neşidesi kısık (konuşmada sidechain), iki geçişli -14 LUFS.
+"ölüm" sesi sansürlü (Öl…), oda tonu, altın şıngırtısı ve sandık kapağı kodla, Gölgedeki Dua neşidesi kısık (konuşmada sidechain), iki geçişli -14 LUFS.
 Sahne zamanları video/sahneler.js'te (anlatımın cümle başlarına göre; altyazı araclar/ses_hizala.py ile).
 Çalıştırma (proje kökünden): python3 bolumler/07-uc-dost/ses/montaj.py"""
 import json, re, subprocess, wave, numpy as np
@@ -19,7 +19,16 @@ def yaz(p, x):
 def ekle(dst, t0, x):
     k = int(t0 * SR); dst[k:k + len(x)] += x[:len(dst) - k]
 N = int(SURE * SR); tt = np.arange(N) / SR; rng = np.random.default_rng(7)
-ses = np.zeros(N); a = oku(S / 'anlatim.mp3'); j = int(GECIKME * SR); a = a[:N - j]; ses[j:j + len(a)] = a
+# Ses sansürü (patron kararı, altyazıdaki ÖL*M gibi): "ölüm" kelimelerinde yalnız "Ö" kalır, sonu 15 ms yumuşak geçişle susturulur.
+# Zamanlar anlatim.mp3'ün kendi saniyesi (gecikmesiz); spektrogramdan bulundu, tam miksi faster-whisper ilkini hiç duymuyor, ikincisini "ölüktü" duyuyor (Öl bırakınca "Ölü" diye tamamlıyordu), "ölüm" değil.
+SANSUR = [(0.11, 0.42), (23.06, 23.40)]
+def sustur(x, araliklar, f=int(.015 * SR)):
+    g = np.ones(len(x))
+    for a0, b0 in araliklar:
+        i, k = int(a0 * SR), int(b0 * SR); g[i:k] = 0
+        n = min(f, i); g[i - n:i] = np.minimum(g[i - n:i], np.linspace(1, 0, f)[f - n:]); g[k:k + f] = np.minimum(g[k:k + f], np.linspace(0, 1, f))
+    return x * g
+ses = np.zeros(N); a = sustur(oku(S / 'anlatim.mp3'), SANSUR); j = int(GECIKME * SR); a = a[:N - j]; ses[j:j + len(a)] = a
 yaz(S / 'diyalog.wav', ses)
 amb = np.zeros(N); b_, a_ = butter(2, 300 / (SR / 2))
 amb += lfilter(b_, a_, rng.standard_normal(N)) * .010 * (1 + .4 * np.sin(tt * .5))
